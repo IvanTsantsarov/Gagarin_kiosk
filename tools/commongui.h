@@ -14,6 +14,7 @@
 
 class QTableWidget;
 class QTableWidgetItem;
+class QPushButton;
 
 
 struct RowStructItem
@@ -56,7 +57,8 @@ public:
     static QVariant tableGetItemData(QTableWidgetItem* item);
     static void tableSetRowColor(QTableWidget *table, int row = 0, QColor color = QColor("#FFFFFF"));
     static QTableWidgetItem *tableAddItem(QTableWidget* table, QString text, int row, int col, int insertRow = -1, bool isFlags = true);
-
+    static bool setButtonSyle(QPushButton* btn);
+    static bool setTransparentSyle(QWidget* w);
 };
 
 #endif // COMMONGUI_H

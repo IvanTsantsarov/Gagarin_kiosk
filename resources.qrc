@@ -1,2 +1,11 @@
-<RCC/>
-
+<RCC>
+    <qresource prefix="/">
+        <file>etc/images/background.jpg</file>
+        <file>etc/images/btn.png</file>
+        <file>etc/images/header-title.png</file>
+        <file>etc/images/icon.png</file>
+        <file>etc/images/icon-exit.png</file>
+        <file>etc/fonts/fontawesome-webfont.ttf</file>
+        <file>etc/images/none.png</file>
+    </qresource>
+</RCC>

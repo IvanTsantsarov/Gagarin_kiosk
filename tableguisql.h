@@ -14,6 +14,7 @@ class TableGuiSql
 public:
     TableGuiSql(QTableWidget* table, Sql* sql);
     ~TableGuiSql();
+
 };
 
 #endif // TABLEGUISQL_H

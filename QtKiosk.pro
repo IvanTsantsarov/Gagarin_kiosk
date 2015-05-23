@@ -18,7 +18,8 @@ SOURCES += main.cpp\
     tools/common.cpp \
     tools/commongui.cpp \
     tools/csv.cpp \
-    tools/sql.cpp
+    tools/sql.cpp \
+    formlogin.cpp
 
 HEADERS  += mainwindow.h \
     tableguisql.h \
@@ -27,6 +28,14 @@ HEADERS  += mainwindow.h \
     tools/csv.h \
     tools/sql.h \
     tools.h \
-    tools/globals.h
+    tools/globals.h \
+    formlogin.h
 
-FORMS    += mainwindow.ui
+FORMS    += mainwindow.ui \
+    formlogin.ui
+
+RESOURCES += \
+    resources.qrc
+
+DISTFILES += \
+    etc/init.sql

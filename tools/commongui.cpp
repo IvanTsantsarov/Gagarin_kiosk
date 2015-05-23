@@ -1,6 +1,7 @@
 #include "commongui.h"
 #include "common.h"
 #include <QTableWidgetItem>
+#include <QPushButton>
 
 CommonGUI::CommonGUI()
 {
@@ -124,6 +125,31 @@ QTableWidgetItem* CommonGUI::tableAddItem(QTableWidget *table, QString text, int
     table->setItem(row, col, item);
 
     return item;
+}
+
+bool CommonGUI::setButtonSyle(QPushButton *btn)
+{
+    if( !btn)
+        return false;
+
+    btn->setFlat(true);
+    btn->setFocusPolicy(Qt::NoFocus);
+    btn->setStyleSheet("background-image: url(:/etc/images/btn.png);");
+/*
+    btn->setMinimumHeight(46);
+    btn->setMinimumWidth(148);
+*/
+
+    return true;
+}
+
+bool CommonGUI::setTransparentSyle(QWidget *w)
+{
+    if( !w)
+        return false;
+    w->setStyleSheet("background-image: url(:/etc/images/none.png);");
+
+    return true;
 }
 
 void CommonGUI::tableUpdateRowFlag(QTableWidget* table, int dataColIndex)
