@@ -4,6 +4,7 @@
 #include <QDateTime>
 #include <QFileInfo>
 #include <QPluginLoader>
+#include <QSettings>
 
 #ifdef __linux__
     #include <dlfcn.h>
@@ -19,16 +20,17 @@ Sql::Sql()
 {
 }
 
-void Sql::disconnect()
+void Sql::close()
 {
-    m_db.close();
-    m_db = QSqlDatabase();
-    m_db.removeDatabase(SQL_CONNECTION_NAME);
+    mDB.close();
+    mDB = QSqlDatabase();
+    mDB.removeDatabase(SQL_CONNECTION_NAME);
 }
+
 
 Sql::~Sql()
 {
-    disconnect();
+    close();
 }
 
 bool Sql::checkError(QString text, QSqlQuery q)
@@ -51,7 +53,32 @@ void Sql::printAllDrivers()
         Common::printInfo(*it);
 }
 
-bool Sql::init(QString strUser, QString strPass, QString strHost, int portNum, QString strNameDB)
+bool Sql::openFromIniFile(QString iniFilePath)
+{
+    QFileInfo fi(iniFilePath);
+    if( !fi.exists() )
+    {
+        Common::printError( QString("Sql::openFromIniFile(): Init file not exists: %1").arg(iniFilePath) );
+        return false;
+    }
+
+    if( !fi.isReadable() )
+    {
+        Common::printError( QString("Sql::openFromIniFile(): Init file not readable: %1").arg(iniFilePath) );
+        return false;
+    }
+
+    QSettings settings(iniFilePath, QSettings::IniFormat);
+    QString host = settings.value("database/host").toString();
+    QString db_name = settings.value("database/name").toString();
+    int port = settings.value("database/port").toInt();
+    QString user = settings.value("database/user").toString();
+    QString pass = settings.value("database/pass").toString();
+
+    return open(user, pass, host, port, db_name);
+}
+
+bool Sql::open(QString strUser, QString strPass, QString strHost, int portNum, QString strNameDB)
 {
 /*
     // Plugin test, when "Driver not loaded" appeared
@@ -88,16 +115,16 @@ bool Sql::init(QString strUser, QString strPass, QString strHost, int portNum, Q
     printAllDrivers();
     Common::printInfo("----------------");
 
-    if(m_db.isOpen())
+    if(mDB.isOpen())
     {
-        disconnect();
+        close();
     }
 
     Common::printInfo(QString("Using SQL driver \"%1\" and DB name \"%2\"").arg(SQL_DRIVER).arg(strNameDB));
-    m_db = QSqlDatabase::addDatabase(SQL_DRIVER, SQL_CONNECTION_NAME);
-    m_db.setDatabaseName(strNameDB);
-    m_db.setHostName(strHost);
-    m_db.setPort(portNum);
+    mDB = QSqlDatabase::addDatabase(SQL_DRIVER, SQL_CONNECTION_NAME);
+    mDB.setDatabaseName(strNameDB);
+    mDB.setHostName(strHost);
+    mDB.setPort(portNum);
 
 
     QString pass_show = strPass;
@@ -105,12 +132,12 @@ bool Sql::init(QString strUser, QString strPass, QString strHost, int portNum, Q
     Common::printInfo( QString("User:%1,Pass:%2").arg(strUser).arg(pass_show));
     Common::printInfo(QString("Connecting Data base server at %1, port %2...").arg(strHost).arg(portNum));
 
-    if (!m_db.open(strUser, strPass))
+    if (!mDB.open(strUser, strPass))
     {
         Common::printInfo("Failed!");
-        m_error = m_db.lastError();
-        Common::printError(m_error.text());
-        m_db = QSqlDatabase();
+        mError = mDB.lastError();
+        Common::printError(mError.text());
+        mDB = QSqlDatabase();
         QSqlDatabase::removeDatabase(SQL_CONNECTION_NAME);
         return false;
     }
@@ -120,9 +147,15 @@ bool Sql::init(QString strUser, QString strPass, QString strHost, int portNum, Q
     return true;
 }
 
+bool Sql::isOpened()
+{
+    return mDB.isOpen();
+}
+
+
 bool Sql::execString(QString text)
 {
-    QSqlQuery q(m_db);
+    QSqlQuery q(mDB);
     text = text.simplified();
     QStringList ls = text.split(';');
     bool result = true;
@@ -171,7 +204,7 @@ bool Sql::execFile(QString path)
 
 QSqlQuery Sql::queryPrepare(QString command)
 {
-    QSqlQuery q(m_db);
+    QSqlQuery q(mDB);
     if( !q.prepare(command))
         Sql::checkError("QSqlQuery::queryPrepare();", q);
 
@@ -207,7 +240,7 @@ bool Sql::isError(const QSqlQuery& q)
 
 QSqlQuery Sql::query(const QString cmd, const QVariantList args, bool isReturnValues)
 {
-    QSqlQuery q(m_db);
+    QSqlQuery q(mDB);
     QString newCmd = cmd;
 
     int marksCount = cmd.count('?');
@@ -260,7 +293,7 @@ QSqlQuery Sql::query(const QString cmd, const QVariantList args, bool isReturnVa
 
 bool Sql::transactionStart(QString title)
 {
-    QSqlQuery q(m_db);
+    QSqlQuery q(mDB);
     bool result = q.exec("START TRANSACTION");
     if( !result )
         Sql::checkError(QString("Sql::transactionStart():%1").arg(title), q);
@@ -272,7 +305,7 @@ bool Sql::transactionStart(QString title)
 
 bool Sql::transactionCommit(QString title)
 {
-    QSqlQuery q(m_db);
+    QSqlQuery q(mDB);
     bool result = q.exec("COMMIT");
     if( !result )
         Sql::checkError(QString("Sql::transactionCommit():%1").arg(title), q);
@@ -283,7 +316,7 @@ bool Sql::transactionCommit(QString title)
 
 bool Sql::transactionRollback(QString title)
 {
-    QSqlQuery q(m_db);
+    QSqlQuery q(mDB);
     bool result = q.exec("ROLLBACK");
     if( !result )
         Sql::checkError(QString("Sql::transactionRollback():%1").arg(title), q);
@@ -375,7 +408,7 @@ bool Sql::insertIfNotExists(const QString tableName, int id, QStringList colums,
             .arg(tableName)
             .arg(id);
 
-    QSqlQuery q(m_db);
+    QSqlQuery q(mDB);
 
     if( !q.prepare(cmd))
     {
@@ -390,7 +423,7 @@ QStringList Sql::getColumnStrings(const QString tableName, const QString columnN
 {
     QString cmd = QString("SELECT %1 FROM %2").arg(columnName).arg(tableName);
 
-    QSqlQuery q(m_db);
+    QSqlQuery q(mDB);
 
     if( !q.prepare(cmd))
     {

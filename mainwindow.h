@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QTimer>
 
 namespace Ui {
 class MainWindow;
@@ -11,6 +12,7 @@ class MainWindow : public QMainWindow
 {
     Q_OBJECT
     QIcon mIcon;
+    QTimer mTimer;
 public:
     explicit MainWindow(QWidget *parent = 0);
     ~MainWindow();
@@ -18,6 +20,9 @@ public:
 
 private:
     Ui::MainWindow *ui;
+
+protected slots:
+    void updateConnection();
 };
 
 #endif // MAINWINDOW_H

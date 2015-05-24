@@ -7,5 +7,6 @@
         <file>etc/images/icon-exit.png</file>
         <file>etc/fonts/fontawesome-webfont.ttf</file>
         <file>etc/images/none.png</file>
+        <file>etc/settings.ini</file>
     </qresource>
 </RCC>

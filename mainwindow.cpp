@@ -3,9 +3,10 @@
 
 #include <QLayout>
 #include <QTableWidget>
-#include <QFontDatabase>
-#include <QFont>
+#include <QSettings>
 #include "formlogin.h"
+#include "globals.h"
+#include "tools.h"
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -25,9 +26,23 @@ MainWindow::MainWindow(QWidget *parent) :
     QWidget* w = new FormLogin(this);
     ui->centralWidget->layout()->addWidget(w);
     // ui->centralWidget->layout()->removeWidget(w);
+
+    // gpSql->initFromIniFile(INI_FILE_PATH);
+
+    QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(updateConnection()));
+    mTimer.start(2000);
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::updateConnection()
+{
+    if(!gpSql->isOpened())
+    {
+        Common::printInfo("Not connected to DB. Trying to connect...");
+        gpSql->openFromIniFile(INI_FILE_PATH);
+    }
 }

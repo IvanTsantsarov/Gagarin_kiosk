@@ -22,8 +22,8 @@ class Sql
 
 protected:
 
-    QSqlError m_error;
-    QSqlDatabase m_db;
+    QSqlError mError;
+    QSqlDatabase mDB;
 
     static bool checkError(QString text, QSqlQuery q);
     QSqlQuery queryPrepare(QString command );
@@ -33,8 +33,10 @@ public:
 
     Sql();
     ~Sql();
-    bool init(QString strUser, QString strPass, QString strHost, int portNum, QString strNameDB);
-    void disconnect();
+    bool open(QString strUser, QString strPass, QString strHost, int portNum, QString strNameDB);
+    bool openFromIniFile(QString iniFilePath);
+    void close();
+    bool isOpened();
     void printAllDrivers();
 
     bool execString(QString text);
@@ -59,6 +61,7 @@ public:
     static QVariantList ARGS6( QVariant a1, QVariant a2, QVariant a3, QVariant a4, QVariant a5, QVariant a6 );
     static QVariantList ARGS7( QVariant a1, QVariant a2, QVariant a3, QVariant a4, QVariant a5, QVariant a6, QVariant a7 );
     static QVariantList ARGS8( QVariant a1, QVariant a2, QVariant a3, QVariant a4, QVariant a5, QVariant a6, QVariant a7, QVariant a8 );
+
 };
 
 #endif // SQL_H

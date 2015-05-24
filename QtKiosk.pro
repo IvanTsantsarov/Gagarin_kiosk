@@ -28,8 +28,8 @@ HEADERS  += mainwindow.h \
     tools/csv.h \
     tools/sql.h \
     tools.h \
-    tools/globals.h \
-    formlogin.h
+    formlogin.h \
+    globals.h
 
 FORMS    += mainwindow.ui \
     formlogin.ui
@@ -38,4 +38,5 @@ RESOURCES += \
     resources.qrc
 
 DISTFILES += \
-    etc/init.sql
+    etc/init.sql \
+    etc/settings.ini
