@@ -135,10 +135,9 @@ bool CommonGUI::setButtonSyle(QPushButton *btn)
     btn->setFlat(true);
     btn->setFocusPolicy(Qt::NoFocus);
     btn->setStyleSheet("background-image: url(:/etc/images/btn.png);");
-/*
     btn->setMinimumHeight(46);
     btn->setMinimumWidth(148);
-*/
+
 
     return true;
 }
