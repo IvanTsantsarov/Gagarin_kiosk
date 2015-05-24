@@ -8,5 +8,6 @@
         <file>etc/fonts/fontawesome-webfont.ttf</file>
         <file>etc/images/none.png</file>
         <file>etc/settings.ini</file>
+        <file>etc/init.sql</file>
     </qresource>
 </RCC>

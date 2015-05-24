@@ -10,7 +10,7 @@
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
-    mIcon(":/etc/icon.png"),
+    mIcon(":/etc/images/icon.png"),
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
@@ -18,6 +18,7 @@ MainWindow::MainWindow(QWidget *parent) :
     resize(1024, 700);
     move(0, 0);
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
+    setWindowIcon(mIcon);
 
 /*
     QWidget* w = new QWidget(this);

@@ -15,6 +15,9 @@ public:
     explicit FormLogin(QWidget *parent = 0);
     ~FormLogin();
 
+private slots:
+    void on_btn_clicked();
+
 private:
     Ui::FormLogin *ui;
 };
