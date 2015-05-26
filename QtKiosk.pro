@@ -19,7 +19,11 @@ SOURCES += main.cpp\
     tools/commongui.cpp \
     tools/csv.cpp \
     tools/sql.cpp \
-    formlogin.cpp
+    formlogin.cpp \
+    formnumpad.cpp \
+    buttonkbd.cpp \
+    keyboard.cpp \
+    formqwerty.cpp
 
 HEADERS  += mainwindow.h \
     tableguisql.h \
@@ -29,14 +33,19 @@ HEADERS  += mainwindow.h \
     tools/sql.h \
     tools.h \
     formlogin.h \
-    globals.h
+    globals.h \
+    formnumpad.h \
+    buttonkbd.h \
+    keyboard.h \
+    formqwerty.h
 
 FORMS    += mainwindow.ui \
-    formlogin.ui
+    formlogin.ui \
+    formnumpad.ui \
+    formqwerty.ui
 
 RESOURCES += \
     resources.qrc
 
 DISTFILES += \
-    etc/init.sql \
     etc/settings.ini

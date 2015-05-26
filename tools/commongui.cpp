@@ -2,6 +2,7 @@
 #include "common.h"
 #include <QTableWidgetItem>
 #include <QPushButton>
+#include <QFontDatabase>
 
 CommonGUI::CommonGUI()
 {
@@ -13,6 +14,21 @@ CommonGUI::~CommonGUI()
 
 }
 
+int CommonGUI::tableFill(QTableWidget* table, QSqlQuery& q, QList<bool>* verticalHeaderMarks)
+{
+    QList<RowStruct> ls;
+
+    do
+    {
+        RowStruct rs;
+        for( int col = 0; col < table->columnCount(); col ++ )
+            rs.appendItem(q.value(col));
+
+        ls.append(rs);
+    }while(q.next());
+
+    return CommonGUI::tableFill(table, ls, verticalHeaderMarks);
+}
 
 int CommonGUI::tableFill(QTableWidget* table, QList<RowStruct>& ls, QList<bool>* verticalHeaderMarks)
 {
@@ -127,17 +143,31 @@ QTableWidgetItem* CommonGUI::tableAddItem(QTableWidget *table, QString text, int
     return item;
 }
 
-bool CommonGUI::setButtonSyle(QPushButton *btn)
+bool CommonGUI::setButtonSyle(QPushButton *btn, int fontSize, bool isStyleSheet, bool isSize, QSize size)
 {
     if( !btn)
         return false;
 
     btn->setFlat(true);
     btn->setFocusPolicy(Qt::NoFocus);
-    btn->setStyleSheet("background-image: url(:/etc/images/btn.png);");
-    btn->setMinimumHeight(46);
-    btn->setMinimumWidth(148);
+    if( isStyleSheet)
+        btn->setStyleSheet("background-image: url(:/etc/images/btn.png); color: #FFFFFF");
 
+    if( !size.width() )
+        size.setWidth(148);
+
+    if( !size.height() )
+        size.setHeight(46);
+
+    if( isSize)
+    {
+        btn->setMinimumWidth(size.width());
+        btn->setMaximumWidth(size.width());
+        btn->setMinimumHeight(size.height());
+        btn->setMaximumHeight(size.height());
+    }
+
+    CommonGUI::setFont(btn, fontSize);
 
     return true;
 }
@@ -148,6 +178,17 @@ bool CommonGUI::setTransparentSyle(QWidget *w)
         return false;
     w->setStyleSheet("background-image: url(:/etc/images/none.png);");
 
+    return true;
+}
+
+bool CommonGUI::setFont(QWidget *w, int pointSize, bool isBold)
+{
+    if( !w)
+        return false;
+
+    QFontDatabase gFDB;
+    QFont f = gFDB.font( "Kelson Sans BG", isBold ? "Regular" : "Light", pointSize );
+    w->setFont(f);
     return true;
 }
 

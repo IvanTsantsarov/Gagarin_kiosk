@@ -20,18 +20,30 @@ MainWindow::MainWindow(QWidget *parent) :
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
     setWindowIcon(mIcon);
 
+    CommonGUI::setFont(ui->labelTask, 22, true);
+    ui->labelTask->setStyleSheet("background-image: url(:/etc/images/none.png); color:#FFFFFF");
+    ui->labelTask->setText("Вход");
+
+    CommonGUI::setFont(ui->labelWorker, 22);
+    ui->labelWorker->setStyleSheet("background-image: url(:/etc/images/none.png); color:#084638");
+    ui->labelWorker->setText("<Няма активен служител>");
+
+
 /*
     QWidget* w = new QWidget(this);
     w->resize(200, 200);
 */
+    gpSql->openFromIniFile(INI_FILE_PATH);
+
     QWidget* w = new FormLogin(this);
     ui->centralWidget->layout()->addWidget(w);
     // ui->centralWidget->layout()->removeWidget(w);
 
-    // gpSql->initFromIniFile(INI_FILE_PATH);
+
 
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(updateConnection()));
     mTimer.start(2000);
+
 }
 
 MainWindow::~MainWindow()

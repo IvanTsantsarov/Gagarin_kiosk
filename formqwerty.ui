@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FormQwerty</class>
+ <widget class="QWidget" name="FormQwerty">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>852</width>
+    <height>112</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <layout class="QGridLayout" name="gridLayout">
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <property name="spacing">
+      <number>0</number>
+     </property>
+     <item row="1" column="9">
+      <widget class="ButtonKBD" name="pushButton_18">
+       <property name="text">
+        <string>Ю</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="4">
+      <widget class="ButtonKBD" name="pushButton_12">
+       <property name="text">
+        <string>Г</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="9">
+      <widget class="ButtonKBD" name="pushButton_30">
+       <property name="text">
+        <string>Щ</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="5">
+      <widget class="ButtonKBD" name="pushButton_26">
+       <property name="text">
+        <string>Б</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="3">
+      <widget class="ButtonKBD" name="pushButton_24">
+       <property name="text">
+        <string>Ц</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="ButtonKBD" name="pushButton_22">
+       <property name="text">
+        <string>З</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="3">
+      <widget class="ButtonKBD" name="pushButton_4">
+       <property name="text">
+        <string>Р</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="0">
+      <widget class="ButtonKBD" name="pushButton_21">
+       <property name="text">
+        <string>З</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="7">
+      <widget class="ButtonKBD" name="pushButton_17">
+       <property name="text">
+        <string>К</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="ButtonKBD" name="pushButton_2">
+       <property name="text">
+        <string>В</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="5">
+      <widget class="ButtonKBD" name="pushButton_10">
+       <property name="text">
+        <string>Ъ</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="9">
+      <widget class="ButtonKBD" name="pushButton_6">
+       <property name="text">
+        <string>П</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="4">
+      <widget class="ButtonKBD" name="pushButton_25">
+       <property name="text">
+        <string>Ж</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="6">
+      <widget class="ButtonKBD" name="pushButton_14">
+       <property name="text">
+        <string>Й</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="8">
+      <widget class="ButtonKBD" name="pushButton_29">
+       <property name="text">
+        <string>Ш</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="ButtonKBD" name="pushButton_16">
+       <property name="text">
+        <string>С</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="ButtonKBD" name="pushButton_3">
+       <property name="text">
+        <string>Е</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="7">
+      <widget class="ButtonKBD" name="pushButton_8">
+       <property name="text">
+        <string>И</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="ButtonKBD" name="pushButton_13">
+       <property name="text">
+        <string>Д</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="6">
+      <widget class="ButtonKBD" name="pushButton_27">
+       <property name="text">
+        <string>Н</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="ButtonKBD" name="pushButton_19">
+       <property name="text">
+        <string>А</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="8">
+      <widget class="ButtonKBD" name="pushButton_20">
+       <property name="text">
+        <string>Л</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="7">
+      <widget class="ButtonKBD" name="pushButton_28">
+       <property name="text">
+        <string>М</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="8">
+      <widget class="ButtonKBD" name="pushButton_7">
+       <property name="text">
+        <string>О</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="4">
+      <widget class="ButtonKBD" name="pushButton_5">
+       <property name="text">
+        <string>Т</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="2">
+      <widget class="ButtonKBD" name="pushButton_23">
+       <property name="text">
+        <string>Ь</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="3">
+      <widget class="ButtonKBD" name="pushButton_11">
+       <property name="text">
+        <string>Ф</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="0">
+      <widget class="ButtonKBD" name="pushButton">
+       <property name="text">
+        <string>Я</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="5">
+      <widget class="ButtonKBD" name="pushButton_15">
+       <property name="text">
+        <string>Х</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="6">
+      <widget class="ButtonKBD" name="pushButton_9">
+       <property name="text">
+        <string>У</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <property name="spacing">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="ButtonKBD" name="pushButton_31">
+       <property name="text">
+        <string>,</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="ButtonKBD" name="pushButton_32">
+       <property name="text">
+        <string>.</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="ButtonKBD" name="pushButton_37">
+       <property name="text">
+        <string>:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="ButtonKBD" name="pushButton_36">
+       <property name="text">
+        <string>-</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="ButtonKBD" name="pushButton_33">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="text">
+        <string> </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="ButtonKBD" name="pushButton_34">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="text">
+        <string>bs</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="ButtonKBD" name="pushButton_35">
+       <property name="text">
+        <string>cr</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ButtonKBD</class>
+   <extends>QPushButton</extends>
+   <header>buttonkbd.h</header>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>pushButton</tabstop>
+  <tabstop>pushButton_2</tabstop>
+  <tabstop>pushButton_3</tabstop>
+  <tabstop>pushButton_4</tabstop>
+  <tabstop>pushButton_5</tabstop>
+  <tabstop>pushButton_10</tabstop>
+  <tabstop>pushButton_9</tabstop>
+  <tabstop>pushButton_8</tabstop>
+  <tabstop>pushButton_7</tabstop>
+  <tabstop>pushButton_6</tabstop>
+  <tabstop>pushButton_19</tabstop>
+  <tabstop>pushButton_16</tabstop>
+  <tabstop>pushButton_13</tabstop>
+  <tabstop>pushButton_11</tabstop>
+  <tabstop>pushButton_12</tabstop>
+  <tabstop>pushButton_15</tabstop>
+  <tabstop>pushButton_14</tabstop>
+  <tabstop>pushButton_17</tabstop>
+  <tabstop>pushButton_20</tabstop>
+  <tabstop>pushButton_18</tabstop>
+  <tabstop>pushButton_21</tabstop>
+  <tabstop>pushButton_22</tabstop>
+  <tabstop>pushButton_23</tabstop>
+  <tabstop>pushButton_24</tabstop>
+  <tabstop>pushButton_25</tabstop>
+  <tabstop>pushButton_26</tabstop>
+  <tabstop>pushButton_27</tabstop>
+  <tabstop>pushButton_28</tabstop>
+  <tabstop>pushButton_29</tabstop>
+  <tabstop>pushButton_30</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

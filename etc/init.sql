@@ -2,30 +2,29 @@
 DROP TABLE IF EXISTS material CASCADE;
 DROP TABLE IF EXISTS machine CASCADE;
 DROP TABLE IF EXISTS worker CASCADE;
+DROP TABLE IF EXISTS task CASCADE;
 DROP TABLE IF EXISTS event CASCADE;
 DROP TABLE IF EXISTS log CASCADE;
-DROP TABLE IF EXISTS task CASCADE;
 DROP TABLE IF EXISTS production CASCADE;
 DROP TABLE IF EXISTS survey CASCADE;
 
 CREATE TABLE provider
 (
-  id int NOT NULL UNIQUE,
+  id SERIAL,
   "name" character varying(100),
   CONSTRAINT pkey_provider PRIMARY KEY (id)
 );
 
 CREATE TABLE material
 (
-  id int NOT NULL UNIQUE,
+  id SERIAL,
   "name" character varying(200),
-  batches smallint,
   CONSTRAINT pkey_material PRIMARY KEY (id)
 );
 
 CREATE TABLE machine
 (
-  id int NOT NULL UNIQUE,
+  id SERIAL,
   "type" smallint,
   "name" character varying(100),
   ip character varying(15),
@@ -34,11 +33,25 @@ CREATE TABLE machine
 
 CREATE TABLE worker
 (
-  id int NOT NULL UNIQUE,
+  id SERIAL,
   id_internal int NOT NULL UNIQUE,
   "name" character varying(100),
   pin character varying(4),
   CONSTRAINT pkey_worker PRIMARY KEY (id)
+);
+
+CREATE TABLE task
+(
+    id SERIAL,
+    id_provider int,
+    id_material int,
+    id_machine int,
+    quantity int,
+    circulacions int,
+    status smallint,
+    "desc" text,
+    note text,
+    CONSTRAINT pkey_task PRIMARY KEY (id)
 );
 
 CREATE TABLE event
@@ -61,17 +74,7 @@ CREATE TABLE log
     CONSTRAINT pkey_log PRIMARY KEY (id)
 );
 
-CREATE TABLE task
-(
-    id int NOT NULL UNIQUE,
-    id_provider int,
-    id_machine int,
-    quantity float,
-    circulacions int,
-    status smallint,
-    "desc" text,
-    CONSTRAINT pkey_task PRIMARY KEY (id)
-);
+
 
 CREATE TABLE production
 (
@@ -89,7 +92,7 @@ CREATE TABLE production
 CREATE TABLE survey
 (
     id int NOT NULL UNIQUE,
-    id_machine int,
+    machine_type smallint,
     phase int,
     optional boolean,
     "desc" character varying(150),

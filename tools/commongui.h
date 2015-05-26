@@ -3,6 +3,8 @@
 
 #include <QVariantList>
 #include <QColor>
+#include <QSize>
+#include <QSqlQuery>
 
 
 #define VERTICAL_HEADER_FLAG '*'
@@ -50,6 +52,7 @@ public:
     CommonGUI();
     ~CommonGUI();
 
+    static int tableFill(QTableWidget* table, QSqlQuery& q, QList<bool>* verticalHeaderMarks = NULL);
     static int tableFill(QTableWidget* table, QList<RowStruct> &ls, QList<bool> *verticalHeaderMarks = NULL);
     static void tableClear(QTableWidget *table);
     static void tableUpdateRowFlag(QTableWidget* table, int dataColIndex);
@@ -57,8 +60,9 @@ public:
     static QVariant tableGetItemData(QTableWidgetItem* item);
     static void tableSetRowColor(QTableWidget *table, int row = 0, QColor color = QColor("#FFFFFF"));
     static QTableWidgetItem *tableAddItem(QTableWidget* table, QString text, int row, int col, int insertRow = -1, bool isFlags = true);
-    static bool setButtonSyle(QPushButton* btn);
+    static bool setButtonSyle(QPushButton* btn, int fontSize = 16, bool isStyleSheet = true, bool isSize = false, QSize size = QSize(0,0));
     static bool setTransparentSyle(QWidget* w);
+    static bool setFont(QWidget* w, int pointSize = 16, bool isBold = false);
 };
 
 #endif // COMMONGUI_H

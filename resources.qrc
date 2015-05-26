@@ -9,5 +9,8 @@
         <file>etc/images/none.png</file>
         <file>etc/settings.ini</file>
         <file>etc/init.sql</file>
+        <file>etc/fill.sql</file>
+        <file>etc/images/green.png</file>
+        <file>etc/images/header.jpg</file>
     </qresource>
 </RCC>
