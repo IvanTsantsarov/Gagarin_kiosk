@@ -12,5 +12,9 @@
         <file>etc/fill.sql</file>
         <file>etc/images/green.png</file>
         <file>etc/images/header.jpg</file>
+        <file>etc/images/error.png</file>
+        <file>etc/images/information.png</file>
+        <file>etc/images/question.png</file>
+        <file>etc/images/warning.png</file>
     </qresource>
 </RCC>

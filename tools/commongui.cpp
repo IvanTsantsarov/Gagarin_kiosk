@@ -1,8 +1,15 @@
-#include "commongui.h"
-#include "common.h"
 #include <QTableWidgetItem>
 #include <QPushButton>
 #include <QFontDatabase>
+#include <QPropertyAnimation>
+#include <QMessageBox>
+#include <QFileDialog>
+#include <QMainWindow>
+
+
+#include "commongui.h"
+#include "common.h"
+
 
 CommonGUI::CommonGUI()
 {
@@ -14,15 +21,57 @@ CommonGUI::~CommonGUI()
 
 }
 
-int CommonGUI::tableFill(QTableWidget* table, QSqlQuery& q, QList<bool>* verticalHeaderMarks)
+bool CommonGUI::tableSetStyle(QTableWidget *table, int fontSize, int fontSizeHeader)
 {
+    if( !table)
+        return false;
+
+    CommonGUI::setFont( table, fontSize );
+    CommonGUI::setFont( (QWidget*)table->verticalHeader(), fontSizeHeader, true);
+    CommonGUI::setFont( (QWidget*)table->horizontalHeader(), fontSizeHeader, true );
+
+    table->setStyleSheet("background-image: url(:/etc/images/none.png); selection-color: white; selection-background-color: #084638;");
+
+    QPalette* palette = new QPalette();
+    palette->setColor(QPalette::Text,"#084638");
+    palette->setColor(QPalette::Highlight,"#FF0000"); // TODO: selection color of the table row
+    table->setPalette(*palette);
+    return true;
+}
+
+bool CommonGUI::tableSetTextAligment(QTableWidget *table, int aligment)
+{
+    if( !table)
+        return false;
+
+    for( int row = 0; row < table->rowCount(); row ++ )
+        for( int col = 0; col < table->columnCount(); col ++ )
+        {
+            QTableWidgetItem* item = table->item(row, col);
+            if( item )
+                item->setTextAlignment(aligment);
+        }
+
+    return true;
+}
+
+int CommonGUI::tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount,  QList<bool>* verticalHeaderMarks)
+{
+    if( !table)
+        return -1;
+
     QList<RowStruct> ls;
 
     do
     {
         RowStruct rs;
         for( int col = 0; col < table->columnCount(); col ++ )
-            rs.appendItem(q.value(col));
+        {
+            for( int di = 0; di < dataValuesCount; di ++)
+                rs.appendData(q.value(di));
+
+            rs.appendItem(q.value(dataValuesCount + col));
+        }
 
         ls.append(rs);
     }while(q.next());
@@ -213,3 +262,137 @@ void CommonGUI::tableUpdateRowFlag(QTableWidget* table, int dataColIndex)
             headerItem->setText(QString("%1 %2").arg(row+1).arg(isFlag ? VERTICAL_HEADER_FLAG_STRING : ""));
     }
 }
+
+QString CommonGUI::askForDir(QString dirStr, QString title, QStandardPaths::StandardLocation dirType)
+{
+    if( dirStr.isEmpty() )
+        dirStr = QStandardPaths::displayName(dirType);
+
+    QFileDialog dialog;
+    dialog.setFileMode(QFileDialog::Directory);
+    dialog.setOption(QFileDialog::ShowDirsOnly);
+    dialog.setDirectory(dirStr);
+
+    dialog.setLabelText(QFileDialog::Accept, "Избери" );
+    dialog.setLabelText(QFileDialog::Reject, "Отказ" );
+    dialog.setWindowTitle(title);
+    dialog.setLabelText(QFileDialog::FileName, "Име на файла:");
+
+    if( !dialog.exec() )
+        return QString();
+
+    QStringList ls = dialog.selectedFiles();
+    if( ls.count() < 1 )
+        return QString();
+
+    return ls.first();
+}
+
+// returns empty string if nothing is selected
+// fileNameFilter is in form "*.exe;*.bin..."
+QString CommonGUI::askForPath(QString dirStr, QString fileNameFilter, QString title, QString fileName)
+{
+    if( dirStr.isEmpty() )
+        dirStr = QStandardPaths::displayName(QStandardPaths::DocumentsLocation) + QDir::separator();
+
+    QDir dir(dirStr);
+    if( !dir.exists())
+        return QString();
+
+    QFileDialog dialog;
+    dialog.setFileMode(QFileDialog::AnyFile);
+    dialog.setNameFilter(fileNameFilter);
+    dialog.setDirectory(dirStr);
+    dialog.setLabelText(QFileDialog::FileName, "Име на файла:");
+    dialog.setLabelText(QFileDialog::Accept, "Избери" );
+    dialog.setLabelText(QFileDialog::Reject, "Отказ" );
+    dialog.setWindowTitle(title);
+
+    // dialog.setLabelText(QFileDialog::LookIn,  );
+
+
+    if( !dialog.exec() )
+        return QString();
+
+    QStringList ls = dialog.selectedFiles();
+    if( ls.count() < 1 )
+        return QString();
+
+    return ls.first();
+}
+
+int CommonGUI::drawText(QPainter *painter, const QPointF offset, const int width, QString str, int border)
+{
+    if( !painter)
+        return -1;
+
+    QFontMetrics fm(painter->font());
+
+    // draw line
+    if( fm.width(str) <= width )
+    {
+        painter->drawText(offset, str );
+        return fm.height();
+    }
+
+    // draw multiline
+    int strLen = str.length();
+    int lastSpace = -1;
+    bool isWidthEnd = false;
+    QString strDraw = str;
+    int offsetY = offset.y();
+
+    for( int i = 0; i < strLen; i ++)
+    {
+        if( strDraw[i].isSpace() )
+            lastSpace = i;
+
+
+        if( !isWidthEnd )
+        {
+            QString strCut = strDraw.left(i);
+            if( fm.width(strCut) > width )
+                isWidthEnd = true;
+        }
+
+        if( isWidthEnd && lastSpace >= 0)
+        {
+            painter->drawText(QPointF(offset.x(), offsetY), strDraw.left(lastSpace).trimmed());
+            offsetY += fm.height() + border;
+
+            strLen -= lastSpace;
+            strDraw = str.right(strLen);
+            i = 0;
+            lastSpace = -1;
+
+        }
+    }
+
+    painter->drawText(QPointF(offset.x(), offsetY), strDraw.trimmed() );
+    offsetY += fm.height() + border;
+
+    return offsetY - offset.y();
+}
+
+
+void CommonGUI::msgOK(QString txt, QWidget *parent)
+{
+    QMessageBox mb(parent);
+    mb.show();
+
+    QPoint currPos = mb.pos();
+    QPoint destPos(0, 0);
+    QSize sz = mb.size();
+
+    QPropertyAnimation* anim = new QPropertyAnimation(&mb, "geometry");
+    anim->setDuration(200);// chose the value that fits you
+    anim->setStartValue(QRect( currPos, sz) );
+    //mAnim->setEasingCurve(QEasingCurve::OutExpo);
+    anim->setEasingCurve(QEasingCurve::OutCirc);
+    anim->setEndValue(QRect( destPos, sz) );
+    anim->start(QPropertyAnimation::DeleteWhenStopped);
+
+    mb.exec();
+
+}
+

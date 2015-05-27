@@ -22,6 +22,8 @@ public:
 private slots:
     void on_btn_clicked();
 
+    void showNumpad();
+
 private:
     Ui::FormLogin *ui;
 };

@@ -7,11 +7,6 @@
 #include <QString>
 #include <QStringList>
 #include <QDateTime>
-#include <QStandardPaths>
-
-#ifdef PAINTER
-#include <QPainter>
-#endif
 
 #define LOG_FILE "log.txt"
 
@@ -40,19 +35,8 @@ public:
     static QString formatInt(int value);
     static QString formatValue(float value);
     static QString formatQVariant(QVariant value);
-#ifdef GUI
-    static QString askForDir(QString dirStr, QString title = "Моля, изберете директория", QStandardPaths::StandardLocation dirType = QStandardPaths::DocumentsLocation);
-    static QString askForPath(QString dirStr = "", QString fileNameFilter = "*.*", QString title = "Изберете име на файл", QString fileName = "");
-#endif
     static QString chooseUniqueFileName(QDir dir, QString base = "noname", QString extension = "txt");
-
-#ifdef PAINTER
-    static int drawText(QPainter *painter, const QPointF offset, const int width, QString str, int border = 0);
-#endif
-
-    static void addVertionToTitle(QMainWindow* mainWindow);
-
-
+    static QString getVersionString();
 };
 
 #endif

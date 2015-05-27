@@ -13,6 +13,8 @@ MainWindow::MainWindow(QWidget *parent) :
     mIcon(":/etc/images/icon.png"),
     ui(new Ui::MainWindow)
 {
+    mWorkerId = mMachineId = -1;
+
     ui->setupUi(this);
     // showFullScreen();
     resize(1024, 700);
@@ -38,7 +40,6 @@ MainWindow::MainWindow(QWidget *parent) :
     QWidget* w = new FormLogin(this);
     ui->centralWidget->layout()->addWidget(w);
     // ui->centralWidget->layout()->removeWidget(w);
-
 
 
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(updateConnection()));

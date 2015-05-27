@@ -4,6 +4,13 @@
 #define CSV_DELIMETERS_COUNT 3
 #define INI_FILE_PATH ":etc/settings.ini"
 
+#define DT_TABLEWIDGET_FORMAT "dd.MM.yyyy HH:mm"
+#define DATE_TABLEWIDGET_FORMAT    "dd.MM.yyyy"
+#define TIME_TABLEWIDGET_FORMAT    "HH:mm"
+
+#define VERSION_MAJOR 1
+#define VERSION_MINOR "01"
+
 class Sql;
 extern Sql* gpSql;
 

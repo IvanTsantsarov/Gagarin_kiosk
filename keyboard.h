@@ -5,14 +5,12 @@
 
 class QLineEdit;
 class ButtonKBD;
-class QPropertyAnimation;
 class QLayout;
 
 class Keyboard : public QWidget
 {
     Q_OBJECT
     QLineEdit* mLineEdit;
-    QPropertyAnimation* mAnim;
 public:
     explicit Keyboard();
     ~Keyboard();

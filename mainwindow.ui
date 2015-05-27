@@ -30,7 +30,8 @@
     <normaloff>:/etc/icon.png</normaloff>:/etc/icon.png</iconset>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-image: url(:/etc/background.jpg) ;</string>
+   <string notr="true">background-image: url(:/etc/background.jpg) ;
+text-align:center;</string>
   </property>
   <widget class="QWidget" name="centralWidget">
    <property name="styleSheet">

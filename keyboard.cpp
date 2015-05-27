@@ -8,14 +8,11 @@
 Keyboard::Keyboard()
 {
     mLineEdit = NULL;
-    mAnim = NULL;
     setStyleSheet("background-color:#FFFFFF");
 }
 
 Keyboard::~Keyboard()
 {
-    if( mAnim)
-        delete mAnim;
 }
 
 
@@ -33,14 +30,14 @@ bool Keyboard::setLineEdit(QLineEdit *lineEdit)
     // move(pos);
     show();
 
-    if( mAnim)
-        delete mAnim;
+    QPropertyAnimation* anim = new QPropertyAnimation(this, "geometry");
+    anim->setDuration(200);// chose the value that fits you
+    anim->setStartValue(QRect( currPos, size()) );
+    //mAnim->setEasingCurve(QEasingCurve::OutExpo);
+    anim->setEasingCurve(QEasingCurve::OutCirc);
+    anim->setEndValue(QRect( destPos, size()) );
+    anim->start(QPropertyAnimation::DeleteWhenStopped);
 
-    mAnim = new QPropertyAnimation(this, "geometry");
-    mAnim->setDuration(100);// chose the value that fits you
-    mAnim->setStartValue(QRect( currPos, size()) );
-    mAnim->setEndValue(QRect( destPos, size()) );
-    mAnim->start();
 
     return true;
 }

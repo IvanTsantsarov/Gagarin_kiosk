@@ -11,7 +11,6 @@ greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 TARGET = QtKiosk
 TEMPLATE = app
 
-
 SOURCES += main.cpp\
         mainwindow.cpp \
     tableguisql.cpp \
@@ -23,7 +22,8 @@ SOURCES += main.cpp\
     formnumpad.cpp \
     buttonkbd.cpp \
     keyboard.cpp \
-    formqwerty.cpp
+    formqwerty.cpp \
+    messagebox.cpp
 
 HEADERS  += mainwindow.h \
     tableguisql.h \
@@ -37,12 +37,14 @@ HEADERS  += mainwindow.h \
     formnumpad.h \
     buttonkbd.h \
     keyboard.h \
-    formqwerty.h
+    formqwerty.h \
+    messagebox.h
 
 FORMS    += mainwindow.ui \
     formlogin.ui \
     formnumpad.ui \
-    formqwerty.ui
+    formqwerty.ui \
+    messagebox.ui
 
 RESOURCES += \
     resources.qrc

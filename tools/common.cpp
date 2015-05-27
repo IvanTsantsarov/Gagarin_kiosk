@@ -3,19 +3,13 @@
 #include <QDate>
 #include <QDir>
 #include <QProcess>
-#ifdef GUI
-    #include <QFileDialog>
-    #include <QMainWindow>
-#endif
 
 #include <math.h>
 
 
 #include "common.h"
 
-#ifdef GLOBALS_INCLUDE
-    #include "globals.h"
-#endif
+#include "globals.h"
 
 #ifdef __linux__
     #define NEW_LINE "\n"
@@ -137,66 +131,7 @@ QString Common::formatQVariant(QVariant value)
     return result;
 }
 
-#ifdef GUI
-// returns empty string if nothing is selected
-QString Common::askForDir(QString dirStr, QString title, QStandardPaths::StandardLocation dirType)
-{
-    if( dirStr.isEmpty() )
-        dirStr = QStandardPaths::displayName(dirType);
 
-    QFileDialog dialog;
-    dialog.setFileMode(QFileDialog::Directory);
-    dialog.setOption(QFileDialog::ShowDirsOnly);
-    dialog.setDirectory(dirStr);
-
-    dialog.setLabelText(QFileDialog::Accept, "Избери" );
-    dialog.setLabelText(QFileDialog::Reject, "Отказ" );
-    dialog.setWindowTitle(title);
-    dialog.setLabelText(QFileDialog::FileName, "Име на файла:");
-
-    if( !dialog.exec() )
-        return QString();
-
-    QStringList ls = dialog.selectedFiles();
-    if( ls.count() < 1 )
-        return QString();
-
-    return ls.first();
-}
-
-// returns empty string if nothing is selected
-// fileNameFilter is in form "*.exe;*.bin..."
-QString Common::askForPath(QString dirStr, QString fileNameFilter, QString title, QString fileName)
-{
-    if( dirStr.isEmpty() )
-        dirStr = QStandardPaths::displayName(QStandardPaths::DocumentsLocation) + QDir::separator();
-
-    QDir dir(dirStr);
-    if( !dir.exists())
-        return QString();
-
-    QFileDialog dialog;
-    dialog.setFileMode(QFileDialog::AnyFile);
-    dialog.setNameFilter(fileNameFilter);
-    dialog.setDirectory(dirStr);
-    dialog.setLabelText(QFileDialog::FileName, "Име на файла:");
-    dialog.setLabelText(QFileDialog::Accept, "Избери" );
-    dialog.setLabelText(QFileDialog::Reject, "Отказ" );
-    dialog.setWindowTitle(title);
-
-    // dialog.setLabelText(QFileDialog::LookIn,  );
-
-
-    if( !dialog.exec() )
-        return QString();
-
-    QStringList ls = dialog.selectedFiles();
-    if( ls.count() < 1 )
-        return QString();
-
-    return ls.first();
-}
-#endif // #ifdef GUI
 
 QString Common::chooseUniqueFileName(QDir dir, QString base, QString extension)
 {
@@ -215,75 +150,14 @@ QString Common::chooseUniqueFileName(QDir dir, QString base, QString extension)
         isExist = fi.exists();
     }while(isExist);
 
+
+
     return name;
 }
 
 
-#ifdef PAINTER
-int Common::drawText(QPainter *painter, const QPointF offset, const int width, QString str, int border)
+
+QString Common::getVersionString()
 {
-    if( !painter)
-        return -1;
-
-    QFontMetrics fm(painter->font());
-
-    // draw line
-    if( fm.width(str) <= width )
-    {
-        painter->drawText(offset, str );
-        return fm.height();
-    }
-
-    // draw multiline
-    int strLen = str.length();
-    int lastSpace = -1;
-    bool isWidthEnd = false;
-    QString strDraw = str;
-    int offsetY = offset.y();
-
-    for( int i = 0; i < strLen; i ++)
-    {
-        if( strDraw[i].isSpace() )
-            lastSpace = i;
-
-
-        if( !isWidthEnd )
-        {
-            QString strCut = strDraw.left(i);
-            if( fm.width(strCut) > width )
-                isWidthEnd = true;
-        }
-
-        if( isWidthEnd && lastSpace >= 0)
-        {
-            painter->drawText(QPointF(offset.x(), offsetY), strDraw.left(lastSpace).trimmed());
-            offsetY += fm.height() + border;
-
-            strLen -= lastSpace;
-            strDraw = str.right(strLen);
-            i = 0;
-            lastSpace = -1;
-
-        }
-    }
-
-    painter->drawText(QPointF(offset.x(), offsetY), strDraw.trimmed() );
-    offsetY += fm.height() + border;
-
-    return offsetY - offset.y();
+    return QString("%1.%2").arg(VERSION_MAJOR).arg(VERSION_MINOR);
 }
-
-void Common::addVertionToTitle(QMainWindow *mainWindow)
-{
-    if( !mainWindow)
-    {
-        Common::printError("Common::addVertionToTitle(): mainWindow is NULL");
-        return;
-    }
-
-    QString title = mainWindow->windowTitle();
-    title = QString("%1 (версия %2.%3)").arg(title).arg(HERTI_VERSION_MAJOR).arg(HERTI_VERSION_MINOR);
-    mainWindow->setWindowTitle(title);
-}
-
-#endif // #ifdef PAINTER
