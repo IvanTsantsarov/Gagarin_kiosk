@@ -1,11 +1,11 @@
 #include <QTableWidgetItem>
 #include <QPushButton>
 #include <QFontDatabase>
-#include <QPropertyAnimation>
 #include <QMessageBox>
 #include <QFileDialog>
 #include <QMainWindow>
 #include <QHeaderView>
+#include <QScrollBar>
 
 
 #include "commongui.h"
@@ -26,6 +26,20 @@ bool CommonGUI::tableAdjustColumns(QTableWidget *table)
     if( !table)
         return false;
 
+    int realSize = 0;
+    for( int col = 0; col < table->columnCount(); col ++)
+        realSize += table->columnWidth(col);
+
+    QScrollBar* scroll = table->verticalScrollBar();
+
+    int frameWidth = table->frameWidth();
+    int size = table->width() - table->verticalHeader()->width() - 2*frameWidth - (scroll ? scroll->width() : 0);
+
+    for( int col = 0; col < table->columnCount(); col ++)
+    {
+        int newWidth = table->columnWidth(col) * size / realSize;
+        table->setColumnWidth(col, newWidth);
+    }
 
     return true;
 }
@@ -50,6 +64,8 @@ bool CommonGUI::tableSetStyle(QTableWidget *table, int fontSize, int fontSizeHea
     table->setPalette(*palette);
 
     table->setFrameShape(QFrame::NoFrame);
+    //table->setFrameShadow(QFrame::Plain);
+
     return true;
 }
 
@@ -389,4 +405,89 @@ int CommonGUI::drawText(QPainter *painter, const QPointF offset, const int width
 }
 
 
+int CommonGUI::widgetGetCenterX(QWidget *w, QWidget *wDest)
+{
+    if( !w || !wDest)
+        return 0;
+    return wDest->pos().x() + (wDest->width() - w->width()) / 2;
+}
 
+int CommonGUI::widgetGetCenterY(QWidget *w, QWidget *wDest)
+{
+    if( !w || !wDest)
+        return 0;
+    return wDest->pos().y() + (wDest->height() - w->height()) / 2;
+}
+
+QPoint CommonGUI::widgetGetCenterPosition(QWidget *w, QWidget *wDest)
+{
+    if( !w || !wDest)
+        return QPoint(0, 0);
+
+    return QPoint( widgetGetCenterX(w, wDest), widgetGetCenterY(w, wDest));
+}
+
+bool CommonGUI::widgetFade(QWidget *w, bool isFadeIn, int durationMilisec, const QEasingCurve &curve)
+{
+    if( !w)
+        return false;
+
+    QPropertyAnimation *anim = new QPropertyAnimation(w, "windowOpacity");
+    anim->setDuration(durationMilisec);
+    if( isFadeIn)
+    {
+        anim->setStartValue(0.0);
+        anim->setEndValue(1.0);
+    }else
+    {
+        anim->setStartValue(1.0);
+        anim->setEndValue(0.0);
+    }
+
+    anim->setEasingCurve(curve);
+    anim->start(QAbstractAnimation::DeleteWhenStopped);
+    return true;
+}
+
+bool CommonGUI::widgetSlide(QWidget *w, QPoint start, QPoint end, int durationMilisec, const QEasingCurve& curve )
+{
+    if( !w)
+        return false;
+
+    QSize sz = w->size();
+
+    QPropertyAnimation* anim = new QPropertyAnimation(w, "geometry");
+    anim->setDuration(durationMilisec);// chose the value that fits you
+    anim->setStartValue(QRect( start, sz) );
+    anim->setEasingCurve(curve);
+    anim->setEndValue(QRect( end, sz) );
+    anim->start(QPropertyAnimation::DeleteWhenStopped);
+
+    return true;
+}
+
+bool CommonGUI::widgetSlideCenterBottom(QWidget *w, QWidget *wDest, bool isUp, int durationMilisec, const QEasingCurve &curve)
+{
+    if( !w || !wDest)
+        return false;
+
+    QPoint p1( CommonGUI::widgetGetCenterX(w, wDest), wDest->rect().bottom());
+    QPoint p2( p1.x(), CommonGUI::widgetGetCenterY(w, wDest));
+
+    if( isUp )
+        CommonGUI::widgetSlide(w, p1, p2, durationMilisec, curve);
+    else
+        CommonGUI::widgetSlide(w, p2, p1, durationMilisec, curve);
+
+    return true;
+}
+
+bool CommonGUI::widgetSlideBeneath(QWidget *w, QWidget *wDest, bool isCentered, int durationMilisec, const QEasingCurve &curve)
+{
+    if( !w || !wDest)
+        return false;
+    QPoint p1 = w->pos();
+    QPoint p2 = wDest->mapToGlobal(QPoint(isCentered ? (wDest->width()-w->width()) / 2:0, wDest->height()));
+    CommonGUI::widgetSlide(w, p1, p2, durationMilisec, curve);
+    return true;
+}

@@ -7,6 +7,7 @@
 #include <QSqlQuery>
 #include <QStandardPaths>
 #include <QPainter>
+#include <QPropertyAnimation>
 
 #define GREEN_DARK "#084638"
 #define GREEN_LIGHT "#00724f"
@@ -25,6 +26,8 @@
 class QTableWidget;
 class QTableWidgetItem;
 class QPushButton;
+class QWidget;
+class QPoint;
 
 
 struct RowStructItem
@@ -65,6 +68,7 @@ public:
     CommonGUI();
     ~CommonGUI();
 
+    static bool tableAdjustColumns(QTableWidget* table);
     static bool tableSetStyle(QTableWidget* table, int fontSize = 18, int fontSizeHeader = 16);
     static bool tableSetTextAligment(QTableWidget *table, int aligment = Qt::AlignBottom|Qt::AlignLeft);
     static int tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount = 0, QList<bool>* verticalHeaderMarks = NULL);
@@ -84,6 +88,17 @@ public:
 
     static int drawText(QPainter *painter, const QPointF offset, const int width, QString str, int border = 0);
     static void addVertionToTitle(QMainWindow* mainWindow);
+
+
+    static int widgetGetCenterX(QWidget *w, QWidget *wDest);
+    static int widgetGetCenterY(QWidget *w, QWidget *wDest);
+    static QPoint widgetGetCenterPosition(QWidget *w, QWidget* wDest );
+
+    static bool widgetFade(QWidget* w, bool isFadeIn = true, int durationMilisec = 200, const QEasingCurve& curve = QEasingCurve::Linear);
+
+    static bool widgetSlide(QWidget* w, QPoint start, QPoint end, int durationMilisec = 200, const QEasingCurve& curve = QEasingCurve::OutCirc);
+    static bool widgetSlideCenterBottom(QWidget* w, QWidget* wDest, bool isUp = false, int durationMilisec = 200, const QEasingCurve& curve = QEasingCurve::OutCirc);
+    static bool widgetSlideBeneath(QWidget* w, QWidget* wDest, bool isCentered = true, int durationMilisec = 200, const QEasingCurve& curve = QEasingCurve::OutCirc);
 };
 
 #endif // COMMONGUI_H

@@ -37,6 +37,7 @@ CREATE TABLE worker
   id_internal int NOT NULL UNIQUE,
   "name" character varying(100),
   pin character varying(4),
+  machines integer[],
   CONSTRAINT pkey_worker PRIMARY KEY (id)
 );
 

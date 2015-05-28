@@ -10,6 +10,36 @@
 #define SQL_DRIVER "QPSQL"
 #define SQL_CONNECTION_NAME "herti"
 
+class SqlResult
+{
+    QSqlQuery mQuery;
+
+    friend class Sql;
+
+public:
+    QVariant byName(QString name, int row = 0)
+    {
+        mQuery.seek(row, false);
+        return mQuery.value(name);
+    }
+
+    QVariant byIndex(int col, int row = 0)
+    {
+        mQuery.seek(row, false);
+        return mQuery.value(col);
+    }
+
+    int rowsCount()
+    {
+        return mQuery.size();
+    }
+
+    bool isError()
+    {
+        return  mQuery.lastError().type() != QSqlError::NoError;
+    }
+};
+
 
 class Sql
 {
@@ -19,6 +49,7 @@ class Sql
 //    int mSID_COURT;
 //    int mCOURT_CODE;
 //    QString mEGN;
+
 
 protected:
 
@@ -46,6 +77,7 @@ public:
     static bool isError(const QSqlQuery& q);
 
     QSqlQuery query(const QString cmd, const QVariantList args = QVariantList(), bool isReturnValues = true);
+    SqlResult queryFast(const QString cmd, const QVariantList args = QVariantList(), bool isReturnValues = true);
     bool transactionStart(QString title = QString());
     bool transactionCommit(QString title = QString());
     bool transactionRollback(QString title = QString());

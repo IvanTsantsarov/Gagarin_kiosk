@@ -1,10 +1,11 @@
 #include <QTimer>
+#include <QShowEvent>
 #include "formlogin.h"
 #include "ui_formlogin.h"
 #include "tools.h"
 #include "globals.h"
-#include "formnumpad.h"
 #include "messagebox.h"
+#include "mainwindow.h"
 
 FormLogin::FormLogin(QWidget *parent) :
     QWidget(parent),
@@ -33,6 +34,14 @@ FormLogin::FormLogin(QWidget *parent) :
 FormLogin::~FormLogin()
 {
     delete ui;
+}
+
+void FormLogin::showEvent(QShowEvent *event)
+{
+    //if( event->type() == QEvent::Show )
+    {
+        CommonGUI::tableAdjustColumns(ui->table);
+    }
 }
 
 void FormLogin::on_btn_clicked()
@@ -69,10 +78,9 @@ void FormLogin::on_btn_clicked()
         MessageBox::error("Грешен ПИН код!", QString("Въведеният от Вас ПИН код не съвпада с ПИН кода на: %1").arg(selItems.at(0)->text()));
         return;
     }
-
 }
 
 void FormLogin::showNumpad()
 {
-    mNumpad.setLineEdit(ui->edit);
+    gpMainWindow->getQwerty().setLineEdit(ui->edit);
 }

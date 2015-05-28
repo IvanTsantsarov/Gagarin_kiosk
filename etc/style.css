@@ -1,0 +1,56 @@
+QScrollBar{
+    border: 1px solid grey;
+    background: #ebf4f0;
+    color: #00724f;
+}
+
+QScrollBar:vertical{
+    width: 30px;
+}
+
+QScrollBar:horizontal{
+    height: 30px;
+}
+
+
+QScrollBar::handle {
+    border: 2px solid #084638;
+}
+
+
+QScrollBar::handle:horizontal {
+    margin: 0 22px 0 22px;
+}
+
+QScrollBar::handle:vertical {
+    margin: 30px 0 30px 0;
+}
+
+
+QScrollBar::add-line {
+    border: 1px solid #084638;
+    background: #00724f;
+}
+
+QScrollBar::sub-line {
+    border: 1px solid #084638;
+    background: #00724f;
+}
+
+QScrollBar:up-arrow:vertical, QScrollBar::down-arrow:vertical {
+    width: 3px;
+    height: 3px;
+    background: #ebf4f0;
+}
+
+
+QScrollBar:left-arrow:horizontal, QScrollBar::right-arrow:horizontal {
+    width: 3px;
+    height: 3px;
+    background: #ebf4f0;
+}
+
+
+QPushButton:pressed {
+    background: #ebf4f0;
+}

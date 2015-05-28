@@ -13,7 +13,7 @@ class MessageBox : public QDialog
 
     bool mResult;
     void setVisible(bool visible);
-    void animate1();
+    void animate();
     void showInfo(QString text, QString note);
     void showQuestion(QString text, QString note);
     void showError(QString text, QString note);

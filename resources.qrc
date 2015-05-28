@@ -16,5 +16,6 @@
         <file>etc/images/information.png</file>
         <file>etc/images/question.png</file>
         <file>etc/images/warning.png</file>
+        <file>etc/style.css</file>
     </qresource>
 </RCC>

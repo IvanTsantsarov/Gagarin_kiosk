@@ -3,6 +3,7 @@
 
 #include "tools.h"
 #include "messagebox.h"
+#include "mainwindow.h"
 #include "ui_messagebox.h"
 
 
@@ -34,26 +35,17 @@ MessageBox::~MessageBox()
     delete ui;
 }
 
-void MessageBox::animate1()
+void MessageBox::animate()
 {
-    QSize sz = size();
-    QSize scr_sz =  QApplication::desktop()->size();
+    QWidget* w = gpMainWindow;
 
-    QPoint currPos((scr_sz.width() - sz.width()) / 2, scr_sz.height());
-    QPoint destPos(currPos.x(), (scr_sz.height() - sz.height()) / 2);
-
-    QPropertyAnimation* anim = new QPropertyAnimation(this, "geometry");
-    anim->setDuration(200);// chose the value that fits you
-    anim->setStartValue(QRect( currPos, sz) );
-    //mAnim->setEasingCurve(QEasingCurve::OutExpo);
-    anim->setEasingCurve(QEasingCurve::OutCirc);
-    anim->setEndValue(QRect( destPos, sz) );
-    anim->start(QPropertyAnimation::DeleteWhenStopped);
+    CommonGUI::widgetSlideCenterBottom(this, gpMainWindow, true);
+    CommonGUI::widgetFade(this, true);
 }
 
 void MessageBox::setVisible(bool visible)
 {
-    animate1();
+    animate();
     QWidget::setVisible(visible);
 /*
     if( visible)

@@ -37,6 +37,9 @@ public:
     static QString formatQVariant(QVariant value);
     static QString chooseUniqueFileName(QDir dir, QString base = "noname", QString extension = "txt");
     static QString getVersionString();
+    static QString fileReadAll(QString path);
+
+    static QString getCurrentIP();
 };
 
 #endif

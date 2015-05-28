@@ -291,6 +291,13 @@ QSqlQuery Sql::query(const QString cmd, const QVariantList args, bool isReturnVa
     return q;
 }
 
+SqlResult Sql::queryFast(const QString cmd, const QVariantList args, bool isReturnValues)
+{
+    SqlResult r;
+    r.mQuery = query(cmd, args, isReturnValues);
+    return r;
+}
+
 bool Sql::transactionStart(QString title)
 {
     QSqlQuery q(mDB);

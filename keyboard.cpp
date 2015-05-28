@@ -25,19 +25,9 @@ bool Keyboard::setLineEdit(QLineEdit *lineEdit)
     setFocusPolicy(Qt::NoFocus);
     setFocusProxy(lineEdit);
     setFocus();
-    QPoint destPos = mLineEdit->mapToGlobal(QPoint(0, mLineEdit->height()));
-    QPoint currPos = pos();
-    // move(pos);
     show();
 
-    QPropertyAnimation* anim = new QPropertyAnimation(this, "geometry");
-    anim->setDuration(200);// chose the value that fits you
-    anim->setStartValue(QRect( currPos, size()) );
-    //mAnim->setEasingCurve(QEasingCurve::OutExpo);
-    anim->setEasingCurve(QEasingCurve::OutCirc);
-    anim->setEndValue(QRect( destPos, size()) );
-    anim->start(QPropertyAnimation::DeleteWhenStopped);
-
+    CommonGUI::widgetSlideBeneath(this, mLineEdit);
 
     return true;
 }

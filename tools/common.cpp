@@ -3,6 +3,7 @@
 #include <QDate>
 #include <QDir>
 #include <QProcess>
+#include <QNetworkInterface>
 
 #include <math.h>
 
@@ -160,4 +161,39 @@ QString Common::chooseUniqueFileName(QDir dir, QString base, QString extension)
 QString Common::getVersionString()
 {
     return QString("%1.%2").arg(VERSION_MAJOR).arg(VERSION_MINOR);
+}
+
+QString Common::fileReadAll(QString path)
+{
+    QFile f(path);
+    if(!f.open(QFile::ReadOnly | QFile::Text))
+    {
+        Common::printError( QString("Common::fileReadAll: Opening file: %1").arg(path) );
+        return QString();
+    }
+
+    QTextStream in(&f);
+    QString text = in.readAll();
+    f.close();
+
+    return text;
+}
+
+QString Common::getCurrentIP()
+{
+    QList<QHostAddress> list = QNetworkInterface::allAddresses();
+    QString sIP;
+
+    for(int nIter=0; nIter<list.count(); nIter++)
+    {
+      if(!list[nIter].isLoopback() && list[nIter].protocol() == QAbstractSocket::IPv4Protocol )
+      {
+        sIP = list[nIter].toString();
+        break;
+      }
+      if( !sIP.isEmpty())
+          break;
+    }
+
+    return sIP;
 }

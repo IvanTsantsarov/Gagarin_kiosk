@@ -11,13 +11,13 @@ INSERT INTO event(id, "name") VALUES('9','Зареждане на Суровин
 INSERT INTO event(id, "name") VALUES('10','Продукция');
 
 
-INSERT INTO machine("type", "name", ip) VALUES('1','R700','127.0.0.1');
-INSERT INTO machine("type", "name", ip) VALUES('1','R900','127.0.0.1');
+INSERT INTO machine("type", "name", ip) VALUES('1','R700','192.168.0.101');
+INSERT INTO machine("type", "name", ip) VALUES('1','R900','192.168.0.102');
 
-INSERT INTO worker(id_internal, "name", pin) VALUES('2891','Владимир Иванов','0000');
-INSERT INTO worker(id_internal, "name", pin) VALUES('1025','Николай Герасимов','0000');
-INSERT INTO worker(id_internal, "name", pin) VALUES('1990','Станимир Пеев','0000');
-INSERT INTO worker(id_internal, "name", pin) VALUES('320','Мариян Велев','0000');
+INSERT INTO worker(id_internal, "name", pin, {0, 1}) VALUES('2891','Владимир Иванов','0000');
+INSERT INTO worker(id_internal, "name", pin, {0, 1}) VALUES('1025','Николай Герасимов','0000');
+INSERT INTO worker(id_internal, "name", pin, {0, 1}) VALUES('1990','Станимир Пеев','0000');
+INSERT INTO worker(id_internal, "name", pin, {0, 1}) VALUES('320','Мариян Велев','0000');
 
 INSERT INTO material("name" ) VALUES('Копърлайт 124х76');
 INSERT INTO material("name" ) VALUES('Картон 127х50');

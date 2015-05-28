@@ -2,8 +2,8 @@
 #define FORMLOGIN_H
 
 #include <QWidget>
-#include "formnumpad.h"
-#include "formqwerty.h"
+
+
 
 namespace Ui {
 class FormLogin;
@@ -13,11 +13,12 @@ class FormLogin : public QWidget
 {
     Q_OBJECT
 
-    FormNumpad mNumpad;
-    FormQwerty mQwerty;
 public:
     explicit FormLogin(QWidget *parent = 0);
     ~FormLogin();
+
+protected:
+    void showEvent(QShowEvent * event);
 
 private slots:
     void on_btn_clicked();
