@@ -11,15 +11,26 @@ class MessageBox : public QDialog
 {
     Q_OBJECT
 
+    bool mResult;
     void setVisible(bool visible);
     void animate1();
+    void showInfo(QString text, QString note);
+    void showQuestion(QString text, QString note);
+    void showError(QString text, QString note);
+    void showWarning(QString text, QString note);
+
 public:
     explicit MessageBox(QWidget *parent = 0);
     ~MessageBox();
 
-    void showInfo(QString text);
+    static void info(QString text, QString note = QString());
+    static bool question(QString text, QString note = QString());
+    static void error(QString text, QString note = QString());
+    static void warninig(QString text, QString note = QString());
+private slots:
+    void on_btnOK_clicked();
+    void on_btnCancel_clicked();
 
-    static void info(QString text);
 private:
     Ui::MessageBox *ui;
 

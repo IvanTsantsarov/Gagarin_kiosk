@@ -8,6 +8,11 @@
 #include <QStandardPaths>
 #include <QPainter>
 
+#define GREEN_DARK "#084638"
+#define GREEN_LIGHT "#00724f"
+#define GREEN_BACKGROUND "#ebf4f0"
+#define GRAY_LIGHT "#e0e0e0"
+#define WHITE "#ffffff"
 
 
 #define VERTICAL_HEADER_FLAG '*'
@@ -60,7 +65,7 @@ public:
     CommonGUI();
     ~CommonGUI();
 
-    static bool tableSetStyle(QTableWidget* table, int fontSize = 18, int fontSizeHeader = 18);
+    static bool tableSetStyle(QTableWidget* table, int fontSize = 18, int fontSizeHeader = 16);
     static bool tableSetTextAligment(QTableWidget *table, int aligment = Qt::AlignBottom|Qt::AlignLeft);
     static int tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount = 0, QList<bool>* verticalHeaderMarks = NULL);
     static int tableFill(QTableWidget* table, QList<RowStruct> &ls, QList<bool> *verticalHeaderMarks = NULL);
@@ -79,8 +84,6 @@ public:
 
     static int drawText(QPainter *painter, const QPointF offset, const int width, QString str, int border = 0);
     static void addVertionToTitle(QMainWindow* mainWindow);
-
-    static void msgOK(QString txt, QWidget *parent);
 };
 
 #endif // COMMONGUI_H

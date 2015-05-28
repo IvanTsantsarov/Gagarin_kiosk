@@ -5,11 +5,11 @@
 #include <QMessageBox>
 #include <QFileDialog>
 #include <QMainWindow>
+#include <QHeaderView>
 
 
 #include "commongui.h"
 #include "common.h"
-
 
 CommonGUI::CommonGUI()
 {
@@ -21,21 +21,35 @@ CommonGUI::~CommonGUI()
 
 }
 
+bool CommonGUI::tableAdjustColumns(QTableWidget *table)
+{
+    if( !table)
+        return false;
+
+
+    return true;
+}
+
 bool CommonGUI::tableSetStyle(QTableWidget *table, int fontSize, int fontSizeHeader)
 {
     if( !table)
         return false;
 
     CommonGUI::setFont( table, fontSize );
-    CommonGUI::setFont( (QWidget*)table->verticalHeader(), fontSizeHeader, true);
-    CommonGUI::setFont( (QWidget*)table->horizontalHeader(), fontSizeHeader, true );
+    CommonGUI::setFont( table->verticalHeader(), fontSizeHeader, true);
+    CommonGUI::setFont( table->horizontalHeader(), fontSizeHeader, true );
 
-    table->setStyleSheet("background-image: url(:/etc/images/none.png); selection-color: white; selection-background-color: #084638;");
+    table->setStyleSheet( QString("background-image: url(:/etc/images/none.png); selection-color: white; selection-background-color: %1;").arg(GREEN_DARK) );
+
+    table->verticalHeader()->setStyleSheet( QString("background-color: %1;").arg(GREEN_BACKGROUND) );
+    table->horizontalHeader()->setStyleSheet( QString("background-color: %1;").arg(GREEN_BACKGROUND) );
 
     QPalette* palette = new QPalette();
-    palette->setColor(QPalette::Text,"#084638");
+    palette->setColor(QPalette::Text,GREEN_DARK);
     palette->setColor(QPalette::Highlight,"#FF0000"); // TODO: selection color of the table row
     table->setPalette(*palette);
+
+    table->setFrameShape(QFrame::NoFrame);
     return true;
 }
 
@@ -375,24 +389,4 @@ int CommonGUI::drawText(QPainter *painter, const QPointF offset, const int width
 }
 
 
-void CommonGUI::msgOK(QString txt, QWidget *parent)
-{
-    QMessageBox mb(parent);
-    mb.show();
-
-    QPoint currPos = mb.pos();
-    QPoint destPos(0, 0);
-    QSize sz = mb.size();
-
-    QPropertyAnimation* anim = new QPropertyAnimation(&mb, "geometry");
-    anim->setDuration(200);// chose the value that fits you
-    anim->setStartValue(QRect( currPos, sz) );
-    //mAnim->setEasingCurve(QEasingCurve::OutExpo);
-    anim->setEasingCurve(QEasingCurve::OutCirc);
-    anim->setEndValue(QRect( destPos, sz) );
-    anim->start(QPropertyAnimation::DeleteWhenStopped);
-
-    mb.exec();
-
-}
 

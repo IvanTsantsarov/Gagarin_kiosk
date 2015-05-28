@@ -4,7 +4,7 @@
 #include "tools.h"
 #include "globals.h"
 #include "formnumpad.h"
-
+#include "messagebox.h"
 
 FormLogin::FormLogin(QWidget *parent) :
     QWidget(parent),
@@ -23,8 +23,8 @@ FormLogin::FormLogin(QWidget *parent) :
     ui->btn->setText("Вход");
 
 
-    QSqlQuery q = gpSql->query("SELECT id, name, id_internal FROM worker");
-    CommonGUI::tableFill(ui->table, q, 1);
+    QSqlQuery q = gpSql->query("SELECT id, pin, name, id_internal FROM worker");
+    CommonGUI::tableFill(ui->table, q, 2);
     CommonGUI::tableSetTextAligment(ui->table);
 
     QTimer::singleShot(500, this, SLOT(showNumpad()));
@@ -40,13 +40,35 @@ void FormLogin::on_btn_clicked()
     //gpSql->execFile(":etc/init.sql");
     //gpSql->execFile(":etc/fill.sql");
 
-    QString pin = ui->edit->text();
-    if( pin.isEmpty() )
+    QList<QTableWidgetItem*> selItems = ui->table->selectedItems();
+
+    if( selItems.length() < 1 )
     {
-        CommonGUI::msgOK("Моля, въведете пин код!", this);
+        MessageBox::error("Моля, изберете служител!", "За да се входирате в системата е нужен да посочите първо акаунт на изброените служители.");
         return;
     }
 
+    QString pin = ui->edit->text();
+    if( pin.isEmpty() )
+    {
+        MessageBox::error("Моля, въведете ПИН код!", "За да се входирате в системата е нужен Вашият персонален ПИН код.");
+        return;
+    }
+
+    if( pin.length() != 4 )
+    {
+        MessageBox::error("Невалиден ПИН код!", "Въведеният от Вас ПИН код е с недостатъчна дължина.");
+        return;
+    }
+
+    int id_worker = CommonGUI::tableGetItemData( selItems.at(0) ).toInt();
+    QString pin_worker = CommonGUI::tableGetItemData( selItems.at(1) ).toString();
+
+    if( pin != pin_worker )
+    {
+        MessageBox::error("Грешен ПИН код!", QString("Въведеният от Вас ПИН код не съвпада с ПИН кода на: %1").arg(selItems.at(0)->text()));
+        return;
+    }
 
 }
 
