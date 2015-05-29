@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>778</width>
-    <height>494</height>
+    <width>691</width>
+    <height>469</height>
    </rect>
   </property>
   <property name="font">
@@ -20,7 +20,7 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_2">
    <property name="topMargin">
-    <number>30</number>
+    <number>20</number>
    </property>
    <item>
     <layout class="QVBoxLayout" name="verticalLayout">
@@ -38,6 +38,13 @@
           </size>
          </property>
         </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>Моля, въведете ПИН код на текущият служител за да излезете от системата:</string>
+         </property>
+        </widget>
        </item>
        <item>
         <widget class="QTableWidget" name="table">

@@ -1,24 +1,25 @@
 #ifndef FORMLOGIN_H
 #define FORMLOGIN_H
 
-#include <QWidget>
-
+#include "formscreen.h"
 
 
 namespace Ui {
 class FormLogin;
 }
 
-class FormLogin : public QWidget
+class FormLogin : public FormScreen
 {
     Q_OBJECT
+
 
 public:
     explicit FormLogin(QWidget *parent = 0);
     ~FormLogin();
 
-protected:
-    void showEvent(QShowEvent * event);
+    void activate();
+    void deactivate();
+    void clear();
 
 private slots:
     void on_btn_clicked();

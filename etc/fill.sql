@@ -1,23 +1,30 @@
 INSERT INTO event(id, "name") VALUES('0','Неизвестно събитие');
-INSERT INTO event(id, "name") VALUES('1','Вход');
-INSERT INTO event(id, "name") VALUES('2','Изход');
-INSERT INTO event(id, "name") VALUES('3','Задача Избрана');
-INSERT INTO event(id, "name") VALUES('4','Задача Стартирана');
-INSERT INTO event(id, "name") VALUES('5','Задача Завършена');
-INSERT INTO event(id, "name") VALUES('6','Задача Отказана');
-INSERT INTO event(id, "name") VALUES('7','Прекъсване Стартирано');
-INSERT INTO event(id, "name") VALUES('8','Прекъсване Завършено');
-INSERT INTO event(id, "name") VALUES('9','Зареждане на Суровина');
-INSERT INTO event(id, "name") VALUES('10','Продукция');
+INSERT INTO event(id, "name") VALUES('1','Старт');
+INSERT INTO event(id, "name") VALUES('2','Стоп');
+INSERT INTO event(id, "name") VALUES('3','Системна грешка');
+INSERT INTO event(id, "name") VALUES('4','Вход');
+INSERT INTO event(id, "name") VALUES('5','Изход');
+INSERT INTO event(id, "name") VALUES('6','Съобщение');
+INSERT INTO event(id, "name") VALUES('7','Задача Избрана');
+INSERT INTO event(id, "name") VALUES('8','Задача Стартирана');
+INSERT INTO event(id, "name") VALUES('9','Задача Завършена');
+INSERT INTO event(id, "name") VALUES('10','Задача Отказана');
+INSERT INTO event(id, "name") VALUES('11','Прекъсване Стартирано');
+INSERT INTO event(id, "name") VALUES('12','Прекъсване Завършено');
+INSERT INTO event(id, "name") VALUES('13','Зареждане на Суровина');
+INSERT INTO event(id, "name") VALUES('14','Продукция');
 
 
-INSERT INTO machine("type", "name", ip) VALUES('1','R700','192.168.0.101');
-INSERT INTO machine("type", "name", ip) VALUES('1','R900','192.168.0.102');
+INSERT INTO machine("type", "name", ip) VALUES('1','R706','192.168.0.101');
+INSERT INTO machine("type", "name", ip) VALUES('1','R905','192.168.0.102');
+INSERT INTO machine("type", "name", ip) VALUES('1','R705','192.168.0.103');
+INSERT INTO machine("type", "name", ip) VALUES('2','BOBST 102','192.168.0.104');
+INSERT INTO machine("type", "name", ip) VALUES('2','BOBST 130','192.168.0.105');
 
-INSERT INTO worker(id_internal, "name", pin, {0, 1}) VALUES('2891','Владимир Иванов','0000');
-INSERT INTO worker(id_internal, "name", pin, {0, 1}) VALUES('1025','Николай Герасимов','0000');
-INSERT INTO worker(id_internal, "name", pin, {0, 1}) VALUES('1990','Станимир Пеев','0000');
-INSERT INTO worker(id_internal, "name", pin, {0, 1}) VALUES('320','Мариян Велев','0000');
+INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('2891','Владимир Иванов','0000', '{0, 1}');
+INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('1025','Николай Герасимов','0000',  '{0, 1}');
+INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('1990','Станимир Пеев','0000',  '{0, 1}');
+INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('320','Мариян Велев','0000',  '{0, 1}');
 
 INSERT INTO material("name" ) VALUES('Копърлайт 124х76');
 INSERT INTO material("name" ) VALUES('Картон 127х50');

@@ -8,13 +8,16 @@
 #include "mainwindow.h"
 
 FormLogin::FormLogin(QWidget *parent) :
-    QWidget(parent),
+    FormScreen(parent),
     ui(new Ui::FormLogin)
 {
     ui->setupUi(this);
     ui->edit->setEchoMode(QLineEdit::Password);
     CommonGUI::setButtonSyle(ui->btn);
 
+    CommonGUI::setFont( ui->label, 22 );
+    CommonGUI::setTransparentSyle(ui->label);
+    ui->label->hide();
 
     CommonGUI::setTransparentSyle(ui->edit);
     CommonGUI::setFont( ui->edit, 20 );
@@ -27,8 +30,6 @@ FormLogin::FormLogin(QWidget *parent) :
     QSqlQuery q = gpSql->query("SELECT id, pin, name, id_internal FROM worker");
     CommonGUI::tableFill(ui->table, q, 2);
     CommonGUI::tableSetTextAligment(ui->table);
-
-    QTimer::singleShot(500, this, SLOT(showNumpad()));
 }
 
 FormLogin::~FormLogin()
@@ -36,31 +37,42 @@ FormLogin::~FormLogin()
     delete ui;
 }
 
-void FormLogin::showEvent(QShowEvent *event)
+void FormLogin::activate()
 {
-    //if( event->type() == QEvent::Show )
-    {
-        CommonGUI::tableAdjustColumns(ui->table);
-    }
+    CommonGUI::tableAdjustColumns(ui->table);
+    QTimer::singleShot(500, this, SLOT(showNumpad()));
+}
+
+void FormLogin::deactivate()
+{
+    gpMainWindow->getNumpad().hide();
+}
+
+void FormLogin::clear()
+{
+
 }
 
 void FormLogin::on_btn_clicked()
 {
-    //gpSql->execFile(":etc/init.sql");
-    //gpSql->execFile(":etc/fill.sql");
-
     QList<QTableWidgetItem*> selItems = ui->table->selectedItems();
 
-    if( selItems.length() < 1 )
+    if( !gpMainWindow->isLogged() )
     {
-        MessageBox::error("Моля, изберете служител!", "За да се входирате в системата е нужен да посочите първо акаунт на изброените служители.");
-        return;
+        if( selItems.length() < 1 )
+        {
+            MessageBox::error("Моля, изберете служител!", "За да се входирате в системата е нужен да посочите първо акаунт на изброените служители.");
+            return;
+        }
     }
 
     QString pin = ui->edit->text();
     if( pin.isEmpty() )
     {
-        MessageBox::error("Моля, въведете ПИН код!", "За да се входирате в системата е нужен Вашият персонален ПИН код.");
+        MessageBox::error("Моля, въведете ПИН код!",
+                          !gpMainWindow->isLogged() ?
+                          "За да се входирате в системата е нужен Вашият персонален ПИН код." :
+                          "За излезете от системата е нужен персоналеният ПИН код на входирания служител." );
         return;
     }
 
@@ -71,16 +83,35 @@ void FormLogin::on_btn_clicked()
     }
 
     int id_worker = CommonGUI::tableGetItemData( selItems.at(0) ).toInt();
-    QString pin_worker = CommonGUI::tableGetItemData( selItems.at(1) ).toString();
+    QString workerPIN = !gpMainWindow->isLogged() ? CommonGUI::tableGetItemData( selItems.at(1) ).toString() : gpMainWindow->getWorkerPIN();
+    QString workerName = !gpMainWindow->isLogged() ? selItems.at(0)->text() : gpMainWindow->getWorkerName();
 
-    if( pin != pin_worker )
+    ui->edit->setText("");
+
+    if( pin != workerPIN )
     {
-        MessageBox::error("Грешен ПИН код!", QString("Въведеният от Вас ПИН код не съвпада с ПИН кода на: %1").arg(selItems.at(0)->text()));
+        MessageBox::error("Грешен ПИН код!", QString("Въведеният от Вас ПИН код не съвпада с ПИН кода на: %1").arg(workerName));
         return;
+    }
+
+    // sucessful login/logout
+    if( !gpMainWindow->isLogged() )
+    {
+        ui->table->hide();
+        ui->label->show();
+        ui->btn->setText("Изход");
+        gpMainWindow->login( id_worker, selItems.at(0)->text(), workerPIN );
+    }else
+    {
+        ui->table->show();
+        ui->label->hide();
+        ui->btn->setText("Вход");
+        gpMainWindow->logout();
     }
 }
 
 void FormLogin::showNumpad()
 {
-    gpMainWindow->getQwerty().setLineEdit(ui->edit);
+    gpMainWindow->getNumpad().setLineEdit(ui->edit);
 }
+

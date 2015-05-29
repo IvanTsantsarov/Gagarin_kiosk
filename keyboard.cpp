@@ -1,5 +1,6 @@
 #include "keyboard.h"
 #include "buttonkbd.h"
+#include "mainwindow.h"
 #include "tools.h"
 #include <QLineEdit>
 #include <QPropertyAnimation>
@@ -9,6 +10,9 @@ Keyboard::Keyboard()
 {
     mLineEdit = NULL;
     setStyleSheet("background-color:#FFFFFF");
+
+    QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(onUpdatePosition()));
+    mTimer.start(200);
 }
 
 Keyboard::~Keyboard()
@@ -20,12 +24,23 @@ bool Keyboard::setLineEdit(QLineEdit *lineEdit)
 {
     mLineEdit = lineEdit;
 
+    if( !mLineEdit)
+    {
+        hide();
+        return true;
+    }
+
+    bool isVisibleAlready = isVisible();
+
     setParent(lineEdit);
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
     setFocusPolicy(Qt::NoFocus);
     setFocusProxy(lineEdit);
     setFocus();
     show();
+
+    if( !isVisibleAlready)
+        move( gpMainWindow->pos().x() + gpMainWindow->width(), lineEdit->pos().y() + lineEdit->height() );
 
     CommonGUI::widgetSlideBeneath(this, mLineEdit);
 
@@ -65,4 +80,10 @@ void Keyboard::initButtons(QLayout* layout)
         w->setStyleSheet("background-image: url(:/etc/images/green.png); color: #FFFFFF");
     }
 
+}
+
+void Keyboard::onUpdatePosition()
+{
+    if(mLineEdit && isVisible())
+        CommonGUI::widgetSlideBeneath(this, mLineEdit);
 }

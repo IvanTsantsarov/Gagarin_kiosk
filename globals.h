@@ -14,21 +14,28 @@
 class Sql;
 extern Sql* gpSql;
 
+class SqlTools;
+extern SqlTools* gpSqlTools;
+
 enum Event
 {
     // common
     eNoEvent = 0,
-    eLogin = 1,
-    eLogout = 2,
-    eTaskAssigned = 3,
-    eTaskStarted = 4,
-    eTaskFinished = 5,
-    eTaskCancel = 6,
-    eInterruptStart = 7,
-    eInterruptEnd = 8,
-    eMaterialIn = 9,
-    eProductionOut = 10,
-    eLast = 11
+    eStart = 1,
+    eQuit = 2,
+    eCrash = 3,
+    eLogin = 4,
+    eLogout = 5,
+    eMsg = 6,
+    eTaskAssigned = 7,
+    eTaskStarted = 8,
+    eTaskFinished = 9,
+    eTaskCancel = 10,
+    eInterruptStart = 11,
+    eInterruptEnd = 12,
+    eMaterialIn = 13,
+    eProductionOut = 14,
+    eLast = 15
 };
 
 enum TaskStatus

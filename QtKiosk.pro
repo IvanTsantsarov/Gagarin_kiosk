@@ -23,7 +23,11 @@ SOURCES += main.cpp\
     buttonkbd.cpp \
     keyboard.cpp \
     formqwerty.cpp \
-    messagebox.cpp
+    messagebox.cpp \
+    formtasks.cpp \
+    sqltools.cpp \
+    formscreen.cpp \
+    timer.cpp
 
 HEADERS  += mainwindow.h \
     tableguisql.h \
@@ -38,13 +42,18 @@ HEADERS  += mainwindow.h \
     buttonkbd.h \
     keyboard.h \
     formqwerty.h \
-    messagebox.h
+    messagebox.h \
+    formtasks.h \
+    sqltools.h \
+    formscreen.h \
+    timer.h
 
 FORMS    += mainwindow.ui \
     formlogin.ui \
     formnumpad.ui \
     formqwerty.ui \
-    messagebox.ui
+    messagebox.ui \
+    formtasks.ui
 
 RESOURCES += \
     resources.qrc

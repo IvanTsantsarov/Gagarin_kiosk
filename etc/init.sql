@@ -65,7 +65,7 @@ CREATE TABLE event
 
 CREATE TABLE log
 (
-    id int NOT NULL UNIQUE,
+    id SERIAL,
     id_event int,
     id_worker int,
     id_machine int,
@@ -76,10 +76,9 @@ CREATE TABLE log
 );
 
 
-
 CREATE TABLE production
 (
-    id int NOT NULL UNIQUE,
+    id SERIAL,
     id_task int,
     waste_in float,
     waste_out float,
@@ -92,7 +91,7 @@ CREATE TABLE production
 
 CREATE TABLE survey
 (
-    id int NOT NULL UNIQUE,
+    id SERIAL,
     machine_type smallint,
     phase int,
     optional boolean,

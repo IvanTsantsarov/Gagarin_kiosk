@@ -244,11 +244,17 @@ QSqlQuery Sql::query(const QString cmd, const QVariantList args, bool isReturnVa
     QString newCmd = cmd;
 
     int marksCount = cmd.count('?');
-    if( marksCount != args.size() )
+    if( marksCount > args.size() )
     {
         Sql::checkError("Sql::query(): not enought arguments in the list!", q);
         return q;
+    }else
+    if( marksCount < args.size() )
+    {
+        Sql::checkError("Sql::query(): too many arguments in the list!", q);
+        return q;
     }
+
 
     // prevent attack by argument preffix
     newCmd.replace(SQL_ARG_PREFIX, "");
