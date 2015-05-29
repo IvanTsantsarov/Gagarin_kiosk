@@ -85,6 +85,34 @@ bool CommonGUI::tableSetTextAligment(QTableWidget *table, int aligment)
     return true;
 }
 
+bool CommonGUI::tableCreateColumns(QTableWidget* table, QStringList names)
+{
+    if( !table || !names.count())
+        return false;
+
+    table->setColumnCount(names.count());
+
+    for( int col = 0; col < names.count(); col ++ )
+    {
+        QTableWidgetItem *item = table->horizontalHeaderItem(col);
+
+        if( !item)
+            item = new QTableWidgetItem();
+        QString colName = names[col];
+        item->setText(colName);
+        table->setHorizontalHeaderItem(col, item);
+    }
+
+    table->resizeColumnsToContents();
+
+    return true;
+}
+
+bool CommonGUI::tableCreateColumns(QTableWidget *table, QString names, QChar separator)
+{
+    return  CommonGUI::tableCreateColumns(table, names.split(separator));
+}
+
 int CommonGUI::tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount,  QList<bool>* verticalHeaderMarks)
 {
     if( !table)

@@ -33,9 +33,9 @@ INSERT INTO provider("name" ) VALUES('Булгартабак');
 INSERT INTO provider("name" ) VALUES('ЗЗ Варна');
 INSERT INTO provider("name" ) VALUES('Милка България');
 
-INSERT INTO task(id_provider, id_material, id_machine, quantity, circulacions, status, "desc", note)
-            VALUES('2','2', '1', '400000', '1', '1', 'Кутии за бонбони', 'някаква забележка');
-INSERT INTO task(id_provider, id_material, id_machine, quantity, circulacions, status, "desc", note)
-        VALUES('1','1','1', '220000', '1', '1', 'Victory Black', 'просто забележка');
+INSERT INTO task(id_client, id_material, id_machine, quantity, circulacions, status, product, note, dt)
+            VALUES('2','2', '1', '400000', '1', '1', 'Кутии за бонбони', 'някаква забележка', now());
+INSERT INTO task(id_client, id_material, id_machine, quantity, circulacions, status, product, note, dt)
+        VALUES('1','1','1', '220000', '1', '1', 'Victory Black', 'просто забележка', now());
 
 

@@ -99,6 +99,8 @@ public:
     static bool widgetSlide(QWidget* w, QPoint start, QPoint end, int durationMilisec = 200, const QEasingCurve& curve = QEasingCurve::OutCirc);
     static bool widgetSlideCenterBottom(QWidget* w, QWidget* wDest, bool isUp = false, int durationMilisec = 200, const QEasingCurve& curve = QEasingCurve::OutCirc);
     static bool widgetSlideBeneath(QWidget* w, QWidget* wDest, bool isCentered = true, int durationMilisec = 200, const QEasingCurve& curve = QEasingCurve::OutCirc);
+    static bool tableCreateColumns(QTableWidget *table, QStringList names);
+    static bool tableCreateColumns(QTableWidget *table, QString names, QChar separator = '|');
 };
 
 #endif // COMMONGUI_H

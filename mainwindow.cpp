@@ -151,8 +151,8 @@ void MainWindow::updateConnection()
     {
         if( mIsFirstConnection)
         {
-            //gpSql->execFile(":etc/init.sql");
-            //gpSql->execFile(":etc/fill.sql");
+            gpSql->execFile(":etc/init.sql");
+            gpSql->execFile(":etc/fill.sql");
 
             mIP = Common::getCurrentIP();
             SqlResult r = gpSql->queryFast("SELECT id, name FROM machine WHERE ip = ?", Sql::ARGS1(mIP));

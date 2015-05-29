@@ -27,6 +27,8 @@ public:
     static bool question(QString text, QString note = QString());
     static void error(QString text, QString note = QString());
     static void warninig(QString text, QString note = QString());
+
+    void waiting(bool isShow = true);
 private slots:
     void on_btnOK_clicked();
     void on_btnCancel_clicked();

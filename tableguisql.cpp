@@ -8,7 +8,6 @@
 TableGuiSql::TableGuiSql(QTableWidget *table, Sql *sql)
 {
     mModel = NULL;
-
 }
 
 TableGuiSql::~TableGuiSql()

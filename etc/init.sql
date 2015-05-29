@@ -1,5 +1,5 @@
-﻿DROP TABLE IF EXISTS provider CASCADE;
-DROP TABLE IF EXISTS material CASCADE;
+﻿DROP TABLE IF EXISTS material CASCADE;
+DROP TABLE IF EXISTS client CASCADE;
 DROP TABLE IF EXISTS machine CASCADE;
 DROP TABLE IF EXISTS worker CASCADE;
 DROP TABLE IF EXISTS task CASCADE;
@@ -8,18 +8,19 @@ DROP TABLE IF EXISTS log CASCADE;
 DROP TABLE IF EXISTS production CASCADE;
 DROP TABLE IF EXISTS survey CASCADE;
 
-CREATE TABLE provider
-(
-  id SERIAL,
-  "name" character varying(100),
-  CONSTRAINT pkey_provider PRIMARY KEY (id)
-);
 
 CREATE TABLE material
 (
   id SERIAL,
   "name" character varying(200),
   CONSTRAINT pkey_material PRIMARY KEY (id)
+);
+
+CREATE TABLE client
+(
+  id SERIAL,
+  "name" character varying(100),
+  CONSTRAINT pkey_client PRIMARY KEY (id)
 );
 
 CREATE TABLE machine
@@ -44,14 +45,15 @@ CREATE TABLE worker
 CREATE TABLE task
 (
     id SERIAL,
-    id_provider int,
+    id_client int,
     id_material int,
     id_machine int,
     quantity int,
     circulacions int,
     status smallint,
-    "desc" text,
+    product text,
     note text,
+    dt timestamp,
     CONSTRAINT pkey_task PRIMARY KEY (id)
 );
 

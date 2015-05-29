@@ -135,6 +135,14 @@ void MessageBox::warninig(QString text, QString note)
     mb.showWarning(text, note);
 }
 
+void MessageBox::waiting(bool isShow)
+{
+    if( !isShow)
+        hide();
+}
+
+
+
 void MessageBox::on_btnOK_clicked()
 {
     mResult = true;

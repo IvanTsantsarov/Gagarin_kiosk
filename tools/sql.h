@@ -38,6 +38,8 @@ public:
     {
         return  mQuery.lastError().type() != QSqlError::NoError;
     }
+
+    QSqlQuery& getQuery() { return mQuery; }
 };
 
 
