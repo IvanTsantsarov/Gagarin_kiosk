@@ -37,8 +37,6 @@ MessageBox::~MessageBox()
 
 void MessageBox::animate()
 {
-    QWidget* w = gpMainWindow;
-
     CommonGUI::widgetSlideCenterBottom(this, gpMainWindow, true);
     CommonGUI::widgetFade(this, true);
 }
@@ -46,15 +44,7 @@ void MessageBox::animate()
 void MessageBox::setVisible(bool visible)
 {
     animate();
-    QWidget::setVisible(visible);
-/*
-    if( visible)
-    {
-        QSize sz = ui->status->fontMetrics().boundingRect(ui->status->text()).size();
-        sz = QSize( sz.width() + 90, sz.height() + 120);
-        resize(sz);
-    }
-*/
+    QDialog::setVisible(visible);
 }
 
 

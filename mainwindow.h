@@ -6,10 +6,12 @@
 #include "formnumpad.h"
 #include "formqwerty.h"
 #include "timer.h"
+#include "globals.h"
 
 class FormScreen;
 class FormLogin;
 class FormTasks;
+class FormMenu;
 
 
 namespace Ui {
@@ -25,8 +27,9 @@ class MainWindow : public QMainWindow
 
     bool mIsLogged;
     bool mIsFirstConnection;
-    int mWorkerId, mMachineId;
+    int mWorkerId, mMachineId, mTaskId;
     QString mIP, mMachineName, mWorkerName, mWorkerPIN, mTaskDesc;
+    MachineType mMachineType;
 
     Timer mTimeTitle;
     FormNumpad mNumpad;
@@ -34,8 +37,13 @@ class MainWindow : public QMainWindow
     FormScreen* mScreenCurrent, *mScreenPrev;
     FormLogin* mScreenLogin;
     FormTasks* mScreenTasks;
+    FormMenu* mScreenMenu;
+
+    void initLoginScreen();
+
 
     void slideToScreen(FormScreen *screen, QString title = QString());
+    void slideToScreenPrev();
 
 public:
     explicit MainWindow(QWidget *parent = 0);
@@ -45,6 +53,7 @@ public:
     QIcon getIcon(){ return mIcon; }
 
     int getMachineId(){ return mMachineId; }
+    MachineType getMachineType(){ return mMachineType; }
     int getWorkerId(){ return mWorkerId; }
     QString getWorkerName(){ return mWorkerName; }
     QString getWorkerPIN(){ return mWorkerPIN; }
@@ -56,6 +65,8 @@ public:
 
     bool login(int id_worker, QString workerName, QString workerPIN);
     bool logout();
+
+    bool taskAssigned(int id_task, QString orderName, QString clientName);
 
 private:
     Ui::MainWindow *ui;

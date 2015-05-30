@@ -12,6 +12,7 @@
 
 #include "formlogin.h"
 #include "formtasks.h"
+#include "formmenu.h"
 
 MainWindow* gpMainWindow = NULL;
 
@@ -24,7 +25,7 @@ MainWindow::MainWindow(QWidget *parent) :
     mIsLogged = false;
     mScreenPrev = mScreenCurrent = NULL;
 
-    mWorkerId = mMachineId = -1;
+    mTaskId = mWorkerId = mMachineId = -1;
 
     ui->setupUi(this);
 
@@ -43,7 +44,7 @@ MainWindow::MainWindow(QWidget *parent) :
 
     CommonGUI::setFont(ui->labelWorker, 22);
     ui->labelWorker->setStyleSheet("background-image: url(:/etc/images/none.png); color:#084638");
-    ui->labelWorker->setText("<Няма активен служител>");
+
 
     CommonGUI::setTransparentSyle(ui->status);
     CommonGUI::setFont(ui->status, 12);
@@ -52,8 +53,10 @@ MainWindow::MainWindow(QWidget *parent) :
 
     gpSql->openFromIniFile(INI_FILE_PATH);
 
-    mScreenLogin = new FormLogin(this);
-    mScreenTasks = new FormTasks(this);
+
+    mScreenLogin = new FormLogin(this, "Вход");
+    mScreenTasks = new FormTasks(this, "Наряд" );
+    mScreenMenu = new FormMenu(this, "Основен панел");
 
 
     mIsFirstConnection = true;
@@ -69,20 +72,23 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+
 void MainWindow::slideToScreen(FormScreen *screen, QString title)
 {
     Q_ASSERT(screen);
 
     if( !title.isEmpty())
         ui->labelPhase->setText(title);
+    else
+    if( !screen->getTitle().isEmpty())
+        ui->labelPhase->setText(screen->getTitle());
 
     if( screen == mScreenCurrent)
         return;
 
     if( mScreenCurrent)
     {
-        CommonGUI::widgetSlide(mScreenCurrent, mScreenCurrent->pos(), QPoint(mScreenCurrent->width(), mScreenCurrent->pos().y()));
-        CommonGUI::widgetFade(mScreenCurrent, false);
+        CommonGUI::widgetSlide(mScreenCurrent, mScreenCurrent->pos(), QPoint(-mScreenCurrent->width(), mScreenCurrent->pos().y()));
         mScreenCurrent->deactivate();
     }
 
@@ -98,14 +104,16 @@ void MainWindow::slideToScreen(FormScreen *screen, QString title)
     else
         CommonGUI::widgetSlide( screen, QPoint( width(), y ), dstPoint );
 
-
-    CommonGUI::widgetFade(screen, true);
-
     screen->show();
 
     mScreenPrev = mScreenCurrent;
     mScreenCurrent = screen;
     mScreenCurrent->activate();
+}
+
+void MainWindow::slideToScreenPrev()
+{
+    slideToScreen(mScreenPrev);
 }
 
 bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
@@ -119,21 +127,41 @@ bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
 
     mNumpad.setLineEdit();
 
-    slideToScreen(mScreenTasks, "Наряд");
+    slideToScreen(mScreenTasks);
 
     mIsLogged = true;
     ui->btnExit->show();
 
+    ui->labelWorker->setText(workerName);
+
     return true;
 }
+
+void MainWindow::initLoginScreen()
+{
+    mWorkerName, mWorkerPIN, mTaskDesc = "";
+    ui->labelWorker->setText("<Няма входиран служител>");
+    ui->labelPhase->setText("Вход");
+    mTaskId = -1;
+    ui->btnExit->hide();
+    mIsLogged = false;
+    mTimeTitle.stop();
+}
+
 
 bool MainWindow::logout()
 {
     gpSqlTools->log(eLogout);
-    mTimeTitle.stop();
-    mIsLogged = false;
-    ui->btnExit->hide();
-    ui->labelPhase->setText("Вход");
+    initLoginScreen();
+    return true;
+}
+
+bool MainWindow::taskAssigned(int id_task, QString orderName, QString clientName)
+{
+    slideToScreen(mScreenMenu);
+    mTaskId = id_task;
+    ui->status->setText( QString("    %1, %2 (%3)").arg(mMachineName).arg(orderName).arg(clientName) );
+    gpSqlTools->log(eTaskAssigned, id_task);
     return true;
 }
 
@@ -151,38 +179,30 @@ void MainWindow::updateConnection()
     {
         if( mIsFirstConnection)
         {
-            gpSql->execFile(":etc/init.sql");
-            gpSql->execFile(":etc/fill.sql");
+            //gpSql->execFile(":etc/init.sql");
+            //gpSql->execFile(":etc/fill.sql");
 
             mIP = Common::getCurrentIP();
-            SqlResult r = gpSql->queryFast("SELECT id, name FROM machine WHERE ip = ?", Sql::ARGS1(mIP));
+            SqlResult r = gpSql->queryFast("SELECT id, name, type FROM machine WHERE ip = ?", Sql::ARGS1(mIP));
             mMachineId = r.byName("id").toInt();
             mMachineName = r.byName("name").toString();
+            mMachineType = (MachineType) r.byName("type").toInt();
             gpSqlTools->log(eStart);
 
-            slideToScreen(mScreenLogin, "Вход");
+            ui->status->setText( QString("    %1").arg(mMachineName)) ;
+
+            initLoginScreen();
+            slideToScreen(mScreenLogin);
         }
         mIsFirstConnection = false;
     }
 
-    QString status;
-    if( !mMachineName.isEmpty() )
-    {
-        status.append(QString( "  %1").arg(mMachineName));
-        if( !mTaskDesc.isEmpty() )
-            status.append(QString(", %1").arg(mTaskDesc));
-
-        ui->status->setText(status) ;
-
-        if( !mWorkerName.isEmpty() )
-            ui->labelWorker->setText(mWorkerName);
-    }
 }
 
 void MainWindow::on_btnExit_clicked()
 {
     if( mScreenCurrent == mScreenLogin )
-        slideToScreen(mScreenPrev);
+        slideToScreenPrev();
     else
         slideToScreen(mScreenLogin, "Изход");
 }

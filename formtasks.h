@@ -12,12 +12,15 @@ class FormTasks : public FormScreen
     Q_OBJECT
 
 public:
-    explicit FormTasks(QWidget *parent = 0);
+    explicit FormTasks(QWidget *parent, QString title);
     ~FormTasks();
 
     void activate();
     void deactivate();
     void clear();
+
+private slots:
+    void on_btnAccept_clicked();
 
 private:
     Ui::FormTasks *ui;

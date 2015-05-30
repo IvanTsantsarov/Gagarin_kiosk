@@ -40,7 +40,10 @@ bool Keyboard::setLineEdit(QLineEdit *lineEdit)
     show();
 
     if( !isVisibleAlready)
-        move( gpMainWindow->pos().x() + gpMainWindow->width(), lineEdit->pos().y() + lineEdit->height() );
+    {
+        move( mLineEdit->pos().x(), gpMainWindow->pos().y() + gpMainWindow->height() );
+        CommonGUI::widgetFade(this, true, 400);
+    }
 
     CommonGUI::widgetSlideBeneath(this, mLineEdit);
 

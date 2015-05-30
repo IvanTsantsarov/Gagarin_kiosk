@@ -29,13 +29,15 @@ INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('320','Мария
 INSERT INTO material("name" ) VALUES('Копърлайт 124х76');
 INSERT INTO material("name" ) VALUES('Картон 127х50');
 
-INSERT INTO provider("name" ) VALUES('Булгартабак');
-INSERT INTO provider("name" ) VALUES('ЗЗ Варна');
-INSERT INTO provider("name" ) VALUES('Милка България');
+INSERT INTO client("name" ) VALUES('Булгартабак');
+INSERT INTO client("name" ) VALUES('ЗЗ Варна');
+INSERT INTO client("name" ) VALUES('Милка България');
 
 INSERT INTO task(id_client, id_material, id_machine, quantity, circulacions, status, product, note, dt)
-            VALUES('2','2', '1', '400000', '1', '1', 'Кутии за бонбони', 'някаква забележка', now());
+            VALUES('2','2', '2', '400000', '1', '1', 'Кутии за бонбони', 'някаква забележка', now());
 INSERT INTO task(id_client, id_material, id_machine, quantity, circulacions, status, product, note, dt)
-        VALUES('1','1','1', '220000', '1', '1', 'Victory Black', 'просто забележка', now());
+        VALUES('1','1','2', '220000', '1', '1', 'Victory Black', 'просто забележка', now());
+INSERT INTO task(id_client, id_material, id_machine, quantity, circulacions, status, product, note, dt)
+                VALUES('1','2','2', '220000', '1', '1', 'Victory Ultra', '', now());
 
 

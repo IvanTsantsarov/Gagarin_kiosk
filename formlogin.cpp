@@ -2,13 +2,9 @@
 #include <QShowEvent>
 #include "formlogin.h"
 #include "ui_formlogin.h"
-#include "tools.h"
-#include "globals.h"
-#include "messagebox.h"
-#include "mainwindow.h"
 
-FormLogin::FormLogin(QWidget *parent) :
-    FormScreen(parent),
+FormLogin::FormLogin(QWidget *parent, QString title) :
+    FormScreen(parent, title),
     ui(new Ui::FormLogin)
 {
     ui->setupUi(this);
@@ -45,7 +41,7 @@ void FormLogin::activate()
 
 void FormLogin::deactivate()
 {
-    gpMainWindow->getNumpad().hide();
+    gpMainWindow->getNumpad().setLineEdit();
 }
 
 void FormLogin::clear()

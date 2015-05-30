@@ -1,0 +1,331 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>&quot;Юрий Гагарин&quot; АД</title>
+        <style>
+            @charset "utf-8";
+            body{
+                font-size: 1.4em;
+                color: #404040;
+                margin-left:  auto;
+                margin-right:   auto;
+                margin-top:   0;
+                margin-bottom:    0;
+                padding: 0;
+                padding-top: 240px;
+                display: block;
+                height: 100%;
+            }
+            strong{
+                color: #000;
+            }
+
+            table {
+                border: 1px solid;
+                border-collapse: collapse;
+                font-family:Arial, Helvetica, sans-serif;
+                font-size: 24px;
+            }
+
+            td {
+                width: 45px;
+                padding-top: 5px;
+                padding-right: 5px;
+                padding-bottom: 5px;
+                padding-left: 5px;
+                font-size: 18px;
+            }
+
+            .note {
+                padding-top: 20px;
+                padding-right: 0px;
+                padding-bottom: 0px;
+                padding-left: 0px;
+                font-size: 16px;
+                text-align: justify;
+            }
+
+            .header_cell {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 24px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                font-weight: bold;
+                text-align: center;
+                border: 1px solid;
+                margin: 5px;
+            }
+
+            .header_cell_top {
+                border-bottom: 0;
+                padding-bottom: 5px;
+            }
+
+            .header_cell_bottom {
+                border-top: 0;
+                padding-top: 5px;
+            }
+
+            .header_cell_left {
+                border-right: 0;
+                text-align: right;
+            }
+
+            .header_cell_right {
+                border-left: 0;
+                text-align: center
+            }
+
+            .row_number {
+                text-align: right;
+            }
+
+            .code {
+                border: 1px solid;
+            }
+
+            .code_left {
+                border-right: 0;
+            }
+
+            .code_right {
+                border-left: 0;
+            }
+
+            .issue {
+                font-weight: bold;
+            }
+
+            .separator {
+                border-bottom:double;
+            }
+            .main-table{
+                width: 720px;
+                height: 1600px;
+            }
+            .sys-logo{
+                width: 64px;
+                height: auto;
+                border: none;
+                display: block;
+                float: left;
+                padding:  5px;
+            }
+            .sys-qcod{
+                width: 124px;
+                height: auto;
+                border: none;
+                display:block;
+                float: right;
+                padding: 0px;
+            }
+
+        </style>
+    </head>
+
+    <body>
+
+        <table  class="main-table" aligen="center">
+            <tr>
+                <td width="120px" height="134" colspan="1" valign="middle"><img src="icon.png" class="sys-logo"></td>
+                <td colspan="18" valign="middle" class="note">Уважаеми клиенти, при желание да изразите Вашето удоволетворение или неудоволетворение от качеството на конкретния палет готова продукция е задължително да ни изпратите тази Гаранционна карта с придружаващо я писмо, за да можем да отстраним причините.
+
+                </td>
+                <td colspan="1" width="120px" style="border-spacing: 0;"><img src="qrcode.jpeg" class="sys-qcod"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="16" class="header_cell">&quot;ЮРИЙ ГАГАРИН&quot; АД</td>
+                <td colspan="4" class="header_cell">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="header_cell header_cell_top">ПОРЪЧКА №</td>
+                <td colspan="8" class="header_cell header_cell_top header_cell_left">ГАРАНЦИОННА КАРТА №</td>
+                <td colspan="4" class="header_cell header_cell_top header_cell_right">{cardid}</td>
+                <td colspan="4" class="header_cell header_cell_top">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="header_cell header_cell_bottom"><strong>{requestid}</strong></td>
+                <td colspan="8" class="header_cell header_cell_bottom header_cell_left">ДАТА</td>
+                <td colspan="4" class="heater_cell header_cell_bottom header_cell_right"><strong>{date}</strong></td>
+                <td colspan="4" class="header_cell header_cell_bottom">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">1.</td>
+                <td colspan="4">За клиент:</td>
+                <td colspan="15"><strong>{client}</strong></td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">2.</td>
+                <td colspan="4">Изделие:</td>
+                <td colspan="7"><strong>{product}</strong></td>
+                <td colspan="2" class="code code_left">КОД</td>
+                <td colspan="6" class="code code_right">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1 class=" class="row_number"row_number"">3.</td>
+                <td colspan="4">Асортимент:</td>
+                <td colspan="15"><strong>{assort}</strong></td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">4.</td>
+                <td colspan="4">Тип на опаковките:</td>
+                <td colspan="15"><strong>{type}</strong></td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">5.</td>
+                <td colspan="5">Печатна машина No.</td>
+                <td colspan="14"><strong>{machine}</strong></td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">6.</td>
+                <td colspan="4">Машинист печатар:</td>
+                <td colspan="7"><strong>{username}</strong></td>
+                <td colspan="2">подпис:</td>
+                <td colspan="6" valign="bottom" class="note">____________________</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">7.</td>
+                <td colspan="8">Материал: формат, грамаж, количество:</td>
+                <td colspan="11">&nbsp;<strong> {material}</strong></td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">8.</td>
+                <td colspan="6">Контролно съобщение: №</td>
+                <td colspan="13"><strong>{controlnum}</strong></td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">9.</td>
+                <td colspan="4">Брой отп. л./п:</td>
+                <td colspan="6" class="row_number"><strong>{printed}</strong></td>
+                <td colspan="1" class="row_number">10. </td>
+                <td colspan="4">Бр. контр. л./п:</td>
+                <td colspan="4"><strong>{control}</strong></td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">11.</td>
+                <td colspan="4">Контрол от ОТК:</td>
+                <td colspan="15" class="note">....................................................................................................................................................................................................................</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="issue">Втори тираж</td>
+                <td colspan="1" class="row_number">12.</td>
+                <td colspan="5" align="right">Печатна машина №:</td>
+                <td colspan="2" valign="bottom" class="note">...........................</td>
+                <td colspan="2" align="right">Дата:</td>
+                <td colspan="3" valign="bottom" class="note">........................................</td>
+                <td colspan="2" align="right">Палет №:</td>
+                <td colspan="2" valign="bottom" class="note">...........................</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">13.</td>
+                <td colspan="4">Машинист печатар:</td>
+                <td colspan="15" valign="bottom" class="note">....................................................................................................................................................................................................................</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number separator">14.</td>
+                <td colspan="4" class="separator">Контрол от ОТК:</td>
+                <td colspan="15" class="separator">&nbsp;</td>
+            </tr>
+            <!-- Insert delimeter -->
+            <tr>
+                <td colspan="1" class="row_number">15.</td>
+                <td colspan="4">Релеф:</td>
+                <td colspan="2">&nbsp;</td>
+                <td colspan="2">машинист:</td>
+                <td colspan="3">&nbsp;</td>
+                <td colspan="2">подпис</td>
+                <td colspan="6">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">16.</td>
+                <td colspan="4">Топ. печат:</td>
+                <td colspan="2">&nbsp;</td>
+                <td colspan="2">машинист:</td>
+                <td colspan="3">&nbsp;</td>
+                <td colspan="2">подпис:</td>
+                <td colspan="2">&nbsp;</td>
+                <td colspan="2">дата:</td>
+                <td colspan="2">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">17.</td>
+                <td colspan="8">Щанц автомат/книговезки нож  No.</td>
+                <td colspan="11">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">18.</td>
+                <td colspan="4">Машинист/ножар:</td>
+                <td colspan="7">&nbsp;</td>
+                <td colspan="2">подпис:</td>
+                <td colspan="6">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">19.</td>
+                <td colspan="5">Брой изделия в палет:</td>
+                <td colspan="5">&nbsp;</td>
+                <td colspan="1" class="row_number">20.</td>
+                <td colspan="6">Бр. контр. изделия в палет.</td>
+                <td colspan="2">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">21.</td>
+                <td colspan="4">Контрол от ОТК:</td>
+                <td colspan="7">&nbsp;</td>
+                <td colspan="4">подпис/печат:</td>
+                <td colspan="4">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">22.</td>
+                <td colspan="7">Дата на щанцоване (рязане):</td>
+                <td colspan="12">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">23.1.</td>
+                <td colspan="4">Леп. машина:</td>
+                <td colspan="15">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">23.2.</td>
+                <td colspan="4">Водач:</td>
+                <td colspan="7">&nbsp;</td>
+                <td colspan="2">подпис:</td>
+                <td colspan="6">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">23.3.</td>
+                <td colspan="4">ОТК:</td>
+                <td colspan="7">&nbsp;</td>
+                <td colspan="3">подпис/печат:</td>
+                <td colspan="5">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="1" class="row_number">23.4.</td>
+                <td colspan="4">Дата:</td>
+                <td colspan="15">&nbsp;</td>
+            </tr>
+        </table>
+    </body>
+</html>

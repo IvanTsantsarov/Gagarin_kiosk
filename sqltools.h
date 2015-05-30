@@ -4,6 +4,8 @@
 #include <QString>
 #include "globals.h"
 
+class QTableWidget;
+
 class SqlTools
 {
     Sql& mSql;
@@ -12,6 +14,7 @@ public:
     ~SqlTools();
 
     bool log(Event e, int id_extra = 0, QString desc = "");
+    static int tableFill(QTableWidget* table, QString qString, QVariantList args, int dataValuesCount);
 };
 
 #endif // SQLTOOLS_H

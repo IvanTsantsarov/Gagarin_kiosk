@@ -17,5 +17,9 @@
         <file>etc/images/question.png</file>
         <file>etc/images/warning.png</file>
         <file>etc/style.css</file>
+        <file>etc/print/icon.png</file>
+        <file>etc/print/qrcode.jpeg</file>
+        <file>etc/print/warranty_card.html</file>
+        <file>etc/images/btn_big.png</file>
     </qresource>
 </RCC>

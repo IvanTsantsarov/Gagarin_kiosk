@@ -118,18 +118,23 @@ int CommonGUI::tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount,
     if( !table)
         return -1;
 
+    table->clearContents();
+
+    if( q.size() < 1)
+        return 0;
+
     QList<RowStruct> ls;
 
     do
     {
         RowStruct rs;
-        for( int col = 0; col < table->columnCount(); col ++ )
-        {
-            for( int di = 0; di < dataValuesCount; di ++)
-                rs.appendData(q.value(di));
 
+        for( int di = 0; di < dataValuesCount; di ++)
+            rs.appendData(q.value(di));
+
+        for( int col = 0; col < table->columnCount(); col ++ )
             rs.appendItem(q.value(dataValuesCount + col));
-        }
+
 
         ls.append(rs);
     }while(q.next());
@@ -257,8 +262,10 @@ bool CommonGUI::setButtonSyle(QPushButton *btn, int fontSize, bool isStyleSheet,
 
     btn->setFlat(true);
     btn->setFocusPolicy(Qt::NoFocus);
+
+    // someday when css3 is implemented we can add "text-shadow: 2px 2px #000000;" to stylesheet
     if( isStyleSheet)
-        btn->setStyleSheet("background-image: url(:/etc/images/btn.png); color: #FFFFFF");
+        btn->setStyleSheet("background-image: url(:/etc/images/btn.png); color: #FFFFFF;");
 
     if( !size.width() )
         size.setWidth(148);

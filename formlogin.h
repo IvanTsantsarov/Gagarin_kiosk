@@ -14,7 +14,7 @@ class FormLogin : public FormScreen
 
 
 public:
-    explicit FormLogin(QWidget *parent = 0);
+    explicit FormLogin(QWidget *parent, QString title);
     ~FormLogin();
 
     void activate();
