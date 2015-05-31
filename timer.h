@@ -11,7 +11,7 @@ class Timer : public QObject
     Q_OBJECT
     QLabel* mLabel;
     QTimer mTimer;
-    QTime mTime, mElapsed;
+    QTime mTime;
     bool mIsTick, mIsStarted;
 
 public:

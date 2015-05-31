@@ -49,6 +49,7 @@ CREATE TABLE task
     id_material int,
     id_machine int,
     quantity int,
+    remains int,
     circulacions int,
     status smallint,
     product text,

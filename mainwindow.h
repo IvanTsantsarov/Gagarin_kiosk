@@ -12,6 +12,7 @@ class FormScreen;
 class FormLogin;
 class FormTasks;
 class FormMenu;
+class FormPreparation;
 
 
 namespace Ui {
@@ -31,13 +32,13 @@ class MainWindow : public QMainWindow
     QString mIP, mMachineName, mWorkerName, mWorkerPIN, mTaskDesc;
     MachineType mMachineType;
 
-    Timer mTimeTitle;
     FormNumpad mNumpad;
     FormQwerty mQwerty;
     FormScreen* mScreenCurrent, *mScreenPrev;
     FormLogin* mScreenLogin;
     FormTasks* mScreenTasks;
     FormMenu* mScreenMenu;
+    FormPreparation* mScreenPreparation;
 
     void initLoginScreen();
 

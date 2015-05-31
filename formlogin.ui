@@ -63,16 +63,6 @@
          <property name="selectionBehavior">
           <enum>QAbstractItemView::SelectRows</enum>
          </property>
-         <column>
-          <property name="text">
-           <string>Име</string>
-          </property>
-         </column>
-         <column>
-          <property name="text">
-           <string>Номер</string>
-          </property>
-         </column>
         </widget>
        </item>
        <item>

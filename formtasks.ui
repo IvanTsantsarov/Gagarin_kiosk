@@ -49,6 +49,16 @@
      </item>
      <item>
       <widget class="QPushButton" name="btnAccept">
+       <property name="minimumSize">
+        <size>
+         <width>200</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">background-image: url(:/etc/images/btn_big.png);
+color: rgb(255, 255, 255);</string>
+       </property>
        <property name="text">
         <string>Приеми</string>
        </property>

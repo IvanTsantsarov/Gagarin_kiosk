@@ -20,11 +20,10 @@ public:
     void activate();
     void deactivate();
     void clear();
+    void activatingFinished();
 
 private slots:
     void on_btn_clicked();
-
-    void showNumpad();
 
 private:
     Ui::FormLogin *ui;

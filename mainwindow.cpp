@@ -13,6 +13,7 @@
 #include "formlogin.h"
 #include "formtasks.h"
 #include "formmenu.h"
+#include "formpreparation.h"
 
 MainWindow* gpMainWindow = NULL;
 
@@ -57,13 +58,12 @@ MainWindow::MainWindow(QWidget *parent) :
     mScreenLogin = new FormLogin(this, "Вход");
     mScreenTasks = new FormTasks(this, "Наряд" );
     mScreenMenu = new FormMenu(this, "Основен панел");
+    mScreenPreparation = new FormPreparation(this, "Подготовка");
 
 
     mIsFirstConnection = true;
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(updateConnection()));
     mTimer.start(1000);
-
-    mTimeTitle.setLabel(ui->labelTime);
 }
 
 MainWindow::~MainWindow()
@@ -92,7 +92,6 @@ void MainWindow::slideToScreen(FormScreen *screen, QString title)
         mScreenCurrent->deactivate();
     }
 
-
     int y = 100;
     screen->resize(width(), height() - y);
 
@@ -109,6 +108,7 @@ void MainWindow::slideToScreen(FormScreen *screen, QString title)
     mScreenPrev = mScreenCurrent;
     mScreenCurrent = screen;
     mScreenCurrent->activate();
+    mScreenCurrent->activateStart(50);
 }
 
 void MainWindow::slideToScreenPrev()
@@ -119,7 +119,6 @@ void MainWindow::slideToScreenPrev()
 bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
 {
     gpSqlTools->log(eLogin);
-    mTimeTitle.start();
 
     mWorkerId = id_worker;
     mWorkerPIN = workerPIN;
@@ -139,13 +138,12 @@ bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
 
 void MainWindow::initLoginScreen()
 {
-    mWorkerName, mWorkerPIN, mTaskDesc = "";
+    mWorkerName = mWorkerPIN = mTaskDesc = "";
     ui->labelWorker->setText("<Няма входиран служител>");
     ui->labelPhase->setText("Вход");
     mTaskId = -1;
     ui->btnExit->hide();
     mIsLogged = false;
-    mTimeTitle.stop();
 }
 
 
@@ -158,10 +156,17 @@ bool MainWindow::logout()
 
 bool MainWindow::taskAssigned(int id_task, QString orderName, QString clientName)
 {
-    slideToScreen(mScreenMenu);
+    gpSqlTools->log(eTaskAssigned, id_task);
+
+    MessageBox::info("Започване на подготовка?", "Моля, натиснете \"Добре\" за да стартирате подготовката...");
+
+    gpSqlTools->log(ePreparationStart);
+
+    slideToScreen(mScreenPreparation);
+    mScreenPreparation->startTimer();
     mTaskId = id_task;
     ui->status->setText( QString("    %1, %2 (%3)").arg(mMachineName).arg(orderName).arg(clientName) );
-    gpSqlTools->log(eTaskAssigned, id_task);
+
     return true;
 }
 
@@ -169,6 +174,8 @@ bool MainWindow::taskAssigned(int id_task, QString orderName, QString clientName
 
 void MainWindow::updateConnection()
 {
+    ui->labelTime->setText(QDateTime::currentDateTime().toString("d MMM, hh:mm    "));
+
     if(!gpSql->isOpened())
     {
         Common::printInfo("Not connected to DB. Trying to connect...");
@@ -179,8 +186,8 @@ void MainWindow::updateConnection()
     {
         if( mIsFirstConnection)
         {
-            //gpSql->execFile(":etc/init.sql");
-            //gpSql->execFile(":etc/fill.sql");
+            gpSql->execFile(":etc/init.sql");
+            gpSql->execFile(":etc/fill.sql");
 
             mIP = Common::getCurrentIP();
             SqlResult r = gpSql->queryFast("SELECT id, name, type FROM machine WHERE ip = ?", Sql::ARGS1(mIP));

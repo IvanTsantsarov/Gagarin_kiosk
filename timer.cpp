@@ -8,7 +8,6 @@ Timer::Timer()
     mLabel = NULL;
     mIsTick = true;
     mIsStarted = false;
-    mElapsed.setHMS(0, 0, 0);
 }
 
 void Timer::setLabel(QLabel *label)
@@ -30,7 +29,7 @@ void Timer::stop()
 {
     mIsStarted = false;
     if( mLabel )
-        mLabel->clear();
+        mLabel->setText("");
 }
 
 void Timer::start()
@@ -39,7 +38,6 @@ void Timer::start()
     mIsStarted = true;
     mTime.start();
     mTime.restart();
-    mElapsed.setHMS(0, 0, 0);
 }
 
 QTime Timer::elapsed()
@@ -59,17 +57,14 @@ Timer::~Timer()
 
 void Timer::update()
 {
-    if(!mIsStarted)
+    if(!mIsStarted || !mLabel)
         return;
 
     QTime t = elapsed();
 
-    if( !mLabel)
-        return;
-
     QString txt;
 
-    if( mElapsed.hour() > 0)
+    if( t.hour() > 0)
         txt.append( t.toString( QString("h:mm%1ss ч  ").arg(mIsTick ? ':' : '.')) );
     else
     {

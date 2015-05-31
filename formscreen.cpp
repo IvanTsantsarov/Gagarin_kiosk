@@ -11,3 +11,43 @@ FormScreen::~FormScreen()
 
 }
 
+void FormScreen::registerTable(QTableWidget *table)
+{
+    if( table)
+        mTables.append(table);
+}
+
+void FormScreen::activateStart(int milisec)
+{
+    QTimer::singleShot(milisec, this, SLOT(onActivatingFinished()));
+}
+
+void FormScreen::activate()
+{
+
+}
+
+void FormScreen::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+/*
+    foreach(QTableWidget* table, mTables)
+    {
+        CommonGUI::tableAdjustColumns(table);
+    }
+*/
+}
+
+void FormScreen::onActivatingFinished()
+{
+    foreach(QTableWidget* table, mTables)
+    {
+        CommonGUI::tableAdjustColumns(table);
+    }
+
+    activatingFinished();
+}
+
+void FormScreen::activatingFinished()
+{
+}

@@ -8,10 +8,12 @@ FormTasks::FormTasks(QWidget *parent, QString title) :
 {
     ui->setupUi(this);
 
-    CommonGUI::setButtonSyle(ui->btnAccept, 22);
+    // CommonGUI::setButtonSyle(ui->btnAccept, 22);
+    CommonGUI::setButtonSyle(ui->btnAccept, 22, false);
     CommonGUI::tableSetStyle(ui->table);
 
-    CommonGUI::tableCreateColumns( ui->table, "Поръчка|Продукт|Материал|Тираж|Забележки" );
+    CommonGUI::tableCreateColumns( ui->table, "Поръчка|Продукт|Материал|Тираж|Остават|Забележки" );
+    registerTable(ui->table);
 }
 
 FormTasks::~FormTasks()
@@ -22,7 +24,7 @@ FormTasks::~FormTasks()
 void FormTasks::activate()
 {
     SqlTools::tableFill( ui->table,
-                      "SELECT t.id, c.name, t.product, m.name, t.quantity, t.note "
+                      "SELECT t.id, c.name, t.product, m.name, t.quantity, t.remains, t.note "
                       "FROM task as t "
                       "LEFT JOIN client as c ON t.id_client = c.id "
                       "LEFT JOIN material as m ON t.id_material = m.id "
@@ -30,6 +32,8 @@ void FormTasks::activate()
                       "ORDER by dt",
                        Sql::ARGS1(gpMainWindow->getMachineId()),
                         1 );
+
+
 }
 
 void FormTasks::deactivate()
@@ -38,6 +42,11 @@ void FormTasks::deactivate()
 }
 
 void FormTasks::clear()
+{
+
+}
+
+void FormTasks::activatingFinished()
 {
 
 }

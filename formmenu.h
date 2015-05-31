@@ -18,6 +18,7 @@ public:
     void activate();
     void deactivate();
     void clear();
+    void activatingFinished();
 
 
 private slots:

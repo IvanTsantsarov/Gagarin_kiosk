@@ -13,19 +13,32 @@
 class FormScreen : public QWidget
 {
     Q_OBJECT
+
+    friend class MainWindow;
+
     QString mTitle;
+    QList<QTableWidget*> mTables;
+
 public:
     explicit FormScreen(QWidget *parent, QString title);
     ~FormScreen();
 
     QString getTitle(){ return mTitle; }
 
+    void registerTable(QTableWidget* table);
+
     virtual void activate() = 0;
     virtual void deactivate() = 0;
     virtual void clear() = 0;
+    virtual void activatingFinished() = 0;
+
+protected:
+    void activateStart(int milisec);
+    virtual void resizeEvent(QResizeEvent *event);
 signals:
 
-public slots:
+protected slots:
+    void onActivatingFinished();
 };
 
 #endif // FORMSCREEN_H

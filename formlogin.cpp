@@ -18,14 +18,13 @@ FormLogin::FormLogin(QWidget *parent, QString title) :
     CommonGUI::setTransparentSyle(ui->edit);
     CommonGUI::setFont( ui->edit, 20 );
     CommonGUI::setFont( ui->btn, 20 );
+
+    CommonGUI::tableCreateColumns(ui->table, "Име|Номер");
     CommonGUI::tableSetStyle(ui->table);
 
+    registerTable(ui->table);
+
     ui->btn->setText("Вход");
-
-
-    QSqlQuery q = gpSql->query("SELECT id, pin, name, id_internal FROM worker");
-    CommonGUI::tableFill(ui->table, q, 2);
-    CommonGUI::tableSetTextAligment(ui->table);
 }
 
 FormLogin::~FormLogin()
@@ -35,8 +34,10 @@ FormLogin::~FormLogin()
 
 void FormLogin::activate()
 {
-    CommonGUI::tableAdjustColumns(ui->table);
-    QTimer::singleShot(500, this, SLOT(showNumpad()));
+    QSqlQuery q = gpSql->query("SELECT id, pin, name, id_internal FROM worker");
+    CommonGUI::tableFill(ui->table, q, 2);
+    CommonGUI::tableSetTextAligment(ui->table);
+    FormScreen::activate();
 }
 
 void FormLogin::deactivate()
@@ -47,6 +48,11 @@ void FormLogin::deactivate()
 void FormLogin::clear()
 {
 
+}
+
+void FormLogin::activatingFinished()
+{
+    gpMainWindow->getNumpad().setLineEdit(ui->edit);
 }
 
 void FormLogin::on_btn_clicked()
@@ -78,7 +84,7 @@ void FormLogin::on_btn_clicked()
         return;
     }
 
-    int id_worker = CommonGUI::tableGetItemData( selItems.at(0) ).toInt();
+    int id_worker = !gpMainWindow->isLogged() ? CommonGUI::tableGetItemData( selItems.at(0) ).toInt() : gpMainWindow->getWorkerId();
     QString workerPIN = !gpMainWindow->isLogged() ? CommonGUI::tableGetItemData( selItems.at(1) ).toString() : gpMainWindow->getWorkerPIN();
     QString workerName = !gpMainWindow->isLogged() ? selItems.at(0)->text() : gpMainWindow->getWorkerName();
 
@@ -106,8 +112,4 @@ void FormLogin::on_btn_clicked()
     }
 }
 
-void FormLogin::showNumpad()
-{
-    gpMainWindow->getNumpad().setLineEdit(ui->edit);
-}
 

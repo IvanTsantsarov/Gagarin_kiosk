@@ -33,7 +33,9 @@ bool CommonGUI::tableAdjustColumns(QTableWidget *table)
     QScrollBar* scroll = table->verticalScrollBar();
 
     int frameWidth = table->frameWidth();
-    int size = table->width() - table->verticalHeader()->width() - 2*frameWidth - (scroll ? scroll->width() : 0);
+    int tableWidth = table->width();
+    int scrollWidth = scroll && scroll->isVisible() ? scroll->width() : 0;
+    int size = tableWidth - table->verticalHeader()->width() - 2*frameWidth - scrollWidth;
 
     for( int col = 0; col < table->columnCount(); col ++)
     {
@@ -63,8 +65,8 @@ bool CommonGUI::tableSetStyle(QTableWidget *table, int fontSize, int fontSizeHea
     palette->setColor(QPalette::Highlight,"#FF0000"); // TODO: selection color of the table row
     table->setPalette(*palette);
 
-    table->setFrameShape(QFrame::NoFrame);
-    //table->setFrameShadow(QFrame::Plain);
+    table->setFrameShape(QFrame::Box);
+    table->setFrameShadow(QFrame::Plain);
 
     return true;
 }

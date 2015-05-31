@@ -31,11 +31,13 @@ enum Event
     eTaskStarted = 8,
     eTaskFinished = 9,
     eTaskCancel = 10,
-    eInterruptStart = 11,
-    eInterruptEnd = 12,
-    eMaterialIn = 13,
-    eProductionOut = 14,
-    eLast = 15
+    ePreparationStart = 11,
+    ePreparationEnd = 12,
+    eInterruptStart = 13,
+    eInterruptEnd = 14,
+    eMaterialIn = 15,
+    eProductionOut = 16,
+    eLast = 17
 };
 
 enum TaskStatus
@@ -48,12 +50,14 @@ enum TaskStatus
 
 enum MachineType
 {
-    mUnknown = 0,
-    mOffset = 1,
-    tFoil = 2,
-    mCut = 3,
-    mSeparate = 4,
-    tFold = 5
+    mtUnknown = 0,
+    mtOffprint = 1,
+    mtHotprint = 2,
+    mtBonding = 3,
+    mtPunching = 4,
+    mtPacking = 5,
+    mtStraight = 6,
+    mtWindows = 7,
 };
 
 #endif // GLOBALS

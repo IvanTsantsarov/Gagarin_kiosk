@@ -28,7 +28,10 @@ SOURCES += main.cpp\
     sqltools.cpp \
     formscreen.cpp \
     timer.cpp \
-    formmenu.cpp
+    formmenu.cpp \
+    widgetchecklist.cpp \
+    formpreparation.cpp \
+    widgetitt.cpp
 
 HEADERS  += mainwindow.h \
     tableguisql.h \
@@ -48,7 +51,10 @@ HEADERS  += mainwindow.h \
     sqltools.h \
     formscreen.h \
     timer.h \
-    formmenu.h
+    formmenu.h \
+    widgetchecklist.h \
+    formpreparation.h \
+    widgetitt.h
 
 FORMS    += mainwindow.ui \
     formlogin.ui \
@@ -56,7 +62,10 @@ FORMS    += mainwindow.ui \
     formqwerty.ui \
     messagebox.ui \
     formtasks.ui \
-    formmenu.ui
+    formmenu.ui \
+    widgetchecklist.ui \
+    formpreparation.ui \
+    widgetitt.ui
 
 RESOURCES += \
     resources.qrc

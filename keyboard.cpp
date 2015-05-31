@@ -55,6 +55,11 @@ void Keyboard::buttonClicked(ButtonKBD *btn)
     QString editText = mLineEdit->text();
     QString btnText = btn->text();
 
+    if( btnText == "clr" )
+    {
+        editText = "";
+    }else
+
     if( btnText == "hd" )
     {
         hide();

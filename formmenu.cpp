@@ -24,11 +24,14 @@ void FormMenu::activate()
     QString operationStr;
     switch(gpMainWindow->getMachineType())
     {
-    case mOffset: operationStr = "Печат"; break;
-    case tFoil: operationStr = "Щамповане"; break;
-    case mCut: operationStr = "Рязане"; break;
-    case mSeparate: operationStr = "Отделяне"; break;
-    case tFold: operationStr = "Сгъване и лепене"; break;
+    case mtOffprint: operationStr = "Печат"; break;
+    case mtHotprint: operationStr = "Топъл печат"; break;
+    case mtBonding: operationStr = "„formmenu.cpp"; break;
+    case mtPunching: operationStr = "formmenu.cpp"; break;
+    case mtPacking: operationStr = "formmenu.cpp"; break;
+    case mtStraight: operationStr = "formmenu.cpp"; break;
+    case mtWindows: operationStr = "formmenu.cpp"; break;
+
     default:
         break;
     }
@@ -42,6 +45,11 @@ void FormMenu::deactivate()
 }
 
 void FormMenu::clear()
+{
+
+}
+
+void FormMenu::activatingFinished()
 {
 
 }
