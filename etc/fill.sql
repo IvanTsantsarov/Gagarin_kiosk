@@ -91,13 +91,13 @@ INSERT INTO survey( machine_type, phase, optional, "desc") VALUES( 7, 0, false,'
 INSERT INTO survey( machine_type, phase, optional, "desc") VALUES( 7, 0, false,'Системата разпръсква добре, ако са специфицирани данни-отговарят');
 INSERT INTO survey( machine_type, phase, optional, "desc") VALUES( 7, 0, false,'Данни от овлажняващата система ОК');
 
+INSERT INTO printer("name", ip) VALUES('DCP-7065DN','192.168.0.30');
 
-
-INSERT INTO machine("type", "name", ip) VALUES('1','R706','192.168.0.101');
-INSERT INTO machine("type", "name", ip) VALUES('1','R905','192.168.0.102');
-INSERT INTO machine("type", "name", ip) VALUES('1','R705','192.168.0.103');
-INSERT INTO machine("type", "name", ip) VALUES('2','BOBST 102','192.168.0.104');
-INSERT INTO machine("type", "name", ip) VALUES('2','BOBST 130','192.168.0.105');
+INSERT INTO machine("type", "name", ip, id_printer) VALUES('1','R706','192.168.0.101', '1');
+INSERT INTO machine("type", "name", ip, id_printer) VALUES('1','R905','192.168.0.102', '1');
+INSERT INTO machine("type", "name", ip, id_printer) VALUES('1','R705','192.168.0.103', '1');
+INSERT INTO machine("type", "name", ip, id_printer) VALUES('2','BOBST 102','192.168.0.104', '1');
+INSERT INTO machine("type", "name", ip, id_printer) VALUES('2','BOBST 130','192.168.0.105', '1');
 
 INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('2891','Владимир Иванов','0000', '{0, 1}');
 INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('1025','Николай Герасимов','0000',  '{0, 1}');
@@ -112,10 +112,10 @@ INSERT INTO client("name" ) VALUES('ЗЗ Варна');
 INSERT INTO client("name" ) VALUES('Милка България');
 
 INSERT INTO task(id_client, id_material, id_machine, quantity, remains, circulacions, status, product, note, dt)
-            VALUES('2','2', '2', '400000', '400000','1', '1', 'Кутии за бонбони', 'някаква забележка', now());
+            VALUES('2','2', '1', '400000', '400000','1', '1', 'Кутии за бонбони', 'някаква забележка', now());
 INSERT INTO task(id_client, id_material, id_machine, quantity, remains, circulacions, status, product, note, dt)
-        VALUES('1','1','2', '220000', '220000', '1', '1', 'Victory Black', 'просто забележка', now());
+        VALUES('1','1','1', '220000', '220000', '1', '1', 'Victory Black', 'просто забележка', now());
 INSERT INTO task(id_client, id_material, id_machine, quantity, remains, circulacions, status, product, note, dt)
-                VALUES('1','2','2', '350000', '350000', '1', '1', 'Victory Ultra', '', now());
+                VALUES('1','2','1', '350000', '350000', '1', '1', 'Victory Ultra', '', now());
 
 

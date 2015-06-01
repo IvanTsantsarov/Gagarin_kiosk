@@ -239,13 +239,17 @@ void CommonGUI::tableSetRowColor(QTableWidget *table, int row, QColor color)
     }
 }
 
-QTableWidgetItem* CommonGUI::tableAddItem(QTableWidget *table, QString text, int row, int col, int insertRow, bool isFlags)
+QTableWidgetItem* CommonGUI::tableAddItem(QTableWidget *table, QString text, int row, int col, bool isFlags)
 {
-    switch(insertRow)
+    if( row < 0 )
     {
-       case 0: table->insertRow(0); row = 0; break;
-       case 1: table->insertRow(table->rowCount()); row = table->rowCount();break;
+        row = table->rowCount();
+        table->insertRow(table->rowCount());
+    }else
+    {
+        table->insertRow(row);
     }
+
 
     QTableWidgetItem* item = new QTableWidgetItem();
     if( isFlags )

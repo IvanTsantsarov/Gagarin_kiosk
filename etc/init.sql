@@ -1,5 +1,6 @@
 ﻿DROP TABLE IF EXISTS material CASCADE;
 DROP TABLE IF EXISTS client CASCADE;
+DROP TABLE IF EXISTS printer CASCADE;
 DROP TABLE IF EXISTS machine CASCADE;
 DROP TABLE IF EXISTS worker CASCADE;
 DROP TABLE IF EXISTS task CASCADE;
@@ -23,12 +24,21 @@ CREATE TABLE client
   CONSTRAINT pkey_client PRIMARY KEY (id)
 );
 
+CREATE TABLE printer
+(
+  id SERIAL,
+  "name" character varying(100),
+  ip character varying(15),
+  CONSTRAINT pkey_printer PRIMARY KEY (id)
+);
+
 CREATE TABLE machine
 (
   id SERIAL,
   "type" smallint,
   "name" character varying(100),
   ip character varying(15),
+  id_printer int,
   CONSTRAINT pkey_machine PRIMARY KEY (id)
 );
 

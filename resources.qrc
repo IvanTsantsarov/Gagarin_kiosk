@@ -21,5 +21,7 @@
         <file>etc/print/qrcode.jpeg</file>
         <file>etc/print/warranty_card.html</file>
         <file>etc/images/btn_big.png</file>
+        <file>etc/images/document.png</file>
+        <file>etc/images/document_btn.png</file>
     </qresource>
 </RCC>

@@ -67,8 +67,12 @@
          </item>
          <item row="2" column="3">
           <widget class="QPushButton" name="btnNewPalette">
+           <property name="styleSheet">
+            <string notr="true">background-image: url(:/etc/images/btn_big.png);
+color: rgb(255, 255, 255);</string>
+           </property>
            <property name="text">
-            <string>Нов палет</string>
+            <string>     Нов палет</string>
            </property>
           </widget>
          </item>

@@ -42,5 +42,6 @@ void FormProduction::clear()
 
 void FormProduction::activatingFinished()
 {
-
+    if( mWidgetOffprint)
+        mWidgetOffprint->resizeColums();
 }

@@ -50,11 +50,14 @@ void FormPreparation::activatingFinished()
 
 void FormPreparation::on_btnEnd_clicked()
 {
+    // TODO: uncomment next to check for all checks
+    /*
     if( !mChecklist->hasAllChecks() )
     {
         MessageBox::error("Липсващи въпроси", "Моля, прочетете внимателно всички изисквания и ги маркирайте!");
         return;
     }
+    */
 
     if( !MessageBox::question("Старт на производство?", "Приключихте подготовката и желаете да преминете към производство?"))
         return;
