@@ -14,6 +14,7 @@
 #include "formtasks.h"
 #include "formmenu.h"
 #include "formpreparation.h"
+#include "formproduction.h"
 
 MainWindow* gpMainWindow = NULL;
 
@@ -59,6 +60,7 @@ MainWindow::MainWindow(QWidget *parent) :
     mScreenTasks = new FormTasks(this, "Наряд" );
     mScreenMenu = new FormMenu(this, "Основен панел");
     mScreenPreparation = new FormPreparation(this, "Подготовка");
+    mScreenProduction = new FormProduction(this, "Продукция");
 
 
     mIsFirstConnection = true;
@@ -168,6 +170,17 @@ bool MainWindow::taskAssigned(int id_task, QString orderName, QString clientName
     ui->status->setText( QString("    %1, %2 (%3)").arg(mMachineName).arg(orderName).arg(clientName) );
 
     return true;
+}
+
+void MainWindow::interrupt()
+{
+
+}
+
+void MainWindow::startProduction()
+{
+    gpSqlTools->log(ePreparationEnd);
+    slideToScreen(mScreenProduction);
 }
 
 

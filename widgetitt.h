@@ -21,6 +21,11 @@ public:
     QTime elapsed();
 
 
+private slots:
+    void on_btnInterrupt_clicked();
+
+    void on_btnTechcard_clicked();
+
 private:
     Ui::WidgetITT *ui;
 };

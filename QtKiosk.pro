@@ -4,7 +4,7 @@
 #
 #-------------------------------------------------
 
-QT       += core gui sql network
+QT       += core gui sql network webkitwidgets printsupport
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -31,7 +31,9 @@ SOURCES += main.cpp\
     formmenu.cpp \
     widgetchecklist.cpp \
     formpreparation.cpp \
-    widgetitt.cpp
+    widgetitt.cpp \
+    formproduction.cpp \
+    widgetprodoffprint.cpp
 
 HEADERS  += mainwindow.h \
     tableguisql.h \
@@ -54,7 +56,9 @@ HEADERS  += mainwindow.h \
     formmenu.h \
     widgetchecklist.h \
     formpreparation.h \
-    widgetitt.h
+    widgetitt.h \
+    formproduction.h \
+    widgetprodoffprint.h
 
 FORMS    += mainwindow.ui \
     formlogin.ui \
@@ -65,7 +69,9 @@ FORMS    += mainwindow.ui \
     formmenu.ui \
     widgetchecklist.ui \
     formpreparation.ui \
-    widgetitt.ui
+    widgetitt.ui \
+    formproduction.ui \
+    widgetprodoffprint.ui
 
 RESOURCES += \
     resources.qrc

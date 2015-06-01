@@ -55,4 +55,9 @@ void FormPreparation::on_btnEnd_clicked()
         MessageBox::error("Липсващи въпроси", "Моля, прочетете внимателно всички изисквания и ги маркирайте!");
         return;
     }
+
+    if( !MessageBox::question("Старт на производство?", "Приключихте подготовката и желаете да преминете към производство?"))
+        return;
+
+    gpMainWindow->startProduction();
 }

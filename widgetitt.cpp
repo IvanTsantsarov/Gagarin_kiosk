@@ -1,6 +1,7 @@
 #include "widgetitt.h"
 #include "ui_widgetitt.h"
 #include "tools.h"
+#include "messagebox.h"
 
 WidgetITT::WidgetITT(QWidget *parent) :
     QWidget(parent),
@@ -30,4 +31,15 @@ void WidgetITT::startTimer()
 QTime WidgetITT::elapsed()
 {
     return mTimer.elapsed();
+}
+
+void WidgetITT::on_btnInterrupt_clicked()
+{
+     if( !MessageBox::question("Прекъсване?", "Сигурни ли сте, че искате да направите прекъсване по технически или др. причини?"))
+         return;
+}
+
+void WidgetITT::on_btnTechcard_clicked()
+{
+
 }
