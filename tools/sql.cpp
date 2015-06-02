@@ -395,6 +395,28 @@ QVariantList Sql::ARGS8(QVariant a1, QVariant a2, QVariant a3, QVariant a4, QVar
     return vl;
 }
 
+QVariantList Sql::ARGS9(QVariant a1, QVariant a2, QVariant a3, QVariant a4, QVariant a5, QVariant a6, QVariant a7, QVariant a8, QVariant a9)
+{
+    QVariantList vl;
+    vl.append(a1); vl.append(a2);vl.append(a3);vl.append(a4);vl.append(a5);vl.append(a6);vl.append(a7);vl.append(a8);vl.append(a9);
+    return vl;
+}
+
+QVariantList Sql::ARGS10(QVariant a1, QVariant a2, QVariant a3, QVariant a4, QVariant a5, QVariant a6, QVariant a7, QVariant a8, QVariant a9, QVariant a10)
+{
+    QVariantList vl;
+    vl.append(a1); vl.append(a2);vl.append(a3);vl.append(a4);vl.append(a5);vl.append(a6);vl.append(a7);vl.append(a8);vl.append(a9);vl.append(a10);
+    return vl;
+}
+
+QVariantList Sql::ARGS11(QVariant a1, QVariant a2, QVariant a3, QVariant a4, QVariant a5, QVariant a6, QVariant a7, QVariant a8, QVariant a9, QVariant a10, QVariant a11)
+{
+    QVariantList vl;
+    vl.append(a1); vl.append(a2);vl.append(a3);vl.append(a4);vl.append(a5);vl.append(a6);vl.append(a7);vl.append(a8);vl.append(a9);vl.append(a10);vl.append(a11);
+    return vl;
+}
+
+
 
 bool Sql::insertIfNotExists(const QString tableName, int id, QStringList colums, QVariantList values )
 {

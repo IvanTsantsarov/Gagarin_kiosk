@@ -78,7 +78,7 @@ public:
     static bool tableSetItemData(QTableWidgetItem* item, QVariant value);
     static QVariant tableGetItemData(QTableWidgetItem* item);
     static void tableSetRowColor(QTableWidget *table, int row = 0, QColor color = QColor("#FFFFFF"));
-    static QTableWidgetItem *tableAddItem(QTableWidget* table, QString text, int row, int col, bool isFlags = true);
+    static QTableWidgetItem *tableAddItem(QTableWidget* table, QString text, int row, int col, bool isInsertRow = false, bool isFlags = true);
     static bool setButtonSyle(QPushButton* btn, int fontSize = 16, bool isStyleSheet = true, bool isSize = false, QSize size = QSize(0,0));
     static bool setTransparentSyle(QWidget* w);
     static bool setFont(QWidget* w, int pointSize = 16, bool isBold = false);

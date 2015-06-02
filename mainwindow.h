@@ -59,6 +59,7 @@ public:
     int getWorkerId(){ return mWorkerId; }
     QString getWorkerName(){ return mWorkerName; }
     QString getWorkerPIN(){ return mWorkerPIN; }
+    int getTaskId(){ return mTaskId; }
 
     bool isLogged(){ return mIsLogged; }
 

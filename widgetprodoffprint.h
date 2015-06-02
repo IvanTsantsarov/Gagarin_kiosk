@@ -11,8 +11,9 @@ class WidgetProdOffprint : public QWidget
 {
     Q_OBJECT
 
+    int mPalettesCount;
     void addNewPalette();
-    void print(QString testedStr, QString printedStr, QString msgStr);
+    void print(int id_production);
 public:
     explicit WidgetProdOffprint(QWidget *parent = 0);
     ~WidgetProdOffprint();
@@ -24,6 +25,7 @@ public:
 
 private slots:
     void on_rowPrint();
+    void onPrintPageLoaded(bool ok);
 
     void on_btnNewPalette_clicked();
 

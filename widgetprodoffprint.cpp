@@ -2,6 +2,7 @@
 #include "ui_widgetprodoffprint.h"
 #include "tools.h"
 #include "mainwindow.h"
+#include "messagebox.h"
 #include <QPrinter>
 #include <QPrinterInfo>
 
@@ -11,6 +12,8 @@ WidgetProdOffprint::WidgetProdOffprint(QWidget *parent) :
     ui(new Ui::WidgetProdOffprint)
 {
     ui->setupUi(this);
+
+    mPalettesCount = 0;
 
     int fontSize = 22;
     CommonGUI::setFont(ui->labelTestSheets, fontSize);
@@ -24,11 +27,14 @@ WidgetProdOffprint::WidgetProdOffprint(QWidget *parent) :
     CommonGUI::setFont(ui->labelStatistics, 18);
     CommonGUI::setButtonSyle(ui->btnNewPalette, fontSize + 2, true);
 
+    CommonGUI::setFont(ui->labelVerticalHeader, 18);
+
     CommonGUI::tableSetStyle(ui->table);
-    CommonGUI::tableCreateColumns(ui->table, "КОНТРОЛНИ|ОТПЕЧАТАНИ|КОНТРОЛНО|ПЕЧАТ");
+    CommonGUI::tableCreateColumns(ui->table, "БРОЙ|КОНТРОЛНИ|ОТПЕЧАТАНИ|КОНТРОЛНО|ВРЕМЕ|КАРТА");
     ui->table->horizontalHeader()->hide();
 
     ui->webView->setContentsMargins(0, 0, 0, 0);
+    QObject::connect( ui->webView, SIGNAL(loadFinished(bool)), this, SLOT(onPrintPageLoaded(bool)));
     ui->webView->hide();
 }
 
@@ -39,14 +45,16 @@ WidgetProdOffprint::~WidgetProdOffprint()
 
 void WidgetProdOffprint::resizeColums()
 {
-    int x_end = ui->editTestSheets->pos().x() + ui->editTestSheets->width();
-    int x_start = ui->editPrinted->pos().x();
-    int w = ui->editTestSheets->width() + (x_start - x_end) /2;
+    int w = ui->editTestSheets->width();
 
-    ui->table->setColumnWidth(0, w);
+    int wl = ui->labelVerticalHeader->width();
+    ui->table->setColumnWidth(0, wl);
     ui->table->setColumnWidth(1, w);
     ui->table->setColumnWidth(2, w);
-    ui->table->setColumnWidth(3, 32);
+    ui->table->setColumnWidth(3, w);
+    ui->table->setColumnWidth(4, w/2 + 20);
+    ui->table->setColumnWidth(5, ui->table->width() - wl - w/4 - 3*w - w/2 - 20);
+    ui->labelVerticalHeader->resize( w/4, ui->labelVerticalHeader->height());
 }
 
 
@@ -56,73 +64,126 @@ void WidgetProdOffprint::on_rowPrint()
     if( !btnPrint)
         return;
 
-    int row = btnPrint->property("row").toInt();
-
-    QString testedStr = ui->table->item(row, 0)->text();
-    QString printedStr = ui->table->item(row, 1)->text();
-    QString msgStr = ui->table->item(row, 2)->text();
-
-    print(testedStr, printedStr, msgStr);
+    int id_production = btnPrint->property("id_production").toInt();
+    print(id_production);
 }
 
 void WidgetProdOffprint::addNewPalette()
 {
+    mPalettesCount ++;
+
     int countTested = QVariant(ui->editTestSheets->text()).toInt();
     int countPrinted = QVariant(ui->editPrinted->text()).toInt();
-    QString controlMsg = ui->editMsg->text();
+    int controlMsg = QVariant(ui->editMsg->text()).toInt();
+    QDateTime dt = QDateTime::currentDateTime();
 
-    QTableWidgetItem* item = CommonGUI::tableAddItem(ui->table, ui->editTestSheets->text(), -1, 0, false );
-    CommonGUI::tableAddItem(ui->table, ui->editPrinted->text(), item->row(), 1);
-    CommonGUI::tableAddItem(ui->table, ui->editMsg->text(), item->row(), 2);
+    int id_production = gpSqlTools->production(false, 0, 0, 0, 0, countTested, 0, countPrinted, controlMsg);
+    if( id_production < 0)
+    {
+        MessageBox::error("Грешка при добавянето!", "Може да е вследствие липса на връзка със сървъра. Моля, опитайте отново след малко или потърсете помощ от администратора...");
+        return;
+    }
 
-    QTableWidgetItem* itemBtn = new QTableWidgetItem();
-    item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
-    ui->table->setItem(item->row(), 3, itemBtn);
+    int alignment = Qt::AlignBottom|Qt::AlignRight;
+    QTableWidgetItem* item = CommonGUI::tableAddItem(ui->table, QVariant(mPalettesCount).toString(), 0, 0, true );
+    ui->table->setRowHeight(item->row(), 32);
+    item->setTextAlignment(alignment);
+    CommonGUI::tableAddItem(ui->table, ui->editTestSheets->text(), item->row(), 1)->setTextAlignment(alignment);
+    CommonGUI::tableAddItem(ui->table, ui->editPrinted->text(), item->row(), 2)->setTextAlignment(alignment);
+    CommonGUI::tableAddItem(ui->table, ui->editMsg->text(), item->row(), 3)->setTextAlignment(alignment);
+    CommonGUI::tableAddItem(ui->table, dt.toString("hh:mm:ss"), item->row(), 4)->setTextAlignment(Qt::AlignBottom|Qt::AlignHCenter);
+
+    QTableWidgetItem* itemBtn = CommonGUI::tableAddItem(ui->table, "", item->row(), 5);
+    itemBtn->setTextAlignment(Qt::AlignBottom|Qt::AlignHCenter);
 
     QPushButton* btn = new QPushButton();
-
     CommonGUI::setButtonSyle(btn, 16, true);
-    btn->setStyleSheet("background-image:url(:/etc/images/document_btn.png); color:white; ");
-    btn->setProperty("row", item->row());
+    btn->setStyleSheet("background:url(':/etc/images/document_btn.png') no-repeat center center; color:white; ");
     QObject::connect(btn, SIGNAL(clicked()), this, SLOT(on_rowPrint()) );
-    ui->table->setCellWidget(itemBtn->row(), 3, btn);
-    ui->table->setRowHeight(item->row(), 32);
+    ui->table->setCellWidget(item->row(), 5, btn);
+
+    btn->setProperty("id_production", id_production);
 
     // TODO: uncomment this to enable printing on new palette
-    // print(ui->editTestSheets->text(), ui->editPrinted->text(), ui->editMsg->text());
+    // print(id_production);
 
     ui->editPrinted->clear();
     ui->editTestSheets->clear();
     ui->editTestSheets->setFocus();
-
-
 }
 
-void WidgetProdOffprint::print(QString testedStr, QString printedStr, QString msgStr)
+void WidgetProdOffprint::print(int id_production)
 {
-    QString html = Common::fileReadAll(":/etc/print/warranty_card.html");
+    SqlResult r = gpSql->queryFast(
+                "SELECT "
+                "p.id, p.control, p.quantity_out, p.ctrl_msg, p.dt, "
+                "t.id AS task_id, t.product AS task_product, t.dt AS task_dt, "
+                "c.name AS client_name, "
+                "package_type.name AS package_type_name, "
+                "product_type.name AS product_type_name, "
+                "m.name AS material_name, "
+                "w.name AS worker_name, "
+                "machine.name AS machine_name "
+                "FROM production as p "
+                "LEFT JOIN task as t ON  p.id_task = t.id "
+                "LEFT JOIN client as c ON  t.id_client = c.id "
+                "LEFT JOIN package_type ON  t.id_package_type = package_type.id "
+                "LEFT JOIN product_type ON  t.id_product_type = product_type.id "
+                "LEFT JOIN material AS m ON  t.id_material = m.id "
+                "LEFT JOIN machine ON t.id_machine = machine.id "
+                "LEFT JOIN worker AS w ON  p.id_worker = w.id "
+                "WHERE p.id = ?", Sql::ARGS1(id_production));
 
-    html.replace("{cardid}", "Карта номер");
-    html.replace("{requestid}", "Номер поръчка");
-    html.replace("{client}", "Име клиент");
-    html.replace("{date}", QDateTime::currentDateTime().toString());
-    html.replace("{product}", "Име продукт" );
-    html.replace("{assort}", "Име асортимент" );
-    html.replace("{type}", "Кутии, Листове и т.н." );
-    html.replace("{machine}", "Машина име" );
-    html.replace("{username}", gpMainWindow->getWorkerName() );
-    html.replace("{material}", "Материал име"  );
-    html.replace("{controlnum}", msgStr  );
-    html.replace("{printed}", printedStr  );
-    html.replace("{control}", testedStr  );
 
-    ui->webView->setHtml(html);
-    // print
+    QString html = Common::fileReadAll(":/etc/print/warranty_card_template.html");
+
+    html.replace("{cardid}", QString("%1/%2").arg(r.byName("id").toString()).arg(r.byName("task_dt").toDateTime().toString("dd.MM")) );
+    html.replace("{id_task}", r.byName("task_id").toString() );
+    html.replace("{client}", r.byName("client_name").toString() );
+    html.replace("{date}", QDateTime::currentDateTime().toString("hh:mm:ss/dd.MM.yy"));
+    html.replace("{product}", r.byName("product_type_name").toString() );
+    html.replace("{assort}", r.byName("task_product").toString() );
+    html.replace("{type}", r.byName("package_type_name").toString() );
+    html.replace("{machine}", r.byName("machine_name").toString() );
+    html.replace("{username}", r.byName("worker_name").toString() );
+    html.replace("{material}", r.byName("material_name").toString()  );
+    html.replace("{control}", r.byName("control").toString()  );
+    html.replace("{printed}", r.byName("quantity_out").toString()  );
+    html.replace("{ctrl_msg}", r.byName("ctrl_msg").toString()  );
+
+
+    QString path = "warranty_card.html";
+    QFile f(path);
+    if( !f.open(QIODevice::WriteOnly))
+    {
+        MessageBox::error("Грешка при изпечатването!", QString("Гаранционната карта не може да бъде изпечатана. Проблем при отваряне на файл:%1.").arg(path));
+        return;
+    }
+
+    QByteArray ba = html.toUtf8();
+    if( f.write(ba) != ba.length() )
+    {
+        MessageBox::error("Грешка при изпечатването!", QString("Гаранционната карта не може да бъде изпечатана. Проблем при запис на файл: %1.").arg(path) );
+        return;
+    }
+
+    QFile::copy(":/etc/print/icon.png", "icon.png");
+    QFile::copy(":/etc/print/warranty_card.css", "warranty_card.css");
+
+    QFileInfo fi(path);
+    QUrl url = QUrl::fromLocalFile(fi.absoluteFilePath());
+    ui->webView->load(url);
+}
+
+
+void WidgetProdOffprint::onPrintPageLoaded(bool ok)
+{
     QPrinterInfo pi = pi.defaultPrinter();
     QPrinter* printer = new QPrinter(pi);
     ui->webView->print(printer);
     delete printer;
 }
+
 
 void WidgetProdOffprint::printCard(QString testStr, QString printedStr, QString msgStr)
 {
@@ -132,6 +193,29 @@ void WidgetProdOffprint::printCard(QString testStr, QString printedStr, QString 
 
 void WidgetProdOffprint::on_btnNewPalette_clicked()
 {
+    if( ui->editPrinted->text().isEmpty())
+    {
+        MessageBox::error("Липсват данни!", "Моля попълненете полето с изпечатаната продукция!" );
+        ui->editPrinted->setFocus();
+        return;
+    }
+
+
+    if( ui->editTestSheets->text().isEmpty())
+    {
+        MessageBox::error("Липсват данни!", "Моля попълненете полето с контролните листи!" );
+        ui->editTestSheets->setFocus();
+        return;
+    }
+
+    if( ui->editMsg->text().isEmpty())
+    {
+        MessageBox::error("Липсват данни!", "Моля попълненете полето с контролното съобщение!" );
+        ui->editMsg->setFocus();
+        return;
+    }
+
+
     addNewPalette();
 }
 

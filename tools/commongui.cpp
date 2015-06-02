@@ -65,7 +65,7 @@ bool CommonGUI::tableSetStyle(QTableWidget *table, int fontSize, int fontSizeHea
     palette->setColor(QPalette::Highlight,"#FF0000"); // TODO: selection color of the table row
     table->setPalette(*palette);
 
-    table->setFrameShape(QFrame::Box);
+    table->setFrameShape(QFrame::NoFrame);
     table->setFrameShadow(QFrame::Plain);
 
     return true;
@@ -239,17 +239,13 @@ void CommonGUI::tableSetRowColor(QTableWidget *table, int row, QColor color)
     }
 }
 
-QTableWidgetItem* CommonGUI::tableAddItem(QTableWidget *table, QString text, int row, int col, bool isFlags)
+QTableWidgetItem* CommonGUI::tableAddItem(QTableWidget *table, QString text, int row, int col, bool isInsertRow, bool isFlags)
 {
     if( row < 0 )
-    {
         row = table->rowCount();
-        table->insertRow(table->rowCount());
-    }else
-    {
-        table->insertRow(row);
-    }
 
+    if( isInsertRow)
+        table->insertRow(row);
 
     QTableWidgetItem* item = new QTableWidgetItem();
     if( isFlags )

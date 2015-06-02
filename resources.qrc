@@ -19,9 +19,10 @@
         <file>etc/style.css</file>
         <file>etc/print/icon.png</file>
         <file>etc/print/qrcode.jpeg</file>
-        <file>etc/print/warranty_card.html</file>
         <file>etc/images/btn_big.png</file>
         <file>etc/images/document.png</file>
         <file>etc/images/document_btn.png</file>
+        <file>etc/print/warranty_card.css</file>
+        <file>etc/print/warranty_card_template.html</file>
     </qresource>
 </RCC>

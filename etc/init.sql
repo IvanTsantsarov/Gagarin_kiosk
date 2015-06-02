@@ -1,13 +1,34 @@
-﻿DROP TABLE IF EXISTS material CASCADE;
+﻿DROP TABLE IF EXISTS user_type CASCADE;
+DROP TABLE IF EXISTS "user" CASCADE;
+DROP TABLE IF EXISTS material CASCADE;
 DROP TABLE IF EXISTS client CASCADE;
 DROP TABLE IF EXISTS printer CASCADE;
 DROP TABLE IF EXISTS machine CASCADE;
 DROP TABLE IF EXISTS worker CASCADE;
+DROP TABLE IF EXISTS product_type CASCADE;
+DROP TABLE IF EXISTS package_type CASCADE;
 DROP TABLE IF EXISTS task CASCADE;
 DROP TABLE IF EXISTS event CASCADE;
 DROP TABLE IF EXISTS log CASCADE;
 DROP TABLE IF EXISTS production CASCADE;
 DROP TABLE IF EXISTS survey CASCADE;
+
+
+CREATE TABLE user_type
+(
+  id SERIAL,
+  "name" character varying(200),
+  CONSTRAINT pkey_user_type PRIMARY KEY (id)
+);
+
+CREATE TABLE "user"
+(
+  id SERIAL,
+  "name" character varying(200),
+  "pass" character varying(200),
+  id_user_type int,
+  CONSTRAINT pkey_user PRIMARY KEY (id)
+);
 
 
 CREATE TABLE material
@@ -52,6 +73,21 @@ CREATE TABLE worker
   CONSTRAINT pkey_worker PRIMARY KEY (id)
 );
 
+CREATE TABLE product_type
+(
+  id SERIAL,
+  "name" character varying(20),
+  CONSTRAINT pkey_product_type PRIMARY KEY (id)
+);
+
+CREATE TABLE package_type
+(
+  id SERIAL,
+  "name" character varying(20),
+  CONSTRAINT pkey_package_type PRIMARY KEY (id)
+);
+
+
 CREATE TABLE task
 (
     id SERIAL,
@@ -63,6 +99,8 @@ CREATE TABLE task
     circulacions int,
     status smallint,
     product text,
+    id_product_type int,
+    id_package_type int,
     note text,
     dt timestamp,
     CONSTRAINT pkey_task PRIMARY KEY (id)
@@ -92,13 +130,18 @@ CREATE TABLE log
 CREATE TABLE production
 (
     id SERIAL,
+    dt timestamp,
     id_task int,
+    id_worker int,
+    summary boolean,
+    circulacion int,
     waste_in float,
     waste_out float,
     waste_recycled float,
+    control float,
     quantity_in float,
     quantity_out float,
-    circulacion int,
+    ctrl_msg int,
     CONSTRAINT pkey_production PRIMARY KEY (id)
 );
 
