@@ -52,7 +52,7 @@ void FormLogin::clear()
 
 void FormLogin::activatingFinished()
 {
-    gpMainWindow->getNumpad().setLineEdit(ui->edit);
+    ui->edit->setFocus();
 }
 
 void FormLogin::on_btn_clicked()

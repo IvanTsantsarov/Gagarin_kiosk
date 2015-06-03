@@ -79,6 +79,9 @@ void MainWindow::slideToScreen(FormScreen *screen, QString title)
 {
     Q_ASSERT(screen);
 
+    mNumpad.setLineEdit();
+    mQwerty.setLineEdit();
+
     if( !title.isEmpty())
         ui->labelPhase->setText(title);
     else

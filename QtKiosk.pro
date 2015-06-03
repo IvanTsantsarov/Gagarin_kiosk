@@ -33,7 +33,8 @@ SOURCES += main.cpp\
     formpreparation.cpp \
     widgetitt.cpp \
     formproduction.cpp \
-    widgetprodoffprint.cpp
+    widgetprodoffprint.cpp \
+    lineedit.cpp
 
 HEADERS  += mainwindow.h \
     tableguisql.h \
@@ -58,7 +59,8 @@ HEADERS  += mainwindow.h \
     formpreparation.h \
     widgetitt.h \
     formproduction.h \
-    widgetprodoffprint.h
+    widgetprodoffprint.h \
+    lineedit.h
 
 FORMS    += mainwindow.ui \
     formlogin.ui \

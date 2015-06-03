@@ -8,11 +8,16 @@
 
 Keyboard::Keyboard()
 {
+    mCanShow = true;
     mLineEdit = NULL;
     setStyleSheet("background-color:#FFFFFF");
+    setFocusPolicy(Qt::NoFocus);
+    setWindowFlags(Qt::Popup);
 
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(onUpdatePosition()));
+
     mTimer.start(200);
+
 }
 
 Keyboard::~Keyboard()
@@ -22,9 +27,19 @@ Keyboard::~Keyboard()
 
 bool Keyboard::setLineEdit(QLineEdit *lineEdit)
 {
+    if( !mCanShow )
+        return false;
+
+    if( lineEdit && mLineEdit == lineEdit)
+    {
+        if( !isVisible())
+            show();
+        return true;
+    }
+
     mLineEdit = lineEdit;
 
-    if( !mLineEdit)
+    if( !mLineEdit || !mLineEdit->isVisible())
     {
         hide();
         return true;
@@ -35,8 +50,6 @@ bool Keyboard::setLineEdit(QLineEdit *lineEdit)
     setParent(lineEdit);
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
     setFocusPolicy(Qt::NoFocus);
-    setFocusProxy(lineEdit);
-    setFocus();
     show();
 
     if( !isVisibleAlready)
@@ -62,6 +75,8 @@ void Keyboard::buttonClicked(ButtonKBD *btn)
 
     if( btnText == "hd" )
     {
+        mCanShow = false;
+        QTimer::singleShot(200, this, SLOT(onCanShowElapsed()));
         hide();
         return;
     }else
@@ -76,6 +91,7 @@ void Keyboard::buttonClicked(ButtonKBD *btn)
     }
 
     mLineEdit->setText(editText);
+    mLineEdit->setFocus();
 }
 
 void Keyboard::initButtons(QLayout* layout)
@@ -92,6 +108,19 @@ void Keyboard::initButtons(QLayout* layout)
 
 void Keyboard::onUpdatePosition()
 {
-    if(mLineEdit && isVisible())
+    if( !mLineEdit || !mLineEdit->isVisible())
+    {
+        hide();
+        return;
+    }
+
+    if(isVisible())
+    {
         CommonGUI::widgetSlideBeneath(this, mLineEdit);
+    }
+}
+
+void Keyboard::onCanShowElapsed()
+{
+    mCanShow = true;
 }

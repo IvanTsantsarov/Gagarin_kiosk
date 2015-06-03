@@ -273,7 +273,7 @@
         <enum>Qt::NoFocus</enum>
        </property>
        <property name="text">
-        <string>clr</string>
+        <string>hd</string>
        </property>
        <property name="flat">
         <bool>true</bool>

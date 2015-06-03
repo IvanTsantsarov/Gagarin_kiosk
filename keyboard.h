@@ -13,6 +13,7 @@ class Keyboard : public QWidget
     Q_OBJECT
     QLineEdit* mLineEdit;
     QTimer mTimer;
+    bool mCanShow;
 public:
     explicit Keyboard();
     ~Keyboard();
@@ -27,6 +28,7 @@ public slots:
 
 private slots:
     void onUpdatePosition();
+    void onCanShowElapsed();
 
 };
 
