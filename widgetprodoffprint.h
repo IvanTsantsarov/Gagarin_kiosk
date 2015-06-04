@@ -14,13 +14,13 @@ class WidgetProdOffprint : public QWidget
     int mPalettesCount;
     void addNewPalette();
     void print(int id_production);
+    void updateStatus();
 public:
     explicit WidgetProdOffprint(QWidget *parent = 0);
     ~WidgetProdOffprint();
 
     void resizeColums();
-
-    void printCard(QString testStr, QString printedStr, QString msgStr);
+    void activate();
 
 
 private slots:

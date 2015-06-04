@@ -14,6 +14,7 @@ WidgetITT::WidgetITT(QWidget *parent) :
     CommonGUI::setFont( ui->btnTechcard  ,22);
     CommonGUI::setFont( ui->btnInterrupt ,22);
     CommonGUI::setFont( ui->timer  ,26);
+    CommonGUI::setFont( ui->labelStatus  ,22);
 
     mTimer.setLabel(ui->timer);
 }
@@ -31,6 +32,11 @@ void WidgetITT::startTimer()
 QTime WidgetITT::elapsed()
 {
     return mTimer.elapsed();
+}
+
+void WidgetITT::setStatus(QString status)
+{
+    ui->labelStatus->setText(status);
 }
 
 void WidgetITT::on_btnInterrupt_clicked()

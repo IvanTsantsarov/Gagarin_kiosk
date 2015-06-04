@@ -30,14 +30,31 @@ int SqlTools::production(bool isSummary, int circulation, float waste_in, float 
     if( !gpSql || !gpMainWindow)
         return false;
 
-    QVariantList vs;
+    mSql.transactionStart("On new production");
     SqlResult r = mSql.queryFast("INSERT INTO production(dt, id_task, id_worker, summary, circulacion, waste_in, waste_out, waste_recycled, control, quantity_in, quantity_out, ctrl_msg) VALUES( now(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
                                   Sql::ARGS11( gpMainWindow->getTaskId(), gpMainWindow->getMachineId(), isSummary, circulation, waste_in, waste_out, waste_recycled, control, quantity_in, quantity_out, ctrlMessage ) );
 
    if( r.isError() )
+   {
+       mSql.transactionRollback("on new production");
        return -1;
+   }
 
-   return r.byIndex(0).toInt();
+   int id_production = r.byIndex(0).toInt();
+
+   if( !isSummary)
+   {
+        r = mSql.queryFast("UPDATE task SET remains = remains - ?", Sql::ARGS1(quantity_out), false);
+        if( r.isError())
+        {
+            mSql.transactionRollback("On new production");
+            return -1;
+        }
+   }
+
+   mSql.transactionCommit("On new production");
+
+   return id_production;
 }
 
 

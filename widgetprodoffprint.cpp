@@ -3,6 +3,7 @@
 #include "tools.h"
 #include "mainwindow.h"
 #include "messagebox.h"
+#include "formproduction.h"
 #include <QPrinter>
 #include <QPrinterInfo>
 
@@ -77,6 +78,7 @@ void WidgetProdOffprint::addNewPalette()
     int controlMsg = QVariant(ui->editMsg->text()).toInt();
     QDateTime dt = QDateTime::currentDateTime();
 
+    // insert new record in DB
     int id_production = gpSqlTools->production(false, 0, 0, 0, 0, countTested, 0, countPrinted, controlMsg);
     if( id_production < 0)
     {
@@ -105,11 +107,33 @@ void WidgetProdOffprint::addNewPalette()
     btn->setProperty("id_production", id_production);
 
     // TODO: uncomment this to enable printing on new palette
-    // print(id_production);
+    print(id_production);
 
     ui->editPrinted->clear();
     ui->editTestSheets->clear();
     ui->editTestSheets->setFocus();
+
+    updateStatus();
+}
+
+void WidgetProdOffprint::updateStatus()
+{
+    SqlResult r = gpSql->queryFast("SELECT quantity,remains FROM task WHERE id = ?", Sql::ARGS1(gpMainWindow->getTaskId()));
+
+    int quantity = r.byName("quantity").toInt();
+    int remains = r.byName("remains").toInt();
+    int printed = quantity - remains;
+    QString str = QString("Тираж:\n%1\nОтпечатани:\n%2\nОстават:\n%3\n").arg(quantity).arg(printed).arg(remains);
+
+    ((FormProduction*)parent())->setStatus(str);
+
+    if( remains < 1)
+    {
+        if( MessageBox::question("Тиража приключен?", "Вие изпечатахте целият тираж. Желаете ли да преминете към приключване и отчет на тиража?") )
+        {
+            gpMainWindow->taskFinish();
+        }
+    }
 }
 
 void WidgetProdOffprint::print(int id_production)
@@ -176,6 +200,7 @@ void WidgetProdOffprint::print(int id_production)
 }
 
 
+
 void WidgetProdOffprint::onPrintPageLoaded(bool ok)
 {
     QPrinterInfo pi = pi.defaultPrinter();
@@ -185,10 +210,12 @@ void WidgetProdOffprint::onPrintPageLoaded(bool ok)
 }
 
 
-void WidgetProdOffprint::printCard(QString testStr, QString printedStr, QString msgStr)
-{
 
+void WidgetProdOffprint::activate()
+{
+    updateStatus();
 }
+
 
 
 void WidgetProdOffprint::on_btnNewPalette_clicked()
@@ -215,6 +242,10 @@ void WidgetProdOffprint::on_btnNewPalette_clicked()
         return;
     }
 
+    if( !MessageBox::question("Палета е приключен?", "Приклюване на палета и печатане на Гаранционна гарта?" ))
+    {
+        return;
+    }
 
     addNewPalette();
 }

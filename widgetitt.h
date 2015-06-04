@@ -20,6 +20,7 @@ public:
     void startTimer();
     QTime elapsed();
 
+    void setStatus(QString status);
 
 private slots:
     void on_btnInterrupt_clicked();

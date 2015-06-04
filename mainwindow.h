@@ -14,6 +14,7 @@ class FormTasks;
 class FormMenu;
 class FormPreparation;
 class FormProduction;
+class FormEndOffprint;
 
 namespace Ui {
 class MainWindow;
@@ -40,6 +41,7 @@ class MainWindow : public QMainWindow
     FormMenu* mScreenMenu;
     FormPreparation* mScreenPreparation;
     FormProduction* mScreenProduction;
+    FormEndOffprint* mScreenEndOffprint;
 
     void initLoginScreen();
 
@@ -70,6 +72,9 @@ public:
     bool logout();
 
     bool taskAssigned(int id_task, QString orderName, QString clientName);
+
+    bool taskFinish();
+    bool taskNew();
 
     void interrupt();
 

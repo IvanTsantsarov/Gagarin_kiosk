@@ -25,9 +25,14 @@ FormProduction::~FormProduction()
     delete ui;
 }
 
+void FormProduction::setStatus(QString status)
+{
+    mButtons->setStatus(status);
+}
+
 void FormProduction::activate()
 {
-
+    mWidgetOffprint->activate();
 }
 
 void FormProduction::deactivate()
@@ -44,4 +49,29 @@ void FormProduction::activatingFinished()
 {
     if( mWidgetOffprint)
         mWidgetOffprint->resizeColums();
+}
+
+void FormProduction::on_btnFinish_clicked()
+{
+    SqlResult r = gpSql->queryFast("SELECT remains FROM task WHERE id = ?", Sql::ARGS1(gpMainWindow->getTaskId()));
+    int remains = r.byName("remains").toInt();
+    QString addStr = "Желаете ли да преминете към приключване и отчет на тиража?";
+    bool isOk = true;
+
+    if( remains > 0)
+    {
+        addStr = QString("Внимание! Остават още %1 листове до приключване на тиража! Желаете ли приключване и отчет на тиража?").arg(remains);
+        isOk = false;
+    }
+    else
+    if( remains < 0)
+    {
+        addStr = QString("Внимание! Декларирали сте %1 изпечатани в повече! Желаете ли приключване и отчет на тиража?").arg(-remains);
+        isOk = false;
+    }
+
+    if( MessageBox::question("Приключване на тиража?", addStr) )
+    {
+        gpMainWindow->taskFinish();
+    }
 }

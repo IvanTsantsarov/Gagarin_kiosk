@@ -22,11 +22,16 @@ public:
     explicit FormProduction(QWidget *parent, QString title);
     ~FormProduction();
 
+    void setStatus(QString status);
+
     virtual void activate();
     virtual void deactivate();
     virtual void clear();
     virtual void activatingFinished();
 
+
+private slots:
+    void on_btnFinish_clicked();
 
 private:
     Ui::FormProduction *ui;
