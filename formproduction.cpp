@@ -32,7 +32,7 @@ void FormProduction::setStatus(QString status)
 
 void FormProduction::activate()
 {
-    mWidgetOffprint->activate();
+
 }
 
 void FormProduction::deactivate()
@@ -47,6 +47,8 @@ void FormProduction::clear()
 
 void FormProduction::activatingFinished()
 {
+    mWidgetOffprint->activate();
+
     if( mWidgetOffprint)
         mWidgetOffprint->resizeColums();
 }

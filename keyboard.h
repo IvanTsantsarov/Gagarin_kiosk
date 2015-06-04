@@ -11,14 +11,18 @@ class QLayout;
 class Keyboard : public QWidget
 {
     Q_OBJECT
+
+    friend class LineEdit;
+
     QLineEdit* mLineEdit;
     QTimer mTimer;
     bool mCanShow;
+
+    bool setLineEdit(QLineEdit *lineEdit = NULL);
 public:
     explicit Keyboard();
     ~Keyboard();
 
-    bool setLineEdit(QLineEdit *lineEdit = NULL);
     void buttonClicked(ButtonKBD* btn);
 
     void initButtons(QLayout* layout);

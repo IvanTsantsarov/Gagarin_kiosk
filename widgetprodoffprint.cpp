@@ -162,10 +162,10 @@ void WidgetProdOffprint::print(int id_production)
 
     QString html = Common::fileReadAll(":/etc/print/warranty_card_template.html");
 
-    html.replace("{cardid}", QString("%1/%2").arg(r.byName("id").toString()).arg(r.byName("task_dt").toDateTime().toString("dd.MM")) );
-    html.replace("{id_task}", r.byName("task_id").toString() );
+    html.replace("{cardid}", r.byName("task_id").toString());
+    html.replace("{id_task}", QString("%1/%2").arg(r.byName("id").toString()).arg(r.byName("task_dt").toDateTime().toString("dd.MM")) );
     html.replace("{client}", r.byName("client_name").toString() );
-    html.replace("{date}", QDateTime::currentDateTime().toString("hh:mm:ss"));
+    html.replace("{date}", QDateTime::currentDateTime().toString("hh:mm:ss/dd.MM"));
     html.replace("{product}", r.byName("product_type_name").toString() );
     html.replace("{assort}", r.byName("task_product").toString() );
     html.replace("{type}", r.byName("package_type_name").toString() );
@@ -256,12 +256,13 @@ void WidgetProdOffprint::on_btnNewPalette_clicked()
 
 void WidgetProdOffprint::on_editTestSheets_returnPressed()
 {
-    gpMainWindow->getNumpad().setLineEdit(ui->editPrinted);
+    ui->editPrinted->showKeyboard();
+
 }
 
 void WidgetProdOffprint::on_editPrinted_returnPressed()
 {
-    gpMainWindow->getNumpad().setLineEdit(ui->editMsg);
+    ui->editMsg->showKeyboard();
 }
 
 void WidgetProdOffprint::on_editMsg_returnPressed()

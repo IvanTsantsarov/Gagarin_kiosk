@@ -81,8 +81,8 @@ void MainWindow::slideToScreen(FormScreen *screen, QString title)
 {
     Q_ASSERT(screen);
 
-    mNumpad.setLineEdit();
-    mQwerty.setLineEdit();
+    mNumpad.hide();
+    mQwerty.hide();
 
     if( !title.isEmpty())
         ui->labelPhase->setText(title);
@@ -115,7 +115,7 @@ void MainWindow::slideToScreen(FormScreen *screen, QString title)
     mScreenPrev = mScreenCurrent;
     mScreenCurrent = screen;
     mScreenCurrent->activate();
-    mScreenCurrent->activateStart(50);
+    mScreenCurrent->activateStart(200);
 }
 
 void MainWindow::slideToScreenPrev()
@@ -130,8 +130,6 @@ bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
     mWorkerId = id_worker;
     mWorkerPIN = workerPIN;
     mWorkerName = workerName;
-
-    mNumpad.setLineEdit();
 
     slideToScreen(mScreenTasks);
 

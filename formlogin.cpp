@@ -42,7 +42,7 @@ void FormLogin::activate()
 
 void FormLogin::deactivate()
 {
-    gpMainWindow->getNumpad().setLineEdit();
+
 }
 
 void FormLogin::clear()

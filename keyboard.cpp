@@ -13,7 +13,6 @@ Keyboard::Keyboard()
     setStyleSheet("background-color:#FFFFFF");
 
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(onUpdatePosition()));
-
     mTimer.start(200);
 }
 
@@ -27,35 +26,26 @@ bool Keyboard::setLineEdit(QLineEdit *lineEdit)
     if( !mCanShow )
         return false;
 
-    if( lineEdit && mLineEdit == lineEdit)
-    {
-        if( !isVisible() && lineEdit->isVisible())
-            show();
-        return true;
-    }
-
     mLineEdit = lineEdit;
-
-    if( !mLineEdit || !mLineEdit->isVisible())
+    if( !mLineEdit )
     {
         hide();
         return true;
     }
 
-    bool isVisibleAlready = isVisible();
+    setParent(mLineEdit);
 
-    setParent(lineEdit);
-    setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
-    setFocusPolicy(Qt::NoFocus);
-    show();
-
-    if( !isVisibleAlready)
+    if( !isVisible())
     {
-        move( mLineEdit->pos().x(), gpMainWindow->pos().y() + gpMainWindow->height() );
+        setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
+        setFocusPolicy(Qt::NoFocus);
+        move( mLineEdit->mapToGlobal( QPoint((mLineEdit->width()- width()) / 2, mLineEdit->height()) ) );
+        show();
         CommonGUI::widgetFade(this, true, 400);
+    }else
+    {
+        CommonGUI::widgetSlideBeneath(this, mLineEdit);
     }
-
-    CommonGUI::widgetSlideBeneath(this, mLineEdit);
 
     return true;
 }
@@ -104,12 +94,13 @@ void Keyboard::initButtons(QLayout* layout)
 
 void Keyboard::onUpdatePosition()
 {
-    if( !mLineEdit || !mLineEdit->isVisible())
+/*
+    if( !mLineEdit || !mLineEdit->isVisible() && isVisible())
     {
         hide();
         return;
     }
-
+*/
     if(isVisible())
     {
         CommonGUI::widgetSlideBeneath(this, mLineEdit);

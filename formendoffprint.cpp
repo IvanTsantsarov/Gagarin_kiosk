@@ -22,7 +22,6 @@ FormEndOffprint::~FormEndOffprint()
 
 void FormEndOffprint::activate()
 {
-    ui->editWastedIn->showKeyboard();
     // TODO: show statistics
     // SqlResult r = gpSql->queryFast()
 }
@@ -39,7 +38,7 @@ void FormEndOffprint::clear()
 
 void FormEndOffprint::activatingFinished()
 {
-
+    ui->editWastedIn->showKeyboard();
 }
 
 void FormEndOffprint::on_btnFinish_clicked()
