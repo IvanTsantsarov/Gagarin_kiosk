@@ -15,6 +15,7 @@ class FormMenu;
 class FormPreparation;
 class FormProduction;
 class FormEndOffprint;
+class FormInterrupt;
 
 namespace Ui {
 class MainWindow;
@@ -41,6 +42,7 @@ class MainWindow : public QMainWindow
     FormMenu* mScreenMenu;
     FormPreparation* mScreenPreparation;
     FormProduction* mScreenProduction;
+    FormInterrupt* mScreenInterrupt;
     FormEndOffprint* mScreenEndOffprint;
 
     void initLoginScreen();

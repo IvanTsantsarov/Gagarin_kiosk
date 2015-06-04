@@ -3,6 +3,8 @@
 
 #include <QDialog>
 
+class QMovie;
+
 namespace Ui {
 class MessageBox;
 }
@@ -11,6 +13,7 @@ class MessageBox : public QDialog
 {
     Q_OBJECT
 
+    QMovie* mIconAnim;
     bool mResult;
     void setVisible(bool visible);
     void animate();
@@ -18,6 +21,7 @@ class MessageBox : public QDialog
     void showQuestion(QString text, QString note);
     void showError(QString text, QString note);
     void showWarning(QString text, QString note);
+    void showWait(QString text, QString note);
 
 public:
     explicit MessageBox(QWidget *parent = 0);
@@ -27,6 +31,8 @@ public:
     static bool question(QString text, QString note = QString());
     static void error(QString text, QString note = QString());
     static void warninig(QString text, QString note = QString());
+    static void waitShow(QString text, QString note = QString() );
+    static void waitHide();
 
     void waiting(bool isShow = true);
 private slots:

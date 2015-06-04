@@ -14,6 +14,7 @@ class Keyboard : public QWidget
 
     friend class LineEdit;
 
+    bool mIsUpdatePosition;
     QLineEdit* mLineEdit;
     QTimer mTimer;
     bool mCanShow;
@@ -24,8 +25,9 @@ public:
     ~Keyboard();
 
     void buttonClicked(ButtonKBD* btn);
-
     void initButtons(QLayout* layout);
+    void showUnder(QLineEdit* lineEdit);
+
 signals:
 
 public slots:

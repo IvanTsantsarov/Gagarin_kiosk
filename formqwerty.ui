@@ -542,7 +542,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>cr</string>
+        <string>clr</string>
        </property>
       </widget>
      </item>

@@ -2,7 +2,6 @@
 #include <QTableWidget>
 #include <QSettings>
 
-
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
@@ -16,6 +15,7 @@
 #include "formpreparation.h"
 #include "formproduction.h"
 #include "formendoffprint.h"
+#include "forminterrupt.h"
 
 MainWindow* gpMainWindow = NULL;
 
@@ -63,7 +63,7 @@ MainWindow::MainWindow(QWidget *parent) :
     mScreenPreparation = new FormPreparation(this, "Подготовка");
     mScreenProduction = new FormProduction(this, "Продукция");
     mScreenEndOffprint = new FormEndOffprint(this, "Приключване");
-
+    mScreenInterrupt = new FormInterrupt(this, "Прекъсване");
 
     mIsFirstConnection = true;
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(updateConnection()));
@@ -190,7 +190,10 @@ bool MainWindow::taskNew()
 
 void MainWindow::interrupt()
 {
+    if( !MessageBox::question("Прекъсване?", "Желаете да прекъснете текущия процес по технически или други причини?"))
+        return;
 
+    slideToScreen(mScreenInterrupt);
 }
 
 void MainWindow::startProduction()
@@ -209,10 +212,12 @@ void MainWindow::updateConnection()
     {
         Common::printInfo("Not connected to DB. Trying to connect...");
         gpSql->openFromIniFile(INI_FILE_PATH);
+        MessageBox::waitShow("Свързване към сървъра...");
     }
 
     if( gpSql->isOpened() )
     {
+        MessageBox::waitHide();
         if( mIsFirstConnection)
         {
             //gpSql->execFile(":etc/init.sql");

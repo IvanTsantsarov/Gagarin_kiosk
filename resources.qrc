@@ -24,5 +24,7 @@
         <file>etc/images/document_btn.png</file>
         <file>etc/print/warranty_card.css</file>
         <file>etc/print/warranty_card_template.html</file>
+        <file>etc/images/wait.png</file>
+        <file>etc/images/interrupt.png</file>
     </qresource>
 </RCC>

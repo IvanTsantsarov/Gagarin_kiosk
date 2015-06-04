@@ -9,6 +9,7 @@
 Keyboard::Keyboard()
 {
     mCanShow = true;
+    mIsUpdatePosition = true;
     mLineEdit = NULL;
     setStyleSheet("background-color:#FFFFFF");
 
@@ -27,6 +28,7 @@ bool Keyboard::setLineEdit(QLineEdit *lineEdit)
         return false;
 
     mLineEdit = lineEdit;
+    mIsUpdatePosition = true;
     if( !mLineEdit )
     {
         hide();
@@ -74,6 +76,8 @@ void Keyboard::buttonClicked(ButtonKBD *btn)
         editText = editText.left(editText.length()-1);
     }else
     {
+        if( btnText.isEmpty() )
+            btnText = " ";
         editText = QString( "%1%2").arg(editText).arg(btnText);
     }
 
@@ -92,16 +96,25 @@ void Keyboard::initButtons(QLayout* layout)
 
 }
 
+void Keyboard::showUnder(QLineEdit *lineEdit)
+{
+    if( !lineEdit)
+        return;
+
+    mIsUpdatePosition = false;
+    mLineEdit = lineEdit;
+
+    setParent(mLineEdit);
+    setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
+    setFocusPolicy(Qt::NoFocus);
+    move( mLineEdit->mapToGlobal( QPoint(0, mLineEdit->height()) ) );
+    show();
+    CommonGUI::widgetFade(this, true, 400);
+}
+
 void Keyboard::onUpdatePosition()
 {
-/*
-    if( !mLineEdit || !mLineEdit->isVisible() && isVisible())
-    {
-        hide();
-        return;
-    }
-*/
-    if(isVisible())
+    if(mIsUpdatePosition && isVisible())
     {
         CommonGUI::widgetSlideBeneath(this, mLineEdit);
     }

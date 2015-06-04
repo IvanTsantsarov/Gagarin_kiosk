@@ -2,6 +2,7 @@
 #include "ui_widgetitt.h"
 #include "tools.h"
 #include "messagebox.h"
+#include "mainwindow.h"
 
 WidgetITT::WidgetITT(QWidget *parent) :
     QWidget(parent),
@@ -41,8 +42,7 @@ void WidgetITT::setStatus(QString status)
 
 void WidgetITT::on_btnInterrupt_clicked()
 {
-     if( !MessageBox::question("Прекъсване?", "Сигурни ли сте, че искате да направите прекъсване по технически или др. причини?"))
-         return;
+    gpMainWindow->interrupt();
 }
 
 void WidgetITT::on_btnTechcard_clicked()

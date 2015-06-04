@@ -1,17 +1,20 @@
 #include <QPropertyAnimation>
 #include <QDesktopWidget>
+#include <QMovie>
 
 #include "tools.h"
 #include "messagebox.h"
 #include "mainwindow.h"
 #include "ui_messagebox.h"
 
+MessageBox* gWaitMB = NULL;
 
 MessageBox::MessageBox(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::MessageBox)
 {
     ui->setupUi(this);
+    mIconAnim = NULL;
 
     mResult = false;
 
@@ -32,6 +35,8 @@ MessageBox::MessageBox(QWidget *parent) :
 
 MessageBox::~MessageBox()
 {
+    if( mIconAnim )
+        delete mIconAnim;
     delete ui;
 }
 
@@ -99,6 +104,28 @@ void MessageBox::showWarning(QString text, QString note)
     exec();
 }
 
+void MessageBox::showWait(QString text, QString note)
+{
+    ui->icon->setStyleSheet("background: url(:/etc/images/wait.png) no-repeat center center;");
+    ui->status->setText(text);
+    if( note.isEmpty())
+        ui->statusNote->hide();
+    else
+        ui->statusNote->setText(note);
+
+    ui->btnCancel->hide();
+    ui->btnOK->hide();
+/*
+    if( mIconAnim )
+        delete mIconAnim;
+
+    mIconAnim = new QMovie(":/etc/images/loading.gif");
+    ui->icon->setMovie(mIconAnim);
+*/
+
+    show();
+}
+
 void MessageBox::info(QString text, QString note)
 {
     MessageBox mb;
@@ -124,6 +151,26 @@ void MessageBox::warninig(QString text, QString note)
     MessageBox mb;
     mb.showWarning(text, note);
 }
+
+void MessageBox::waitShow(QString text, QString note)
+{
+    if( !gWaitMB )
+    {
+        gWaitMB = new MessageBox(gpMainWindow);
+        gWaitMB->showWait(text, note);
+    }
+}
+
+void MessageBox::waitHide()
+{
+    if( !gWaitMB )
+        return;
+
+    gWaitMB->close();
+    delete gWaitMB;
+    gWaitMB = NULL;
+}
+
 
 void MessageBox::waiting(bool isShow)
 {
