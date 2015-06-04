@@ -42,10 +42,11 @@ enum Event
 
 enum TaskStatus
 {
-    tNotAvailable = 0,
-    tWaiting = 1,
-    tActive = 3,
-    tCancelled = 4
+    tDisabled = 0,
+    tEnabled = 1,
+    tActive = 2,
+    tCancelled = 3,
+    tFinished = 4
 };
 
 enum MachineType

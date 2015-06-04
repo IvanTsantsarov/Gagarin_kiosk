@@ -22,7 +22,8 @@ Sql::Sql()
 
 void Sql::close()
 {
-    mDB.close();
+    if( mDB.isOpen())
+        mDB.close();
     mDB = QSqlDatabase();
     mDB.removeDatabase(SQL_CONNECTION_NAME);
 }

@@ -19,14 +19,23 @@ LineEdit::~LineEdit()
 
 }
 
-void LineEdit::focusInEvent(QFocusEvent *e)
+void LineEdit::showKeyboard()
 {
     if( mIsOnlyNumbers )
         gpMainWindow->getNumpad().setLineEdit(this);
     else
         gpMainWindow->getQwerty().setLineEdit(this);
+}
 
+void LineEdit::focusInEvent(QFocusEvent *e)
+{
     QLineEdit::focusInEvent(e);
+/*
+    if( mIsOnlyNumbers )
+        gpMainWindow->getNumpad().setLineEdit(this);
+    else
+        gpMainWindow->getQwerty().setLineEdit(this);
+*/
 }
 
 void LineEdit::mousePressEvent(QMouseEvent *event)

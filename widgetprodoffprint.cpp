@@ -111,7 +111,8 @@ void WidgetProdOffprint::addNewPalette()
 
     ui->editPrinted->clear();
     ui->editTestSheets->clear();
-    ui->editTestSheets->setFocus();
+
+    ui->editTestSheets->showKeyboard();
 
     updateStatus();
 }
@@ -164,7 +165,7 @@ void WidgetProdOffprint::print(int id_production)
     html.replace("{cardid}", QString("%1/%2").arg(r.byName("id").toString()).arg(r.byName("task_dt").toDateTime().toString("dd.MM")) );
     html.replace("{id_task}", r.byName("task_id").toString() );
     html.replace("{client}", r.byName("client_name").toString() );
-    html.replace("{date}", QDateTime::currentDateTime().toString("hh:mm:ss/dd.MM.yy"));
+    html.replace("{date}", QDateTime::currentDateTime().toString("hh:mm:ss"));
     html.replace("{product}", r.byName("product_type_name").toString() );
     html.replace("{assort}", r.byName("task_product").toString() );
     html.replace("{type}", r.byName("package_type_name").toString() );
@@ -214,6 +215,7 @@ void WidgetProdOffprint::onPrintPageLoaded(bool ok)
 void WidgetProdOffprint::activate()
 {
     updateStatus();
+    ui->editTestSheets->showKeyboard();
 }
 
 
@@ -223,7 +225,7 @@ void WidgetProdOffprint::on_btnNewPalette_clicked()
     if( ui->editPrinted->text().isEmpty())
     {
         MessageBox::error("Липсват данни!", "Моля попълненете полето с изпечатаната продукция!" );
-        ui->editPrinted->setFocus();
+        ui->editPrinted->showKeyboard();
         return;
     }
 
@@ -231,21 +233,23 @@ void WidgetProdOffprint::on_btnNewPalette_clicked()
     if( ui->editTestSheets->text().isEmpty())
     {
         MessageBox::error("Липсват данни!", "Моля попълненете полето с контролните листи!" );
-        ui->editTestSheets->setFocus();
+        ui->editTestSheets->showKeyboard();
         return;
     }
 
     if( ui->editMsg->text().isEmpty())
     {
         MessageBox::error("Липсват данни!", "Моля попълненете полето с контролното съобщение!" );
-        ui->editMsg->setFocus();
+        ui->editMsg->showKeyboard();
         return;
     }
 
-    if( !MessageBox::question("Палета е приключен?", "Приклюване на палета и печатане на Гаранционна гарта?" ))
+    if( !MessageBox::question("Палета е приключен?", "Приключване на палета и печатане на Гаранционна гарта?" ))
     {
         return;
     }
+
+    gpMainWindow->getNumpad().hide();
 
     addNewPalette();
 }

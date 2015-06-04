@@ -13,6 +13,7 @@ class LineEdit : public QLineEdit
 public:
     LineEdit(bool isOnlyNumbers = true, QWidget* parent = NULL);
     ~LineEdit();
+    void showKeyboard();
 protected:
     virtual void focusInEvent( QFocusEvent* e);
     void mousePressEvent ( QMouseEvent * event );

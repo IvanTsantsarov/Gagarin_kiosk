@@ -11,13 +11,10 @@ Keyboard::Keyboard()
     mCanShow = true;
     mLineEdit = NULL;
     setStyleSheet("background-color:#FFFFFF");
-    setFocusPolicy(Qt::NoFocus);
-    setWindowFlags(Qt::Popup);
 
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(onUpdatePosition()));
 
     mTimer.start(200);
-
 }
 
 Keyboard::~Keyboard()
@@ -32,7 +29,7 @@ bool Keyboard::setLineEdit(QLineEdit *lineEdit)
 
     if( lineEdit && mLineEdit == lineEdit)
     {
-        if( !isVisible())
+        if( !isVisible() && lineEdit->isVisible())
             show();
         return true;
     }
@@ -91,7 +88,6 @@ void Keyboard::buttonClicked(ButtonKBD *btn)
     }
 
     mLineEdit->setText(editText);
-    mLineEdit->setFocus();
 }
 
 void Keyboard::initButtons(QLayout* layout)

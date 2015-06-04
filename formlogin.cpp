@@ -52,7 +52,7 @@ void FormLogin::clear()
 
 void FormLogin::activatingFinished()
 {
-    ui->edit->setFocus();
+    ui->edit->showKeyboard();
 }
 
 void FormLogin::on_btn_clicked()
