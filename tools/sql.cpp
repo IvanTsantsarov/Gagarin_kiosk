@@ -177,21 +177,8 @@ bool Sql::execString(QString text)
 
 bool Sql::execFile(QString path)
 {
-    QFile file( path );
-    if( !file.exists() )
-    {
-        Common::printError( QString("Sql::execFile(): File doesn't exists! %1").arg(path) );
-        return false;
-    }
-
-    if( !file.open(QIODevice::Text | QIODevice::ReadOnly))
-    {
-        Common::printError(QString("Sql::execFile(): Cannot open file:%1").arg(path));
-        return false;
-    }
-
-    QTextStream stream( &file );
-    QString text = stream.readAll();
+    //QTextStream stream( &file );
+    QString text = Common::fileReadAll(path);
 
     if( !execString(text))
     {
