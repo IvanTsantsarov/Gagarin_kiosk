@@ -5,6 +5,7 @@ DROP TABLE IF EXISTS client CASCADE;
 DROP TABLE IF EXISTS printer CASCADE;
 DROP TABLE IF EXISTS machine CASCADE;
 DROP TABLE IF EXISTS worker CASCADE;
+DROP TABLE IF EXISTS reason CASCADE;
 DROP TABLE IF EXISTS product_type CASCADE;
 DROP TABLE IF EXISTS package_type CASCADE;
 DROP TABLE IF EXISTS task CASCADE;
@@ -71,6 +72,14 @@ CREATE TABLE worker
   pin character varying(4),
   machines integer[],
   CONSTRAINT pkey_worker PRIMARY KEY (id)
+);
+
+CREATE TABLE reason
+(
+    id SERIAL,
+    id_machine int,
+    "desc" character varying(200),
+    CONSTRAINT pkey_reason PRIMARY KEY (id)
 );
 
 CREATE TABLE product_type
@@ -154,3 +163,4 @@ CREATE TABLE survey
     "desc" character varying(150),
     CONSTRAINT pkey_survey PRIMARY KEY (id)
 );
+

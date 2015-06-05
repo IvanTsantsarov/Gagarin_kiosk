@@ -121,6 +121,12 @@ INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('1025','Нико�
 INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('1990','Станимир Пеев','0000',  '{0, 1}');
 INSERT INTO worker(id_internal, "name", pin, machines ) VALUES('320','Мариян Велев','0000',  '{0, 1}');
 
+/****************************************** REASONS FOR INTERRUPT ******************************************/
+INSERT INTO reason( id_machine, "desc" ) VALUES('1','ЛИПСА НА РЕЗЕРВЕН ВАЛЯК');
+INSERT INTO reason( id_machine, "desc" ) VALUES('1','ЗАСЕДНАЛА ГУМА');
+INSERT INTO reason( id_machine, "desc" ) VALUES('1','ЛИПСА НА ТАЛК');
+INSERT INTO reason( id_machine, "desc" ) VALUES('1','ДРУГА ПРИЧИНА');
+
 /****************************************** PRODUCT TYPES ******************************************/
 INSERT INTO product_type("name" ) VALUES('Пачки');
 INSERT INTO product_type("name" ) VALUES('Изрезки');
@@ -136,6 +142,7 @@ INSERT INTO package_type("name" ) VALUES('Сасиб');
 INSERT INTO package_type("name" ) VALUES('КБД');
 INSERT INTO package_type("name" ) VALUES('10 къса');
 INSERT INTO package_type("name" ) VALUES('Странични');
+
 
 /****************************************** MATERIALS ******************************************/
 INSERT INTO material("name" ) VALUES('Копърлайт 124х76');

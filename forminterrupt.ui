@@ -34,7 +34,11 @@
           </widget>
          </item>
          <item>
-          <widget class="QTableWidget" name="tableCommonReasons"/>
+          <widget class="QTableWidget" name="tableCommonReasons">
+           <attribute name="horizontalHeaderVisible">
+            <bool>false</bool>
+           </attribute>
+          </widget>
          </item>
          <item>
           <widget class="QLabel" name="labelDesc">
@@ -50,25 +54,47 @@
           </widget>
          </item>
          <item>
-          <widget class="QLineEdit" name="editReason"/>
+          <layout class="QHBoxLayout" name="horizontalLayout_3">
+           <item>
+            <widget class="QLineEdit" name="editReason"/>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnAddReason">
+             <property name="text">
+              <string>    Добавяне</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
          </item>
         </layout>
        </item>
        <item>
-        <widget class="QLabel" name="label">
-         <property name="minimumSize">
-          <size>
-           <width>200</width>
-           <height>200</height>
-          </size>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">background: url(:/etc/images/interrupt.png) no-repeat  center center;</string>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-        </widget>
+        <layout class="QVBoxLayout" name="verticalLayout_5">
+         <item>
+          <widget class="QLabel" name="labelTimer">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>200</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background: url(:/etc/images/interrupt.png) no-repeat  center center;</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
        </item>
       </layout>
      </item>

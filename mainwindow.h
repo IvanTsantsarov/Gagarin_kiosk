@@ -28,7 +28,7 @@ class MainWindow : public QMainWindow
     QIcon mIcon;
     QTimer mTimer;
 
-    bool mIsLogged;
+    bool mIsLogged, mIsInterrupt;
     bool mIsFirstConnection;
     int mWorkerId, mMachineId, mTaskId;
     QString mIP, mMachineName, mWorkerName, mWorkerPIN, mTaskDesc;
@@ -66,6 +66,7 @@ public:
     int getTaskId(){ return mTaskId; }
 
     bool isLogged(){ return mIsLogged; }
+    bool isInterrupted(){ return mIsInterrupt; }
 
     FormNumpad& getNumpad(){ return mNumpad; }
     FormQwerty& getQwerty(){ return mQwerty; }
@@ -79,6 +80,8 @@ public:
     bool taskNew();
 
     void interrupt();
+    void interruptContinue();
+    void interruptCancel();
 
     void startProduction();
 

@@ -193,8 +193,31 @@ void MainWindow::interrupt()
     if( !MessageBox::question("Прекъсване?", "Желаете да прекъснете текущия процес по технически или други причини?"))
         return;
 
+    mIsInterrupt = true;
+    gpSqlTools->log(eInterruptStart);
     slideToScreen(mScreenInterrupt);
+    ui->btnExit->hide();
 }
+
+void MainWindow::interruptContinue()
+{
+    gpSqlTools->log(eInterruptEnd, 0, mScreenInterrupt->getAllReasons());
+    slideToScreenPrev();
+    mIsInterrupt = false;
+    ui->btnExit->show();
+}
+
+void MainWindow::interruptCancel()
+{
+    gpSqlTools->log(eInterruptEnd, 0, mScreenInterrupt->getAllReasons());
+    gpSqlTools->log(eTaskCancel);
+    slideToScreen(mScreenTasks);
+    mTaskId = -1;
+    mTaskDesc = "";
+    mIsInterrupt = false;
+    ui->btnExit->show();
+}
+
 
 void MainWindow::startProduction()
 {
@@ -220,8 +243,8 @@ void MainWindow::updateConnection()
         MessageBox::waitHide();
         if( mIsFirstConnection)
         {
-            //gpSql->execFile(":etc/init.sql");
-            //gpSql->execFile(":etc/fill.sql");
+            gpSql->execFile(":etc/init.sql");
+            gpSql->execFile(":etc/fill.sql");
 
             mIP = Common::getCurrentIP();
             SqlResult r = gpSql->queryFast("SELECT id, name, type FROM machine WHERE ip = ?", Sql::ARGS1(mIP));
