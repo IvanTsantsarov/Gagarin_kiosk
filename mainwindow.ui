@@ -30,8 +30,7 @@
     <normaloff>:/etc/icon.png</normaloff>:/etc/icon.png</iconset>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-image: url(:/etc/background.jpg) ;
-text-align:center;</string>
+   <string notr="true"/>
   </property>
   <widget class="QWidget" name="centralWidget">
    <property name="styleSheet">
@@ -127,7 +126,7 @@ text-align:center;</string>
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true">background: url(:/etc/images/header.jpg) no-repeat left top;</string>
+         <string notr="true">background: url(:/etc/images/header.png) no-repeat left top;</string>
         </property>
         <layout class="QHBoxLayout" name="horizontalLayout_2">
          <property name="spacing">

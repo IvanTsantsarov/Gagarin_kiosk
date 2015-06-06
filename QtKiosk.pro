@@ -11,6 +11,13 @@ greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 TARGET = QtKiosk
 TEMPLATE = app
 
+CONFIG(debug,debug|release) {
+        DESTDIR = ../QtKioskBuild/debug
+}else{
+        DESTDIR = ../QtKioskBuild/release
+}
+
+
 SOURCES += main.cpp\
         mainwindow.cpp \
     tableguisql.cpp \

@@ -37,7 +37,7 @@ MainWindow::MainWindow(QWidget *parent) :
     setStyleSheet(Common::fileReadAll(":/etc/style.css"));
 
     // showFullScreen();
-    resize(1024, 700);
+    resize(1024, 768);
     move(0, 0);
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
     setWindowIcon(mIcon);
@@ -252,6 +252,7 @@ void MainWindow::updateConnection()
             mMachineName = r.byName("name").toString();
             mMachineType = (MachineType) r.byName("type").toInt();
             gpSqlTools->log(eStart);
+            Common::printInfo(QString("====> CONNECTED AS \"%1\"(%2) on \"%3\" ===").arg(mMachineName).arg(mMachineId).arg(mIP));
 
             ui->status->setText( QString("    %1").arg(mMachineName)) ;
 

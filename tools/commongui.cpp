@@ -62,7 +62,7 @@ bool CommonGUI::tableSetStyle(QTableWidget *table, int fontSize, int fontSizeHea
 
     QPalette* palette = new QPalette();
     palette->setColor(QPalette::Text,GREEN_DARK);
-    palette->setColor(QPalette::Highlight,"#FF0000"); // TODO: selection color of the table row
+    palette->setColor( QPalette::Highlight,GREEN_LIGHT);
     table->setPalette(*palette);
 
     table->setFrameShape(QFrame::NoFrame);
