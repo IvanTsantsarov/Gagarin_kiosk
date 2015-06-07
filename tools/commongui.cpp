@@ -68,6 +68,13 @@ bool CommonGUI::tableSetStyle(QTableWidget *table, int fontSize, int fontSizeHea
     table->setFrameShape(QFrame::NoFrame);
     table->setFrameShadow(QFrame::Plain);
 
+    QHeaderView *verticalHeader = table->verticalHeader();
+    if( verticalHeader )
+    {
+        verticalHeader->sectionResizeMode(QHeaderView::Fixed);
+        verticalHeader->setDefaultSectionSize(48);
+    }
+
     return true;
 }
 
@@ -281,7 +288,8 @@ bool CommonGUI::setButtonSyle(QPushButton *btn, int fontSize, bool isStyleSheet,
         btn->setMaximumWidth(size.width());
         btn->setMinimumHeight(size.height());
         btn->setMaximumHeight(size.height());
-    }
+    }else
+        btn->setMinimumHeight(size.height());
 
     CommonGUI::setFont(btn, fontSize);
 

@@ -37,6 +37,8 @@ enum Event
     eInterruptEnd = 14,
     eMaterialIn = 15,
     eProductionOut = 16,
+    eConnected = 17,
+    eDisconnected = 18,
     eLast = 17
 };
 

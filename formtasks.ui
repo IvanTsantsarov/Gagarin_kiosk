@@ -52,7 +52,7 @@
        <property name="minimumSize">
         <size>
          <width>200</width>
-         <height>0</height>
+         <height>48</height>
         </size>
        </property>
        <property name="styleSheet">

@@ -21,7 +21,7 @@ FormTasks::~FormTasks()
     delete ui;
 }
 
-void FormTasks::activate()
+void FormTasks::init()
 {
     SqlTools::tableFill( ui->table,
                       "SELECT t.id, c.name, t.product, m.name, t.quantity, t.remains, t.note "
@@ -33,7 +33,11 @@ void FormTasks::activate()
                        Sql::ARGS1(gpMainWindow->getMachineId()),
                         1 );
 
+}
 
+void FormTasks::activate()
+{
+    init();
 }
 
 void FormTasks::deactivate()

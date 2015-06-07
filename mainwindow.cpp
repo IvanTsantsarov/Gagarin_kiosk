@@ -11,7 +11,7 @@
 
 #include "formlogin.h"
 #include "formtasks.h"
-#include "formmenu.h"
+//#include "formmenu.h"
 #include "formpreparation.h"
 #include "formproduction.h"
 #include "formendoffprint.h"
@@ -26,6 +26,7 @@ MainWindow::MainWindow(QWidget *parent) :
 {
     gpMainWindow = this;
     mIsLogged = false;
+    mIsDisconectedPrev = true;
     mScreenPrev = mScreenCurrent = NULL;
 
     mTaskId = mWorkerId = mMachineId = -1;
@@ -59,7 +60,7 @@ MainWindow::MainWindow(QWidget *parent) :
 
     mScreenLogin = new FormLogin(this, "Вход");
     mScreenTasks = new FormTasks(this, "Наряд" );
-    mScreenMenu = new FormMenu(this, "Основен панел");
+    // mScreenMenu = new FormMenu(this, "Основен панел");
     mScreenPreparation = new FormPreparation(this, "Подготовка");
     mScreenProduction = new FormProduction(this, "Продукция");
     mScreenEndOffprint = new FormEndOffprint(this, "Приключване");
@@ -143,12 +144,12 @@ bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
 
 void MainWindow::initLoginScreen()
 {
-    mWorkerName = mWorkerPIN = mTaskDesc = "";
+    mWorkerName = mWorkerPIN = "";
     ui->labelWorker->setText("<Няма входиран служител>");
     ui->labelPhase->setText("Вход");
-    mTaskId = -1;
     ui->btnExit->hide();
     mIsLogged = false;
+    clearTask();
 }
 
 
@@ -159,7 +160,7 @@ bool MainWindow::logout()
     return true;
 }
 
-bool MainWindow::taskAssigned(int id_task, QString orderName, QString clientName)
+bool MainWindow::taskAssigned(int id_task, QString taskName, QString clientName)
 {
     gpSqlTools->log(eTaskAssigned, id_task);
 
@@ -168,9 +169,13 @@ bool MainWindow::taskAssigned(int id_task, QString orderName, QString clientName
     gpSqlTools->log(ePreparationStart);
 
     slideToScreen(mScreenPreparation);
-    mScreenPreparation->startTimer();
+    mScreenPreparation->init();
+
     mTaskId = id_task;
-    ui->status->setText( QString("    %1, %2 (%3)").arg(mMachineName).arg(orderName).arg(clientName) );
+    mTaskName = taskName;
+    mClientName = clientName;
+
+    updateStatus();
 
     return true;
 }
@@ -184,6 +189,7 @@ bool MainWindow::taskFinish()
 
 bool MainWindow::taskNew()
 {
+    clearTask();
     slideToScreen(mScreenTasks);
     return true;
 }
@@ -195,6 +201,7 @@ void MainWindow::interrupt()
 
     mIsInterrupt = true;
     gpSqlTools->log(eInterruptStart);
+    mScreenInterrupt->clear();
     slideToScreen(mScreenInterrupt);
     ui->btnExit->hide();
 }
@@ -202,6 +209,7 @@ void MainWindow::interrupt()
 void MainWindow::interruptContinue()
 {
     gpSqlTools->log(eInterruptEnd, 0, mScreenInterrupt->getAllReasons());
+    mScreenPreparation->clear();
     slideToScreenPrev();
     mIsInterrupt = false;
     ui->btnExit->show();
@@ -212,10 +220,18 @@ void MainWindow::interruptCancel()
     gpSqlTools->log(eInterruptEnd, 0, mScreenInterrupt->getAllReasons());
     gpSqlTools->log(eTaskCancel);
     slideToScreen(mScreenTasks);
-    mTaskId = -1;
-    mTaskDesc = "";
     mIsInterrupt = false;
     ui->btnExit->show();
+    clearTask();
+}
+
+void MainWindow::clearTask()
+{
+    mTaskId = -1;
+    mClientName = mTaskName = "";
+    updateStatus();
+    mScreenProduction->clear();
+    mScreenEndOffprint->clear();
 }
 
 
@@ -236,11 +252,13 @@ void MainWindow::updateConnection()
         Common::printInfo("Not connected to DB. Trying to connect...");
         gpSql->openFromIniFile(INI_FILE_PATH);
         MessageBox::waitShow("Свързване към сървъра...");
+        mIsDisconectedPrev = true;
     }
 
     if( gpSql->isOpened() )
     {
         MessageBox::waitHide();
+
         if( mIsFirstConnection)
         {
             gpSql->execFile(":etc/init.sql");
@@ -254,12 +272,18 @@ void MainWindow::updateConnection()
             gpSqlTools->log(eStart);
             Common::printInfo(QString("====> CONNECTED AS \"%1\"(%2) on \"%3\" ===").arg(mMachineName).arg(mMachineId).arg(mIP));
 
-            ui->status->setText( QString("    %1").arg(mMachineName)) ;
-
             initLoginScreen();
             slideToScreen(mScreenLogin);
         }
         mIsFirstConnection = false;
+
+        if( mIsDisconectedPrev )
+        {
+            mScreenCurrent->init();
+            updateStatus();
+            mIsDisconectedPrev = false;
+        }
+
     }
 
 }
@@ -270,4 +294,13 @@ void MainWindow::on_btnExit_clicked()
         slideToScreenPrev();
     else
         slideToScreen(mScreenLogin, "Изход");
+}
+
+void MainWindow::updateStatus()
+{
+
+    if( !mClientName.isEmpty() )
+        ui->status->setText( QString("    %1, %2 (%3)").arg(mMachineName).arg(mTaskName).arg(mClientName) );
+    else
+        ui->status->setText( QString("    %1").arg(mMachineName));
 }

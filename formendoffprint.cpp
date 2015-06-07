@@ -20,6 +20,11 @@ FormEndOffprint::~FormEndOffprint()
     delete ui;
 }
 
+void FormEndOffprint::init()
+{
+
+}
+
 void FormEndOffprint::activate()
 {
     // TODO: show statistics
@@ -33,7 +38,8 @@ void FormEndOffprint::deactivate()
 
 void FormEndOffprint::clear()
 {
-
+    ui->editWastedIn->clear();
+    ui->editWastedRecycled->clear();
 }
 
 void FormEndOffprint::activatingFinished()

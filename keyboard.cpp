@@ -88,10 +88,13 @@ void Keyboard::initButtons(QLayout* layout)
 {
     for (int i = 0; i < layout->count(); ++i)
     {
-        QWidget* w = layout->itemAt(i)->widget();
-        CommonGUI::setButtonSyle((QPushButton*)w, 22, false, false);
-        CommonGUI::setFont(w, 22);
-        w->setStyleSheet("background-image: url(:/etc/images/green.png); color: #FFFFFF");
+        QPushButton* btn =  (QPushButton*) layout->itemAt(i)->widget();
+        CommonGUI::setButtonSyle(btn, 22, false, false);
+        CommonGUI::setFont(btn, 24);
+        btn->setMinimumHeight(54);
+
+
+        btn->setStyleSheet("background-image: url(:/etc/images/green.png); color: #FFFFFF");
     }
 
 }

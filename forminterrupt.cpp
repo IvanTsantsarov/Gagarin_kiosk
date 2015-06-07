@@ -47,9 +47,14 @@ FormInterrupt::~FormInterrupt()
     delete ui;
 }
 
-void FormInterrupt::activate()
+void FormInterrupt::init()
 {
     updateReasons();
+}
+
+void FormInterrupt::activate()
+{
+
 }
 
 void FormInterrupt::deactivate()
@@ -59,7 +64,7 @@ void FormInterrupt::deactivate()
 
 void FormInterrupt::clear()
 {
-
+    ui->editReason->clear();
 }
 
 void FormInterrupt::activatingFinished()

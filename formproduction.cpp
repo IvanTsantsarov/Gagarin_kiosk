@@ -30,6 +30,11 @@ void FormProduction::setStatus(QString status)
     mButtons->setStatus(status);
 }
 
+void FormProduction::init()
+{
+
+}
+
 void FormProduction::activate()
 {
 
@@ -42,7 +47,7 @@ void FormProduction::deactivate()
 
 void FormProduction::clear()
 {
-
+    mWidgetOffprint->clear();
 }
 
 void FormProduction::activatingFinished()

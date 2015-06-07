@@ -41,7 +41,7 @@
        <item row="1" column="2">
         <widget class="QPushButton" name="btnFinish">
          <property name="text">
-          <string>Приключи</string>
+          <string>     Приключи</string>
          </property>
         </widget>
        </item>

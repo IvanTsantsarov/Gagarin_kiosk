@@ -70,7 +70,7 @@ public:
 
     static bool tableAdjustColumns(QTableWidget* table);
     static bool tableSetStyle(QTableWidget* table, int fontSize = 18, int fontSizeHeader = 16);
-    static bool tableSetTextAligment(QTableWidget *table, int aligment = Qt::AlignBottom|Qt::AlignLeft);
+    static bool tableSetTextAligment(QTableWidget *table, int aligment = Qt::AlignVCenter|Qt::AlignLeft);
     static int tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount = 0, QList<bool>* verticalHeaderMarks = NULL);
     static int tableFill(QTableWidget* table, QList<RowStruct> &ls, QList<bool> *verticalHeaderMarks = NULL);
     static void tableClear(QTableWidget *table);

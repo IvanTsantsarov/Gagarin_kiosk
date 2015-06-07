@@ -24,6 +24,7 @@ public:
 
     void setStatus(QString status);
 
+    virtual void init();
     virtual void activate();
     virtual void deactivate();
     virtual void clear();

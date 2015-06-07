@@ -20,7 +20,7 @@ FormLogin::FormLogin(QWidget *parent, QString title) :
     CommonGUI::setFont( ui->btn, 20 );
 
     CommonGUI::tableCreateColumns(ui->table, "Име|Номер");
-    CommonGUI::tableSetStyle(ui->table);
+    CommonGUI::tableSetStyle(ui->table, 20);
 
     registerTable(ui->table);
 
@@ -32,12 +32,16 @@ FormLogin::~FormLogin()
     delete ui;
 }
 
-void FormLogin::activate()
+void FormLogin::init()
 {
     QSqlQuery q = gpSql->query("SELECT id, pin, name, id_internal FROM worker");
     CommonGUI::tableFill(ui->table, q, 2);
     CommonGUI::tableSetTextAligment(ui->table);
     FormScreen::activate();
+}
+
+void FormLogin::activate()
+{
 }
 
 void FormLogin::deactivate()

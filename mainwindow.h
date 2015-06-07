@@ -11,7 +11,7 @@
 class FormScreen;
 class FormLogin;
 class FormTasks;
-class FormMenu;
+//class FormMenu;
 class FormPreparation;
 class FormProduction;
 class FormEndOffprint;
@@ -29,9 +29,9 @@ class MainWindow : public QMainWindow
     QTimer mTimer;
 
     bool mIsLogged, mIsInterrupt;
-    bool mIsFirstConnection;
+    bool mIsFirstConnection, mIsDisconectedPrev;
     int mWorkerId, mMachineId, mTaskId;
-    QString mIP, mMachineName, mWorkerName, mWorkerPIN, mTaskDesc;
+    QString mIP, mMachineName, mWorkerName, mWorkerPIN, mTaskName, mClientName;
     MachineType mMachineType;
 
     FormNumpad mNumpad;
@@ -39,7 +39,7 @@ class MainWindow : public QMainWindow
     FormScreen* mScreenCurrent, *mScreenPrev;
     FormLogin* mScreenLogin;
     FormTasks* mScreenTasks;
-    FormMenu* mScreenMenu;
+    // FormMenu* mScreenMenu;
     FormPreparation* mScreenPreparation;
     FormProduction* mScreenProduction;
     FormInterrupt* mScreenInterrupt;
@@ -50,6 +50,9 @@ class MainWindow : public QMainWindow
 
     void slideToScreen(FormScreen *screen, QString title = QString());
     void slideToScreenPrev();
+
+    void updateStatus();
+    void clearTask();
 
 public:
     explicit MainWindow(QWidget *parent = 0);
@@ -74,7 +77,7 @@ public:
     bool login(int id_worker, QString workerName, QString workerPIN);
     bool logout();
 
-    bool taskAssigned(int id_task, QString orderName, QString clientName);
+    bool taskAssigned(int id_task, QString taskName, QString clientName);
 
     bool taskFinish();
     bool taskNew();

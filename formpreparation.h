@@ -20,8 +20,7 @@ public:
     explicit FormPreparation(QWidget *parent, QString title);
     ~FormPreparation();
 
-    void startTimer();
-
+    void init();
     void activate();
     void deactivate();
     void clear();

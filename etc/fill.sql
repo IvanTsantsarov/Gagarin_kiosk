@@ -110,7 +110,7 @@ INSERT INTO printer("name", ip) VALUES('DCP-7065DN','192.168.0.30');
 
 /****************************************** MACHINES ******************************************/
 INSERT INTO machine("type", "name", ip, id_printer) VALUES('1','R706','192.168.0.101', '1');
-INSERT INTO machine("type", "name", ip, id_printer) VALUES('1','R905','192.168.0.102', '1');
+INSERT INTO machine("type", "name", ip, id_printer) VALUES('1','R905','192.168.0.121', '1');
 INSERT INTO machine("type", "name", ip, id_printer) VALUES('1','R705','192.168.0.103', '1');
 INSERT INTO machine("type", "name", ip, id_printer) VALUES('2','BOBST 102','192.168.0.104', '1');
 INSERT INTO machine("type", "name", ip, id_printer) VALUES('2','BOBST 130','192.168.0.105', '1');
@@ -161,4 +161,10 @@ INSERT INTO task(id_client, id_material, id_machine, quantity, remains, circulac
 INSERT INTO task(id_client, id_material, id_machine, quantity, remains, circulacions, status, product, id_product_type, id_package_type, note, dt)
                 VALUES('1','2','1', '350000', '350000', '1', '1', 'Victory Ultra', '2', '1', 'без забележка', now());
 
+INSERT INTO task(id_client, id_material, id_machine, quantity, remains, circulacions, status, product, id_product_type, id_package_type, note, dt)
+            VALUES('2','2', '2', '350000', '350000','1', '1', 'Кутии за памперси', '1', '2', 'някаква забележка', now());
+INSERT INTO task(id_client, id_material, id_machine, quantity, remains, circulacions, status, product, id_product_type, id_package_type, note, dt)
+        VALUES('1','1','2', '380000', '380000', '1', '1', 'Victory Black Slim', '1', '3', 'просто забележка', now());
+INSERT INTO task(id_client, id_material, id_machine, quantity, remains, circulacions, status, product, id_product_type, id_package_type, note, dt)
+                VALUES('1','2','2', '230000', '230000', '1', '1', 'Victory Ultra Light', '2', '1', 'без забележка', now());
 

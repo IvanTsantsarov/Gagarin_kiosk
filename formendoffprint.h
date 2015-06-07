@@ -15,6 +15,7 @@ public:
     explicit FormEndOffprint(QWidget *parent, QString title);
     ~FormEndOffprint();
 
+    void init();
     void activate();
     void deactivate();
     void clear();

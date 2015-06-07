@@ -100,6 +100,7 @@ void WidgetProdOffprint::addNewPalette()
 
     QPushButton* btn = new QPushButton();
     CommonGUI::setButtonSyle(btn, 16, true);
+    btn->setMinimumHeight(0);
     btn->setStyleSheet("background:url(':/etc/images/document_btn.png') no-repeat center center; color:white; ");
     QObject::connect(btn, SIGNAL(clicked()), this, SLOT(on_rowPrint()) );
     ui->table->setCellWidget(item->row(), 5, btn);
@@ -119,6 +120,12 @@ void WidgetProdOffprint::addNewPalette()
 
 void WidgetProdOffprint::updateStatus()
 {
+    if( gpMainWindow->getTaskId() < 0 )
+    {
+        clear();
+        return;
+    }
+
     SqlResult r = gpSql->queryFast("SELECT quantity,remains FROM task WHERE id = ?", Sql::ARGS1(gpMainWindow->getTaskId()));
 
     int quantity = r.byName("quantity").toInt();
@@ -216,6 +223,16 @@ void WidgetProdOffprint::activate()
 {
     updateStatus();
     ui->editTestSheets->showKeyboard();
+}
+
+void WidgetProdOffprint::clear()
+{
+    mPalettesCount = 0;
+    CommonGUI::tableClear(ui->table);
+    ui->editMsg->clear();
+    ui->editPrinted->clear();
+    ui->editMsg->clear();
+    ui->labelStatistics->clear();
 }
 
 

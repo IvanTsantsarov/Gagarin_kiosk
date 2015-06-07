@@ -27,6 +27,7 @@ public:
 
     void registerTable(QTableWidget* table);
 
+    virtual void init() = 0;
     virtual void activate() = 0;
     virtual void deactivate() = 0;
     virtual void clear() = 0;

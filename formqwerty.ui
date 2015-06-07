@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>518</width>
+    <width>721</width>
     <height>112</height>
    </rect>
   </property>
@@ -152,7 +152,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>З</string>
+        <string>Ч</string>
        </property>
       </widget>
      </item>

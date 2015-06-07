@@ -17,6 +17,7 @@ public:
     explicit FormLogin(QWidget *parent, QString title);
     ~FormLogin();
 
+    void init();
     void activate();
     void deactivate();
     void clear();

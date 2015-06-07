@@ -23,14 +23,15 @@ FormPreparation::~FormPreparation()
     delete ui;
 }
 
-void FormPreparation::startTimer()
+void FormPreparation::init()
 {
     mButtons->startTimer();
+    mChecklist->fillFromDB(gpMainWindow->getMachineType(), 0);
 }
 
 void FormPreparation::activate()
 {
-    mChecklist->fillFromDB(gpMainWindow->getMachineType(), 0);
+
 }
 
 void FormPreparation::deactivate()
@@ -40,7 +41,7 @@ void FormPreparation::deactivate()
 
 void FormPreparation::clear()
 {
-
+    mChecklist->fillFromDB(gpMainWindow->getMachineType(), 0);
 }
 
 void FormPreparation::activatingFinished()
@@ -51,13 +52,13 @@ void FormPreparation::activatingFinished()
 void FormPreparation::on_btnEnd_clicked()
 {
     // TODO: uncomment next to check for all checks
-    /*
+#ifndef QT_DEBUG
     if( !mChecklist->hasAllChecks() )
     {
         MessageBox::error("Липсващи въпроси", "Моля, прочетете внимателно всички изисквания и ги маркирайте!");
         return;
     }
-    */
+#endif
 
     if( !MessageBox::question("Старт на производство?", "Приключихте подготовката и желаете да преминете към производство?"))
         return;

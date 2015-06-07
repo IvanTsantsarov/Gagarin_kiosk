@@ -20,6 +20,7 @@ public:
     explicit FormInterrupt(QWidget *parent, QString title);
     ~FormInterrupt();
 
+    void init();
     void activate();
     void deactivate();
     void clear();

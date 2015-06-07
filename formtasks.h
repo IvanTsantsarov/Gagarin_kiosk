@@ -15,6 +15,7 @@ public:
     explicit FormTasks(QWidget *parent, QString title);
     ~FormTasks();
 
+    void init();
     void activate();
     void deactivate();
     void clear();

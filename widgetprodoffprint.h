@@ -21,6 +21,7 @@ public:
 
     void resizeColums();
     void activate();
+    void clear();
 
 
 private slots:
