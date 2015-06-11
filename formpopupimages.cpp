@@ -70,7 +70,7 @@ void FormPopupImages::load(int id_task)
         if(!pixmap.loadFromData(r.byName("data", row).toByteArray()))
         {
             MessageBox::error("Невалидно изображение!", QString("Изображението \"%1\" е с грешен формат!").arg(title));
-            return;
+            break;
         }
 
         QWidget* tab = new QWidget(ui->tabWidget);
