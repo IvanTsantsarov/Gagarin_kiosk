@@ -16,6 +16,7 @@ class FormPreparation;
 class FormProduction;
 class FormEndOffprint;
 class FormInterrupt;
+class FormPopupImages;
 
 namespace Ui {
 class MainWindow;
@@ -44,6 +45,7 @@ class MainWindow : public QMainWindow
     FormProduction* mScreenProduction;
     FormInterrupt* mScreenInterrupt;
     FormEndOffprint* mScreenEndOffprint;
+    FormPopupImages* mPopupImages;
 
     void initLoginScreen();
 
@@ -87,6 +89,8 @@ public:
     void interruptCancel();
 
     void startProduction();
+
+    void showImages();
 
 private:
     Ui::MainWindow *ui;

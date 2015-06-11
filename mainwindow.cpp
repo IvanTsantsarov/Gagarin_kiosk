@@ -16,6 +16,7 @@
 #include "formproduction.h"
 #include "formendoffprint.h"
 #include "forminterrupt.h"
+#include "formpopupimages.h"
 
 MainWindow* gpMainWindow = NULL;
 
@@ -57,6 +58,7 @@ MainWindow::MainWindow(QWidget *parent) :
 
     gpSql->openFromIniFile(INI_FILE_PATH);
 
+    mPopupImages = new FormPopupImages(this);
 
     mScreenLogin = new FormLogin(this, "Вход");
     mScreenTasks = new FormTasks(this, "Наряд" );
@@ -170,6 +172,7 @@ bool MainWindow::taskAssigned(int id_task, QString taskName, QString clientName)
 
     slideToScreen(mScreenPreparation);
     mScreenPreparation->init();
+    mPopupImages->load(id_task);
 
     mTaskId = id_task;
     mTaskName = taskName;
@@ -241,6 +244,11 @@ void MainWindow::startProduction()
     slideToScreen(mScreenProduction);
 }
 
+void MainWindow::showImages()
+{
+    mPopupImages->popup();
+}
+
 
 
 void MainWindow::updateConnection()
@@ -261,9 +269,6 @@ void MainWindow::updateConnection()
 
         if( mIsFirstConnection)
         {
-            gpSql->execFile(":etc/init.sql");
-            gpSql->execFile(":etc/fill.sql");
-
             mIP = Common::getCurrentIP();
             SqlResult r = gpSql->queryFast("SELECT id, name, type FROM machine WHERE ip = ?", Sql::ARGS1(mIP));
             mMachineId = r.byName("id").toInt();

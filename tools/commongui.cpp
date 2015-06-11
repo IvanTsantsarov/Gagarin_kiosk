@@ -130,7 +130,10 @@ int CommonGUI::tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount,
     table->clearContents();
 
     if( q.size() < 1)
+    {
+        table->setRowCount(0);
         return 0;
+    }
 
     QList<RowStruct> ls;
 

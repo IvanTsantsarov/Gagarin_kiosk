@@ -43,7 +43,8 @@ SOURCES += main.cpp\
     widgetprodoffprint.cpp \
     lineedit.cpp \
     formendoffprint.cpp \
-    forminterrupt.cpp
+    forminterrupt.cpp \
+    formpopupimages.cpp
 
 HEADERS  += mainwindow.h \
     tableguisql.h \
@@ -71,7 +72,8 @@ HEADERS  += mainwindow.h \
     widgetprodoffprint.h \
     lineedit.h \
     formendoffprint.h \
-    forminterrupt.h
+    forminterrupt.h \
+    formpopupimages.h
 
 FORMS    += mainwindow.ui \
     formlogin.ui \
@@ -86,7 +88,8 @@ FORMS    += mainwindow.ui \
     formproduction.ui \
     widgetprodoffprint.ui \
     formendoffprint.ui \
-    forminterrupt.ui
+    forminterrupt.ui \
+    formpopupimages.ui
 
 RESOURCES += \
     resources.qrc

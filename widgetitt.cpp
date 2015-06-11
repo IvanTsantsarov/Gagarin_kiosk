@@ -47,5 +47,5 @@ void WidgetITT::on_btnInterrupt_clicked()
 
 void WidgetITT::on_btnTechcard_clicked()
 {
-
+    gpMainWindow->showImages();
 }

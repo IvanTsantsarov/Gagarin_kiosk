@@ -40,8 +40,18 @@
        </item>
        <item row="1" column="2">
         <widget class="QPushButton" name="btnFinish">
+         <property name="focusPolicy">
+          <enum>Qt::NoFocus</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">background-image: url(:/etc/images/btn_big.png);
+color:rgb(255, 255, 255);</string>
+         </property>
          <property name="text">
           <string>     Приключи</string>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
          </property>
         </widget>
        </item>
