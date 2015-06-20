@@ -21,6 +21,28 @@
 Common g_common;
 
 
+QString gCommonDateTimeFormat(DT_TABLEWIDGET_FORMAT);
+QString gCommonDateFormat( DATE_TABLEWIDGET_FORMAT );
+QString gCommonTimeFormat( TIME_TABLEWIDGET_FORMAT );
+
+
+void Common::setDateTimeFormat(QString format)
+{
+    gCommonDateTimeFormat = format;
+}
+
+void Common::setDateFormat(QString format)
+{
+    gCommonDateFormat = format;
+}
+
+void Common::setTimeFormat(QString format)
+{
+    gCommonTimeFormat = format;
+}
+
+
+
 Common::Common()
 {
     m_log.setFileName(LOG_FILE);
@@ -113,18 +135,18 @@ QString Common::formatQVariant(QVariant value)
     case QVariant::ULongLong :
         result = Common::formatInt(value.toInt());
         break;
-#ifdef GLOBALS_INCLUDE
+
     case QVariant::Date:
-        result = value.toDate().toString(DATE_TABLEWIDGET_FORMAT);
+        result = value.toDate().toString(gCommonDateFormat );
         break;
     case QVariant::Time:
-        result = value.toDate().toString(TIME_TABLEWIDGET_FORMAT);
+        result = value.toDate().toString(gCommonTimeFormat);
         break;
 
     case QVariant::DateTime:
-        result = value.toDate().toString(DT_TABLEWIDGET_FORMAT);
+        result = value.toDate().toString(gCommonDateTimeFormat);
         break;
-#endif // #ifdef GLOBALS_INCLUDE
+
     default:
         result = value.toString();
     }
@@ -194,6 +216,9 @@ QString Common::getCurrentIP()
       if( !sIP.isEmpty())
           break;
     }
+
+    if( sIP.isEmpty())
+        sIP = "127.0.0.1";
 
     return sIP;
 }

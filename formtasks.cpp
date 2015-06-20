@@ -10,9 +10,19 @@ FormTasks::FormTasks(QWidget *parent, QString title) :
 
     // CommonGUI::setButtonSyle(ui->btnAccept, 22);
     CommonGUI::setButtonSyle(ui->btnAccept, 22, false);
-    CommonGUI::tableSetStyle(ui->table);
+    CommonGUI::tableSetStyle(ui->table, 16);
 
-    CommonGUI::tableCreateColumns( ui->table, "Поръчка|Продукт|Материал|Тираж|Остават|Забележки" );
+    CommonGUI::setFont(ui->editNote, 20, true);
+    CommonGUI::setTransparentSyle(ui->editNote);
+
+    ui->editNote->setFrameShape(QFrame::NoFrame);
+    ui->editNote->setFrameShadow(QFrame::Plain);
+
+
+    CommonGUI::setFont(ui->labelNote, 22);
+    CommonGUI::setTransparentSyle(ui->labelNote);
+
+    CommonGUI::tableCreateColumns( ui->table, "Клиент|Продукт|Мат.|Предх.|Следв.|Тираж|Ост.|Експед." );
     registerTable(ui->table);
 }
 
@@ -23,16 +33,20 @@ FormTasks::~FormTasks()
 
 void FormTasks::init()
 {
+    Common::setDateTimeFormat("dd.MM.yy");
     SqlTools::tableFill( ui->table,
-                      "SELECT t.id, c.name, t.product, m.name, t.quantity, t.remains, t.note "
-                      "FROM task as t "
+                      "SELECT t.id, c.name, t.product, m.name, opp.name, opn.name, t.quantity, t.remains, t.dt_exped "
+                      "FROM task AS t "
                       "LEFT JOIN client as c ON t.id_client = c.id "
                       "LEFT JOIN material as m ON t.id_material = m.id "
+                      "LEFT JOIN operation as opp ON t.op_prev = opp.id "
+                      "LEFT JOIN operation as opn ON t.op_next = opn.id "
                       "WHERE t.id_machine = ? AND t.status = 1 "
                       "ORDER by dt",
                        Sql::ARGS1(gpMainWindow->getMachineId()),
-                        1 );
+                        1, true );
 
+    ui->editNote->setText("");
 }
 
 void FormTasks::activate()
@@ -74,4 +88,24 @@ void FormTasks::on_btnAccept_clicked()
 
     int taskId = CommonGUI::tableGetItemData(selItems.at(0)).toInt();
     gpMainWindow->taskAssigned(taskId, orderName, clientName);
+}
+
+void FormTasks::on_table_currentItemChanged(QTableWidgetItem *current, QTableWidgetItem *previous)
+{
+    ui->editNote->setText("");
+
+    if(!current)
+        return;
+
+    int id_task = CommonGUI::tableGetItemData(ui->table->item(current->row(), 0)).toInt();
+
+    SqlResult r = gpSql->queryFast( "SELECT t.note "
+                                    "FROM task AS t "
+                                    "WHERE t.id_machine = ? AND t.status = 1 AND t.id = ?",
+                                    Sql::ARGS2(gpMainWindow->getMachineId(), id_task) );
+
+    if( r.isError())
+        return;
+
+    ui->editNote->setText(r.byIndex(0).toString());
 }

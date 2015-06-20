@@ -276,6 +276,7 @@ void MainWindow::updateConnection()
             mMachineType = (MachineType) r.byName("type").toInt();
             gpSqlTools->log(eStart);
             Common::printInfo(QString("====> CONNECTED AS \"%1\"(%2) on \"%3\" ===").arg(mMachineName).arg(mMachineId).arg(mIP));
+
             mScreenInterrupt->init();
             initLoginScreen();
             slideToScreen(mScreenLogin);

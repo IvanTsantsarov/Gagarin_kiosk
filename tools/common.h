@@ -39,6 +39,10 @@ public:
     static QString getVersionString();
     static QString fileReadAll(QString path);
 
+    static void setDateTimeFormat(QString format);
+    static void setDateFormat(QString format);
+    static void setTimeFormat(QString format);
+
     static QString getCurrentIP();
 };
 

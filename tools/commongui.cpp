@@ -122,7 +122,7 @@ bool CommonGUI::tableCreateColumns(QTableWidget *table, QString names, QChar sep
     return  CommonGUI::tableCreateColumns(table, names.split(separator));
 }
 
-int CommonGUI::tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount,  QList<bool>* verticalHeaderMarks)
+int CommonGUI::tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount,  QList<bool>* verticalHeaderMarks, bool isFormat)
 {
     if( !table)
         return -1;
@@ -141,12 +141,12 @@ int CommonGUI::tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount,
     {
         RowStruct rs;
 
+
         for( int di = 0; di < dataValuesCount; di ++)
             rs.appendData(q.value(di));
 
         for( int col = 0; col < table->columnCount(); col ++ )
-            rs.appendItem(q.value(dataValuesCount + col));
-
+            rs.appendItem(q.value(dataValuesCount + col), isFormat);
 
         ls.append(rs);
     }while(q.next());

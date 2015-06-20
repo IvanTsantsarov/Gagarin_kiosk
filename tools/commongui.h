@@ -47,7 +47,7 @@ struct RowStruct
         isColor = false;
     }
 
-    void appendItem(QVariant item, bool isFormat = false)
+    void appendItem(QVariant item, bool isFormat = true)
     {
         RowStructItem rsi;
         rsi.item = item;
@@ -71,7 +71,7 @@ public:
     static bool tableAdjustColumns(QTableWidget* table);
     static bool tableSetStyle(QTableWidget* table, int fontSize = 18, int fontSizeHeader = 16);
     static bool tableSetTextAligment(QTableWidget *table, int aligment = Qt::AlignVCenter|Qt::AlignLeft);
-    static int tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount = 0, QList<bool>* verticalHeaderMarks = NULL);
+    static int tableFill(QTableWidget* table, QSqlQuery& q, int dataValuesCount = 0, QList<bool>* verticalHeaderMarks = NULL, bool isFormat = false);
     static int tableFill(QTableWidget* table, QList<RowStruct> &ls, QList<bool> *verticalHeaderMarks = NULL);
     static void tableClear(QTableWidget *table);
     static void tableUpdateRowFlag(QTableWidget* table, int dataColIndex);
