@@ -201,16 +201,16 @@ QString Common::fileReadAll(QString path)
     return text;
 }
 
-QString Common::getCurrentIP()
+QString Common::getCurrentIP(QString* mac)
 {
-    QList<QHostAddress> list = QNetworkInterface::allAddresses();
+    QList<QHostAddress> lsAddr = QNetworkInterface::allAddresses();
     QString sIP;
 
-    for(int nIter=0; nIter<list.count(); nIter++)
+    foreach(QHostAddress addr, lsAddr)
     {
-      if(!list[nIter].isLoopback() && list[nIter].protocol() == QAbstractSocket::IPv4Protocol )
+      if(!addr.isLoopback() && addr.protocol() == QAbstractSocket::IPv4Protocol )
       {
-        sIP = list[nIter].toString();
+        sIP = addr.toString();
         break;
       }
       if( !sIP.isEmpty())
@@ -219,6 +219,25 @@ QString Common::getCurrentIP()
 
     if( sIP.isEmpty())
         sIP = "127.0.0.1";
+
+    // return mac address if required
+    if( mac)
+    {
+        QList<QNetworkInterface> lsInterf = QNetworkInterface::allInterfaces();
+        foreach( QNetworkInterface ni, lsInterf )
+        {
+            QList<QHostAddress> lsAddr = ni.allAddresses();
+            foreach(QHostAddress addr, lsAddr)
+            {
+                if( addr.toString() == sIP)
+                {
+                    *mac = ni.hardwareAddress();
+                    if( *mac != "00:00:00:00:00:00")
+                        return sIP;
+                }
+            }
+        }
+    }
 
     return sIP;
 }
