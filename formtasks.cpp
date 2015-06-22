@@ -12,15 +12,16 @@ FormTasks::FormTasks(QWidget *parent, QString title) :
     CommonGUI::setButtonSyle(ui->btnAccept, 22, false);
     CommonGUI::tableSetStyle(ui->table, 16);
 
-    CommonGUI::setFont(ui->editNote, 20, true);
-    CommonGUI::setTransparentSyle(ui->editNote);
 
     ui->editNote->setFrameShape(QFrame::NoFrame);
     ui->editNote->setFrameShadow(QFrame::Plain);
 
 
-    CommonGUI::setFont(ui->labelNote, 22);
+    CommonGUI::setFont(ui->labelNote, 20, true);
     CommonGUI::setTransparentSyle(ui->labelNote);
+
+    CommonGUI::setFont(ui->editNote, 20);
+    CommonGUI::setTransparentSyle(ui->editNote);
 
     CommonGUI::tableCreateColumns( ui->table, "Клиент|Продукт|Мат.|Предх.|Следв.|Тираж|Ост.|Експед." );
     registerTable(ui->table);
@@ -46,6 +47,8 @@ void FormTasks::init()
                        Sql::ARGS1(gpMainWindow->getMachineId()),
                         1, true );
 
+    ui->labelNote->hide();
+    ui->editNote->hide();
     ui->editNote->setText("");
 }
 
@@ -107,5 +110,9 @@ void FormTasks::on_table_currentItemChanged(QTableWidgetItem *current, QTableWid
     if( r.isError())
         return;
 
-    ui->editNote->setText(r.byIndex(0).toString());
+    QString note = r.byIndex(0).toString();
+
+    ui->labelNote->setVisible(!note.isEmpty());
+    ui->editNote->setVisible(!note.isEmpty());
+    ui->editNote->setText(note);
 }
