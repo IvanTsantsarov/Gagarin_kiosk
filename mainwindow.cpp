@@ -297,7 +297,9 @@ void MainWindow::updateConnection()
         }
         mIsFirstConnection = false;
 
+#ifndef QT_DEBUG
         checkSoftwareUpdate();
+#endif
 
         if( mIsDisconectedPrev )
         {

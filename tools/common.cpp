@@ -202,6 +202,7 @@ QString Common::fileReadAll(QString path)
     return text;
 }
 
+
 bool Common::fileWriteAll(QString path, QByteArray data)
 {
     QFile f(path);
@@ -221,7 +222,7 @@ QString Common::getCurrentAppPath()
 }
 
 
-QString Common::getCurrentIP()
+QString Common::getCurrentIP(QString* mac)
 {
     QList<QHostAddress> lsAddr = QNetworkInterface::allAddresses();
     QString sIP;
