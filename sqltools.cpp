@@ -58,9 +58,9 @@ int SqlTools::production(bool isSummary, int circulation, float waste_in, float 
 }
 
 
-int SqlTools::tableFill(QTableWidget *table, QString strQuery, QVariantList args, int dataValuesCount)
+int SqlTools::tableFill(QTableWidget *table, QString strQuery, QVariantList args, int dataValuesCount, bool isFormat)
 {
     QSqlQuery q = gpSql->query(strQuery, args, true);
-    return CommonGUI::tableFill(table, q, dataValuesCount);
+    return CommonGUI::tableFill(table, q, dataValuesCount, NULL, isFormat);
 }
 

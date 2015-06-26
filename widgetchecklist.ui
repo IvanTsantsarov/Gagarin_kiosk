@@ -34,7 +34,7 @@
          <item>
           <layout class="QVBoxLayout" name="layoutCheckboxes">
            <property name="spacing">
-            <number>12</number>
+            <number>1</number>
            </property>
           </layout>
          </item>

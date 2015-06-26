@@ -276,14 +276,22 @@ void MainWindow::updateConnection()
 
         if( mIsFirstConnection)
         {
-            mIP = Common::getCurrentIP();
+            QString macAddr;
+            mIP = Common::getCurrentIP(&macAddr);
             SqlResult r = gpSql->queryFast("SELECT id, name, type FROM machine WHERE ip = ?", Sql::ARGS1(mIP));
             mMachineId = r.byName("id").toInt();
             mMachineName = r.byName("name").toString();
             mMachineType = (MachineType) r.byName("type").toInt();
             gpSqlTools->log(eStart);
+            if( !mMachineId )
+            {
+                Common::printError(QString("====> CANNOT OBTAIN MACHINE ON IP \"%1\" ===").arg(mIP));
+                MessageBox::error( "Нерегистриран таблет!", QString("Текущият таблет с MAC:\"%1\" и IP:\"%2\" няма асоциация към машина в базата данни!").arg(macAddr).arg(mIP));
+                return;
+            }
             Common::printInfo(QString("====> CONNECTED AS \"%1\"(%2) on \"%3\" ===").arg(mMachineName).arg(mMachineId).arg(mIP));
 
+            mScreenInterrupt->init();
             initLoginScreen();
             slideToScreen(mScreenLogin);
         }

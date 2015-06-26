@@ -8,11 +8,11 @@ namespace Ui {
 class WidgetChecklist;
 }
 
-class QCheckBox;
+class QPushButton;
 
 struct ChecklistItem
 {
-    QCheckBox* mCheckbox;
+    QPushButton* mCheck;
     bool mIsOptional;
 };
 

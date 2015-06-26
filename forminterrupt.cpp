@@ -49,7 +49,7 @@ FormInterrupt::~FormInterrupt()
 
 void FormInterrupt::init()
 {
-    updateReasons();
+
 }
 
 void FormInterrupt::activate()
@@ -70,6 +70,7 @@ void FormInterrupt::clear()
 void FormInterrupt::activatingFinished()
 {
     gpMainWindow->getQwerty().showUnder(ui->editReason);
+    updateReasons();
     mTimer.start();
 }
 

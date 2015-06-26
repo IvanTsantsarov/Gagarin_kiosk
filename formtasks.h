@@ -24,6 +24,8 @@ public:
 private slots:
     void on_btnAccept_clicked();
 
+    void on_table_currentItemChanged(QTableWidgetItem *current, QTableWidgetItem *previous);
+
 private:
     Ui::FormTasks *ui;
 };

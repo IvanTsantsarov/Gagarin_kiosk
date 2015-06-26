@@ -22,6 +22,28 @@
 Common g_common;
 
 
+QString gCommonDateTimeFormat(DT_TABLEWIDGET_FORMAT);
+QString gCommonDateFormat( DATE_TABLEWIDGET_FORMAT );
+QString gCommonTimeFormat( TIME_TABLEWIDGET_FORMAT );
+
+
+void Common::setDateTimeFormat(QString format)
+{
+    gCommonDateTimeFormat = format;
+}
+
+void Common::setDateFormat(QString format)
+{
+    gCommonDateFormat = format;
+}
+
+void Common::setTimeFormat(QString format)
+{
+    gCommonTimeFormat = format;
+}
+
+
+
 Common::Common()
 {
     m_log.setFileName(LOG_FILE);
@@ -114,18 +136,18 @@ QString Common::formatQVariant(QVariant value)
     case QVariant::ULongLong :
         result = Common::formatInt(value.toInt());
         break;
-#ifdef GLOBALS_INCLUDE
+
     case QVariant::Date:
-        result = value.toDate().toString(DATE_TABLEWIDGET_FORMAT);
+        result = value.toDate().toString(gCommonDateFormat );
         break;
     case QVariant::Time:
-        result = value.toDate().toString(TIME_TABLEWIDGET_FORMAT);
+        result = value.toDate().toString(gCommonTimeFormat);
         break;
 
     case QVariant::DateTime:
-        result = value.toDate().toString(DT_TABLEWIDGET_FORMAT);
+        result = value.toDate().toString(gCommonDateTimeFormat);
         break;
-#endif // #ifdef GLOBALS_INCLUDE
+
     default:
         result = value.toString();
     }
@@ -201,18 +223,40 @@ QString Common::getCurrentAppPath()
 
 QString Common::getCurrentIP()
 {
-    QList<QHostAddress> list = QNetworkInterface::allAddresses();
+    QList<QHostAddress> lsAddr = QNetworkInterface::allAddresses();
     QString sIP;
 
-    for(int nIter=0; nIter<list.count(); nIter++)
+    foreach(QHostAddress addr, lsAddr)
     {
-      if(!list[nIter].isLoopback() && list[nIter].protocol() == QAbstractSocket::IPv4Protocol )
+      if(!addr.isLoopback() && addr.protocol() == QAbstractSocket::IPv4Protocol )
       {
-        sIP = list[nIter].toString();
+        sIP = addr.toString();
         break;
       }
       if( !sIP.isEmpty())
           break;
+    }
+
+    if( sIP.isEmpty())
+        sIP = "127.0.0.1";
+
+    // return mac address if required
+    if( mac)
+    {
+        QList<QNetworkInterface> lsInterf = QNetworkInterface::allInterfaces();
+        foreach( QNetworkInterface ni, lsInterf )
+        {
+            QList<QHostAddress> lsAddr = ni.allAddresses();
+            foreach(QHostAddress addr, lsAddr)
+            {
+                if( addr.toString() == sIP)
+                {
+                    *mac = ni.hardwareAddress();
+                    if( *mac != "00:00:00:00:00:00")
+                        return sIP;
+                }
+            }
+        }
     }
 
     return sIP;

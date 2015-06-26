@@ -21,6 +21,9 @@ class Common
 public:
     Common();
     ~Common();
+
+    static bool restartApplication();
+
     static void printEmpty(const QString& str);
 
     static void printInfo(const QString& infoString, bool isTimestamp=false);
@@ -41,7 +44,11 @@ public:
     static bool fileWriteAll(QString path, QByteArray data);
     static QString getCurrentAppPath();
 
-    static QString getCurrentIP();
+    static void setDateTimeFormat(QString format);
+    static void setDateFormat(QString format);
+    static void setTimeFormat(QString format);
+
+    static QString getCurrentIP(QString *mac = NULL);
 };
 
 #endif

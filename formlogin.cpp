@@ -34,7 +34,7 @@ FormLogin::~FormLogin()
 
 void FormLogin::init()
 {
-    QSqlQuery q = gpSql->query("SELECT id, pin, name, id_internal FROM worker");
+    QSqlQuery q = gpSql->query("SELECT id, pin, name, id_internal FROM worker ORDER BY name");
     CommonGUI::tableFill(ui->table, q, 2);
     CommonGUI::tableSetTextAligment(ui->table);
     FormScreen::activate();

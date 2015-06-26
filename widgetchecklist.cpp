@@ -1,4 +1,5 @@
 #include <QCheckBox>
+#include <QPushButton>
 #include "widgetchecklist.h"
 #include "ui_widgetchecklist.h"
 #include "tools.h"
@@ -7,8 +8,8 @@ void WidgetChecklist::clearItems()
 {
     foreach(ChecklistItem item, mItems)
     {
-        ui->layoutCheckboxes->removeWidget(item.mCheckbox);
-        delete item.mCheckbox;
+        ui->layoutCheckboxes->removeWidget(item.mCheck);
+        delete item.mCheck;
     }
 
     mItems.clear();
@@ -43,19 +44,26 @@ bool WidgetChecklist::fillFromDB(MachineType machineType, int phase)
     if( Sql::isError(q))
         return false;
 
+    QString style = "QPushButton{ text-align:left center;} QPushButton:default{ border:none;} QPushButton:pressed{border: 1px solid #084638; } QPushButton:checked{border: 1px solid #00724f; background-image: url(:/etc/images/green.png); color: white;}";
+    int index = 1;
     do
     {
-        QString text = q.value("desc").toString();
-        QCheckBox* cb = new QCheckBox(this);
-        cb->setText(text);
-        cb->setFocusPolicy(Qt::NoFocus);
-        CommonGUI::setTransparentSyle(cb);
-        CommonGUI::setFont(cb, 12);
+        QString text = QString("%1. %2").arg(index++).arg(q.value("desc").toString());
 
-        ui->layoutCheckboxes->addWidget(cb);
+        QPushButton* pb = new QPushButton(this);
+        pb->setFlat(true);
+        pb->setCheckable(true);
+        pb->setText(text);
+        pb->setFocusPolicy(Qt::NoFocus);
+        pb->setStyleSheet(style);
+        pb->setMinimumHeight(30);
+
+        CommonGUI::setFont(pb, 12);
+
+        ui->layoutCheckboxes->addWidget(pb);
 
         ChecklistItem item;
-        item.mCheckbox = cb;
+        item.mCheck = pb;
         item.mIsOptional = q.value("optional").toBool();
         mItems.append(item);
     }while(q.next());
@@ -67,7 +75,7 @@ bool WidgetChecklist::hasAllChecks()
 {
     foreach(ChecklistItem item, mItems)
     {
-        if( !item.mIsOptional && !item.mCheckbox->isChecked() )
+        if( !item.mIsOptional && !item.mCheck->isChecked() )
             return false;
     }
 
