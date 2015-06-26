@@ -38,6 +38,8 @@ public:
     static QString chooseUniqueFileName(QDir dir, QString base = "noname", QString extension = "txt");
     static QString getVersionString();
     static QString fileReadAll(QString path);
+    static bool fileWriteAll(QString path, QByteArray data);
+    static QString getCurrentAppPath();
 
     static QString getCurrentIP();
 };

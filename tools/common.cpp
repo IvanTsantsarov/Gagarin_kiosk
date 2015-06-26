@@ -4,6 +4,7 @@
 #include <QDir>
 #include <QProcess>
 #include <QNetworkInterface>
+#include <QCoreApplication>
 
 #include <math.h>
 
@@ -178,6 +179,25 @@ QString Common::fileReadAll(QString path)
 
     return text;
 }
+
+bool Common::fileWriteAll(QString path, QByteArray data)
+{
+    QFile f(path);
+    if(!f.open(QFile::WriteOnly))
+    {
+        Common::printError( QString("Common::writeReadAll: Opening file: %1").arg(path) );
+        return false;
+    }
+
+    QFileInfo fi(path);
+    return f.write(data) == fi.size();
+}
+
+QString Common::getCurrentAppPath()
+{
+    return QCoreApplication::applicationFilePath();
+}
+
 
 QString Common::getCurrentIP()
 {

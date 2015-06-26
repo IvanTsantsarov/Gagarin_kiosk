@@ -29,7 +29,8 @@ class MainWindow : public QMainWindow
     QIcon mIcon;
     QTimer mTimer;
 
-    bool mIsLogged, mIsInterrupt;
+
+    bool mIsLogged, mIsInterrupt, mIsUpdatingSoftware;
     bool mIsFirstConnection, mIsDisconectedPrev;
     int mWorkerId, mMachineId, mTaskId;
     QString mIP, mMachineName, mWorkerName, mWorkerPIN, mTaskName, mClientName;
@@ -92,6 +93,7 @@ public:
 
     void showImages();
 
+    void checkSoftwareUpdate();
 private:
     Ui::MainWindow *ui;
 

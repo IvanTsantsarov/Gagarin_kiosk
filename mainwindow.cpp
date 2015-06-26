@@ -29,6 +29,7 @@ MainWindow::MainWindow(QWidget *parent) :
     mIsLogged = false;
     mIsDisconectedPrev = true;
     mScreenPrev = mScreenCurrent = NULL;
+    mIsUpdatingSoftware = false;
 
     mTaskId = mWorkerId = mMachineId = -1;
 
@@ -253,7 +254,13 @@ void MainWindow::showImages()
 
 void MainWindow::updateConnection()
 {
-    ui->labelTime->setText(QDateTime::currentDateTime().toString("d MMM, hh:mm    "));
+    if( mIsUpdatingSoftware )
+    {
+        return;
+    }
+
+    QString versionString = QString("v. %1, ").arg(Common::getVersionString()) ;
+    ui->labelTime->setText(versionString.append(QDateTime::currentDateTime().toString("d MMM, hh:mm    ")));
 
     if(!gpSql->isOpened())
     {
@@ -282,6 +289,8 @@ void MainWindow::updateConnection()
         }
         mIsFirstConnection = false;
 
+        checkSoftwareUpdate();
+
         if( mIsDisconectedPrev )
         {
             mScreenCurrent->init();
@@ -303,9 +312,60 @@ void MainWindow::on_btnExit_clicked()
 
 void MainWindow::updateStatus()
 {
-
     if( !mClientName.isEmpty() )
         ui->status->setText( QString("    %1, %2 (%3)").arg(mMachineName).arg(mTaskName).arg(mClientName) );
     else
         ui->status->setText( QString("    %1").arg(mMachineName));
+}
+
+void MainWindow::checkSoftwareUpdate()
+{
+    // update software only when there is no user logged in
+    if( mScreenCurrent != mScreenLogin || mIsLogged)
+        return;
+
+    int id_app = 1; // Kiosk
+    int id_os = 1;  // linux forever!
+
+    SqlResult r = gpSql->queryFast("SELECT dt FROM updates WHERE id_app=? AND id_os=?", Sql::ARGS2(id_app, id_os));
+    if( r.isError())
+    {
+        Common::printError("Checking for updates while acessing DB for date.");
+        return;
+    }
+
+    QString path = Common::getCurrentAppPath();
+    QDateTime updateDT = r.byIndex(0).toDateTime();
+    QFileInfo fi(path);
+    QDateTime currentDT = fi.created();
+
+    if( updateDT < currentDT )
+    {
+        // no new updates
+        return;
+    }
+
+    MessageBox::waitShow("Обновяване на софтуера", "Моля, не изключвайте устройството от захранване или от вътрешната мрежа!");
+
+    SqlResult rData = gpSql->queryFast("SELECT data FROM updates WHERE id_app=? AND id_os=?", Sql::ARGS2(id_app, id_os));
+    if( rData.isError())
+    {
+        Common::printError("Downloading updates and acessing DB for date.");
+        MessageBox::waitHide();
+        mIsUpdatingSoftware = false;
+        return;
+    }
+
+    QByteArray data = rData.byIndex(0).toByteArray();
+
+
+    bool result = Common::fileWriteAll(path.append("-update"), data);
+
+    // MessageBox::waitHide();
+    mIsUpdatingSoftware = false;
+
+    if( !result)
+        Common::printError("Checking for updates while acessing DB for date.");
+    else
+        close();
 }
