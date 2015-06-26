@@ -72,6 +72,8 @@ MainWindow::MainWindow(QWidget *parent) :
     mIsFirstConnection = true;
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(updateConnection()));
     mTimer.start(1000);
+
+    // MessageBox::info("Здрасти, Дидка!", "Това е обновената версия :)");
 }
 
 MainWindow::~MainWindow()
