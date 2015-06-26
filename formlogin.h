@@ -8,11 +8,13 @@ namespace Ui {
 class FormLogin;
 }
 
+class WidgetEnd;
+
 class FormLogin : public FormScreen
 {
     Q_OBJECT
 
-
+    WidgetEnd* mWidgetEnd;
 public:
     explicit FormLogin(QWidget *parent, QString title);
     ~FormLogin();

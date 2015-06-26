@@ -2,6 +2,7 @@
 #include <QShowEvent>
 #include "formlogin.h"
 #include "ui_formlogin.h"
+#include "widgetend.h"
 
 FormLogin::FormLogin(QWidget *parent, QString title) :
     FormScreen(parent, title),
@@ -24,12 +25,19 @@ FormLogin::FormLogin(QWidget *parent, QString title) :
 
     registerTable(ui->table);
 
+    mWidgetEnd = new WidgetEnd(this);
+    ui->layoutWidgetEnd->addWidget(mWidgetEnd);
+
+    mWidgetEnd->hide();
+
     ui->btn->setText("Вход");
 }
 
 FormLogin::~FormLogin()
 {
     delete ui;
+    ui->layoutWidgetEnd->removeWidget(mWidgetEnd);
+    delete mWidgetEnd;
 }
 
 void FormLogin::init()
@@ -103,12 +111,14 @@ void FormLogin::on_btn_clicked()
     // sucessful login/logout
     if( !gpMainWindow->isLogged() )
     {
+        mWidgetEnd->show();
         ui->table->hide();
         ui->label->show();
         ui->btn->setText("Изход");
         gpMainWindow->login( id_worker, selItems.at(0)->text(), workerPIN );
     }else
     {
+        mWidgetEnd->hide();
         ui->table->show();
         ui->label->hide();
         ui->btn->setText("Вход");

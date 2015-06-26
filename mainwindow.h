@@ -14,7 +14,7 @@ class FormTasks;
 //class FormMenu;
 class FormPreparation;
 class FormProduction;
-class FormEndOffprint;
+class WidgetEnd;
 class FormInterrupt;
 class FormPopupImages;
 
@@ -45,7 +45,6 @@ class MainWindow : public QMainWindow
     FormPreparation* mScreenPreparation;
     FormProduction* mScreenProduction;
     FormInterrupt* mScreenInterrupt;
-    FormEndOffprint* mScreenEndOffprint;
     FormPopupImages* mPopupImages;
 
     void initLoginScreen();

@@ -1,9 +1,10 @@
-#include "formendoffprint.h"
-#include "ui_formendoffprint.h"
+#include "widgetend.h"
+#include "ui_widgetend.h"
+#include "tools.h"
 
-FormEndOffprint::FormEndOffprint(QWidget *parent, QString title) :
-    FormScreen(parent, title),
-    ui(new Ui::FormEndOffprint)
+WidgetEnd::WidgetEnd(QWidget *parent) :
+    QWidget(parent),
+    ui(new Ui::WidgetEnd)
 {
     ui->setupUi(this);
     CommonGUI::setTransparentSyle(this);
@@ -12,43 +13,62 @@ FormEndOffprint::FormEndOffprint(QWidget *parent, QString title) :
     CommonGUI::setFont(ui->editWastedRecycled, 22);
     CommonGUI::setFont(ui->labelWastedIn, 22);
     CommonGUI::setFont(ui->labelWastedRecycled, 22);
-    CommonGUI::setButtonSyle(ui->btnFinish, 22);
+
+    CommonGUI::setFont(ui->editWastedControl, 22);
+    CommonGUI::setFont(ui->labelWastedControl, 22);
+
 }
 
-FormEndOffprint::~FormEndOffprint()
+WidgetEnd::~WidgetEnd()
 {
     delete ui;
 }
 
-void FormEndOffprint::init()
+void WidgetEnd::init()
 {
 
 }
 
-void FormEndOffprint::activate()
+void WidgetEnd::activate()
 {
     // TODO: show statistics
     // SqlResult r = gpSql->queryFast()
 }
 
-void FormEndOffprint::deactivate()
+void WidgetEnd::deactivate()
 {
 
 }
 
-void FormEndOffprint::clear()
+void WidgetEnd::clear()
 {
     ui->editWastedIn->clear();
     ui->editWastedRecycled->clear();
 }
 
-void FormEndOffprint::activatingFinished()
+void WidgetEnd::activatingFinished()
 {
     ui->editWastedIn->showKeyboard();
 }
 
-void FormEndOffprint::on_btnFinish_clicked()
+int WidgetEnd::getRecycled()
 {
+    return QVariant(ui->editWastedRecycled->text()).toInt();
+}
+
+int WidgetEnd::getWasteIn()
+{
+    return QVariant(ui->editWastedIn->text()).toInt();
+}
+
+int WidgetEnd::getWasteControl()
+{
+    return QVariant(ui->editWastedRecycled->text()).toInt();
+}
+
+void WidgetEnd::on_btnFinish_clicked()
+{
+/*
     if( ui->editWastedIn->text().isEmpty() )
     {
         MessageBox::error("Липсват данни!", "Моля, въведете броя на наранените бели листове!");
@@ -66,10 +86,8 @@ void FormEndOffprint::on_btnFinish_clicked()
     if( !MessageBox::question("Запазване на данните?", "Натиснете \"Добре\" за да запазите данните и да преминете към избор на нова задача..."))
         return;
 
-
-    int wasteIn = QVariant(ui->editWastedIn->text()).toInt();
-    int wasteRecycled = QVariant(ui->editWastedRecycled->text()).toInt();
-
+*/
+/*
     gpSql->transactionStart("End of Offprint");
     if( !gpSqlTools->production(true, 0, wasteIn, 0, wasteRecycled))
     {
@@ -88,4 +106,5 @@ void FormEndOffprint::on_btnFinish_clicked()
     gpSql->transactionCommit("End of Offprint");
 
     gpMainWindow->taskNew();
+*/
 }

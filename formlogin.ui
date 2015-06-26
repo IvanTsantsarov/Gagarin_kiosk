@@ -23,9 +23,12 @@
     <number>20</number>
    </property>
    <item>
+    <layout class="QHBoxLayout" name="layoutWidgetEnd"/>
+   </item>
+   <item>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout">
+      <layout class="QHBoxLayout" name="layoutWidgets">
        <item>
         <spacer name="horizontalSpacer">
          <property name="orientation">
@@ -38,13 +41,6 @@
           </size>
          </property>
         </spacer>
-       </item>
-       <item>
-        <widget class="QLabel" name="label">
-         <property name="text">
-          <string>Моля, въведете ПИН код на текущият служител за да излезете от системата:</string>
-         </property>
-        </widget>
        </item>
        <item>
         <widget class="QTableWidget" name="table">
@@ -79,6 +75,13 @@
         </spacer>
        </item>
       </layout>
+     </item>
+     <item>
+      <widget class="QLabel" name="label">
+       <property name="text">
+        <string>Моля, въведете ПИН код на текущият служител за да излезете от системата:</string>
+       </property>
+      </widget>
      </item>
      <item>
       <layout class="QHBoxLayout" name="horizontalLayout_2">

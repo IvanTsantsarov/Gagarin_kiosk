@@ -14,7 +14,7 @@
 //#include "formmenu.h"
 #include "formpreparation.h"
 #include "formproduction.h"
-#include "formendoffprint.h"
+#include "widgetend.h"
 #include "forminterrupt.h"
 #include "formpopupimages.h"
 
@@ -66,7 +66,6 @@ MainWindow::MainWindow(QWidget *parent) :
     // mScreenMenu = new FormMenu(this, "Основен панел");
     mScreenPreparation = new FormPreparation(this, "Подготовка");
     mScreenProduction = new FormProduction(this, "Продукция");
-    mScreenEndOffprint = new FormEndOffprint(this, "Приключване");
     mScreenInterrupt = new FormInterrupt(this, "Прекъсване");
 
     mIsFirstConnection = true;
@@ -189,7 +188,7 @@ bool MainWindow::taskAssigned(int id_task, QString taskName, QString clientName)
 bool MainWindow::taskFinish()
 {
     gpSqlTools->log(eTaskFinished, mTaskId);
-    slideToScreen(mScreenEndOffprint);
+    taskNew();
     return true;
 }
 
@@ -237,7 +236,7 @@ void MainWindow::clearTask()
     mClientName = mTaskName = "";
     updateStatus();
     mScreenProduction->clear();
-    mScreenEndOffprint->clear();
+    // mScreenEndOffprint->clear();
 }
 
 
