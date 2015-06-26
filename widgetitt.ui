@@ -69,7 +69,7 @@ text-align:left;
 border: 10px;</string>
        </property>
        <property name="text">
-        <string>       Технологична карта</string>
+        <string>       Приложения</string>
        </property>
        <property name="flat">
         <bool>true</bool>

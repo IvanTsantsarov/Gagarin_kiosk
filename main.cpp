@@ -20,6 +20,12 @@ bool Common::restartApplication()
     return QProcess::startDetached(gpApp->arguments()[0], gpApp->arguments());
 }
 
+void Common::processSystemEvents(int itterations)
+{
+    for( int i = 0; i < itterations; i ++)
+        QCoreApplication::processEvents();
+}
+
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);

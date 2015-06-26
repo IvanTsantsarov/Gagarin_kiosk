@@ -64,6 +64,8 @@ protected:
     static bool checkError(QString text, QSqlQuery q);
     QSqlQuery queryPrepare(QString command );
     bool queryExec(QSqlQuery& q, bool isReturnValues = true);
+    QString mHost;
+    int mPort;
 
 public:
 
@@ -73,6 +75,8 @@ public:
     bool openFromIniFile(QString iniFilePath);
     void close();
     bool isOpened();
+    int getPort(){ return mPort; }
+    QString getHost(){ return mHost; }
     void printAllDrivers();
 
     bool execString(QString text);

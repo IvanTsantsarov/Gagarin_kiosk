@@ -18,6 +18,8 @@
 
 Sql::Sql()
 {
+    mPort = 0;
+    mHost = "0.0.0.0";
 }
 
 void Sql::close()
@@ -26,6 +28,8 @@ void Sql::close()
         mDB.close();
     mDB = QSqlDatabase();
     mDB.removeDatabase(SQL_CONNECTION_NAME);
+    mPort = 0;
+    mHost = "0.0.0.0";
 }
 
 
@@ -70,7 +74,12 @@ bool Sql::openFromIniFile(QString iniFilePath)
     }
 
     QSettings settings(iniFilePath, QSettings::IniFormat);
-    QString host = settings.value("database/host").toString();
+    QString host =
+#ifdef QT_DEBUG
+            settings.value("database/host_debug").toString();
+#else
+            settings.value("database/host").toString();
+#endif
     QString db_name = settings.value("database/name").toString();
     int port = settings.value("database/port").toInt();
     QString user = settings.value("database/user").toString();
@@ -127,11 +136,16 @@ bool Sql::open(QString strUser, QString strPass, QString strHost, int portNum, Q
     mDB.setHostName(strHost);
     mDB.setPort(portNum);
 
+    mHost = strHost;
+    mPort = portNum;
+
 
     QString pass_show = strPass;
     pass_show.fill('*', strPass.length());
     Common::printInfo( QString("User:%1,Pass:%2").arg(strUser).arg(pass_show));
     Common::printInfo(QString("Connecting Data base server at %1, port %2...").arg(strHost).arg(portNum));
+
+    mDB.setConnectOptions("connect_timeout=2");
 
     if (!mDB.open(strUser, strPass))
     {

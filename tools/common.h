@@ -23,6 +23,7 @@ public:
     ~Common();
 
     static bool restartApplication();
+    static void processSystemEvents(int itterations = 20);
 
     static void printEmpty(const QString& str);
 

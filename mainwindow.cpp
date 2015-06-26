@@ -57,7 +57,7 @@ MainWindow::MainWindow(QWidget *parent) :
     CommonGUI::setTransparentSyle(ui->labelTime);
     CommonGUI::setFont(ui->labelTime, 12);
 
-    gpSql->openFromIniFile(INI_FILE_PATH);
+    // gpSql->openFromIniFile(INI_FILE_PATH);
 
     mPopupImages = new FormPopupImages(this);
 
@@ -261,14 +261,23 @@ void MainWindow::updateConnection()
         return;
     }
 
-    QString versionString = QString("v. %1, ").arg(Common::getVersionString()) ;
-    ui->labelTime->setText(versionString.append(QDateTime::currentDateTime().toString("d MMM, hh:mm    ")));
+    QString dateString = QDateTime::currentDateTime().toString("d MMM, hh:mm");
+    QString versionString = QString("v%1").arg(Common::getVersionString()) ;
+    QString allString;
+
+    allString.append(dateString);
+    allString.append(" | ");
+    allString.append(versionString);
+    allString.append("    ");
+
+    ui->labelTime->setText(allString);
 
     if(!gpSql->isOpened())
     {
         Common::printInfo("Not connected to DB. Trying to connect...");
         gpSql->openFromIniFile(INI_FILE_PATH);
-        MessageBox::waitShow("Свързване към сървъра...");
+        MessageBox::waitShow("Свързване към сървъра...", QString("Свързване с Postgre базата данни на адрес:%1 и порт:%2").arg(gpSql->getHost()).arg(gpSql->getPort()));
+        Common::processSystemEvents();
         mIsDisconectedPrev = true;
     }
 
