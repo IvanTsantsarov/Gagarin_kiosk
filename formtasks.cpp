@@ -36,7 +36,7 @@ void FormTasks::init()
 {
     Common::setDateTimeFormat("dd.MM.yy");
     SqlTools::tableFill( ui->table,
-                      "SELECT t.id, c.name, t.product, m.name, opp.name, opn.name, t.quantity, t.remains, t.dt_exped "
+                      "SELECT t.id, t.op_prev, c.name, t.product, m.name, opp.name, opn.name, t.quantity, t.remains, t.dt_exped "
                       "FROM task AS t "
                       "LEFT JOIN client as c ON t.id_client = c.id "
                       "LEFT JOIN material as m ON t.id_material = m.id "
@@ -45,7 +45,7 @@ void FormTasks::init()
                       "WHERE t.id_machine = ? AND t.status = 1 "
                       "ORDER by dt",
                        Sql::ARGS1(gpMainWindow->getMachineId()),
-                        1, true );
+                        2, true );
 
     ui->labelNote->hide();
     ui->editNote->hide();
@@ -90,7 +90,9 @@ void FormTasks::on_btnAccept_clicked()
         return;
 
     int taskId = CommonGUI::tableGetItemData(selItems.at(0)).toInt();
-    gpMainWindow->taskAssigned(taskId, orderName, clientName);
+    int op_prev = CommonGUI::tableGetItemData(selItems.at(1)).toInt();
+
+    gpMainWindow->taskAssigned(taskId, orderName, clientName, op_prev > 1);
 }
 
 void FormTasks::on_table_currentItemChanged(QTableWidgetItem *current, QTableWidgetItem *previous)

@@ -10,14 +10,14 @@ namespace Ui {
 class FormProduction;
 }
 
-class WidgetProdOffprint;
+class WidgetProduction;
 
 class FormProduction : public FormScreen
 {
     Q_OBJECT
 
     WidgetITT* mButtons;
-    WidgetProdOffprint* mWidgetOffprint;
+    WidgetProduction* mWidgetProduction;
 public:
     explicit FormProduction(QWidget *parent, QString title);
     ~FormProduction();

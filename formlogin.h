@@ -15,6 +15,8 @@ class FormLogin : public FormScreen
     Q_OBJECT
 
     WidgetEnd* mWidgetEnd;
+
+    bool checkWaste();
 public:
     explicit FormLogin(QWidget *parent, QString title);
     ~FormLogin();

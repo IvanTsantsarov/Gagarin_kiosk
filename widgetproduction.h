@@ -1,13 +1,13 @@
-#ifndef WIDGETPRODOFFPRINT_H
-#define WIDGETPRODOFFPRINT_H
+#ifndef WidgetProduction_H
+#define WidgetProduction_H
 
 #include <QWidget>
 
 namespace Ui {
-class WidgetProdOffprint;
+class WidgetProduction;
 }
 
-class WidgetProdOffprint : public QWidget
+class WidgetProduction : public QWidget
 {
     Q_OBJECT
 
@@ -16,9 +16,10 @@ class WidgetProdOffprint : public QWidget
     void print(int id_production);
     void updateStatus();
 public:
-    explicit WidgetProdOffprint(QWidget *parent = 0);
-    ~WidgetProdOffprint();
+    explicit WidgetProduction(QWidget *parent = 0);
+    ~WidgetProduction();
 
+    void init();
     void resizeColums();
     void activate();
     void clear();
@@ -39,7 +40,7 @@ private slots:
 
 
 private:
-    Ui::WidgetProdOffprint *ui;
+    Ui::WidgetProduction *ui;
 };
 
-#endif // WIDGETPRODOFFPRINT_H
+#endif // WidgetProduction_H

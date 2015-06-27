@@ -29,8 +29,7 @@ class MainWindow : public QMainWindow
     QIcon mIcon;
     QTimer mTimer;
 
-
-    bool mIsLogged, mIsInterrupt, mIsUpdatingSoftware;
+    bool mIsLogged, mIsInterrupt, mIsUpdatingSoftware, mHasTasks, mHasPrevOperation;
     bool mIsFirstConnection, mIsDisconectedPrev;
     int mWorkerId, mMachineId, mTaskId;
     QString mIP, mMachineName, mWorkerName, mWorkerPIN, mTaskName, mClientName;
@@ -79,7 +78,7 @@ public:
     bool login(int id_worker, QString workerName, QString workerPIN);
     bool logout();
 
-    bool taskAssigned(int id_task, QString taskName, QString clientName);
+    bool taskAssigned(int id_task, QString taskName, QString clientName, bool hasPrevOperation);
 
     bool taskFinish();
     bool taskNew();
@@ -93,6 +92,10 @@ public:
     void showImages();
 
     void checkSoftwareUpdate();
+
+    bool hasTasks(){ return mHasTasks; }
+
+    bool hasPrevOperation(){ return mHasPrevOperation; }
 private:
     Ui::MainWindow *ui;
 

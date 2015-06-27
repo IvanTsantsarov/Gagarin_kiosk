@@ -30,6 +30,7 @@ MainWindow::MainWindow(QWidget *parent) :
     mIsDisconectedPrev = true;
     mScreenPrev = mScreenCurrent = NULL;
     mIsUpdatingSoftware = false;
+    mHasTasks = false;
 
     mTaskId = mWorkerId = mMachineId = -1;
 
@@ -132,6 +133,7 @@ bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
 {
     gpSqlTools->log(eLogin);
 
+
     mWorkerId = id_worker;
     mWorkerPIN = workerPIN;
     mWorkerName = workerName;
@@ -139,6 +141,7 @@ bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
     slideToScreen(mScreenTasks);
 
     mIsLogged = true;
+    mHasTasks = false;
     ui->btnExit->show();
 
     ui->labelWorker->setText(workerName);
@@ -154,6 +157,8 @@ void MainWindow::initLoginScreen()
     ui->btnExit->hide();
     mIsLogged = false;
     clearTask();
+    mScreenLogin->init();
+    mScreenLogin->activate();
 }
 
 
@@ -164,7 +169,7 @@ bool MainWindow::logout()
     return true;
 }
 
-bool MainWindow::taskAssigned(int id_task, QString taskName, QString clientName)
+bool MainWindow::taskAssigned(int id_task, QString taskName, QString clientName, bool hasPrevOperation)
 {
     gpSqlTools->log(eTaskAssigned, id_task);
 
@@ -179,6 +184,7 @@ bool MainWindow::taskAssigned(int id_task, QString taskName, QString clientName)
     mTaskId = id_task;
     mTaskName = taskName;
     mClientName = clientName;
+    mHasPrevOperation = hasPrevOperation;
 
     updateStatus();
 
@@ -244,6 +250,8 @@ void MainWindow::startProduction()
 {
     gpSqlTools->log(ePreparationEnd);
     slideToScreen(mScreenProduction);
+    mScreenProduction->init();
+    mHasTasks = true;
 }
 
 void MainWindow::showImages()
@@ -389,3 +397,4 @@ void MainWindow::checkSoftwareUpdate()
     else
         close();
 }
+

@@ -4,6 +4,7 @@
 #include "ui_formlogin.h"
 #include "widgetend.h"
 
+
 FormLogin::FormLogin(QWidget *parent, QString title) :
     FormScreen(parent, title),
     ui(new Ui::FormLogin)
@@ -50,6 +51,10 @@ void FormLogin::init()
 
 void FormLogin::activate()
 {
+    if( gpMainWindow->isLogged() && gpMainWindow->hasTasks() )
+        mWidgetEnd->show();
+    else
+        mWidgetEnd->hide();
 }
 
 void FormLogin::deactivate()
@@ -64,20 +69,40 @@ void FormLogin::clear()
 
 void FormLogin::activatingFinished()
 {
-    ui->edit->showKeyboard();
+    if( gpMainWindow->isLogged() && gpMainWindow->hasTasks() )
+        mWidgetEnd->obtainFocus();
+    else
+        ui->edit->showKeyboard();
 }
 
 void FormLogin::on_btn_clicked()
 {
-    QList<QTableWidgetItem*> selItems = ui->table->selectedItems();
+    int id_worker;
+    QString workerPIN, workerName;
 
     if( !gpMainWindow->isLogged() )
     {
+        // LOGIN
+        QList<QTableWidgetItem*> selItems = ui->table->selectedItems();
         if( selItems.length() < 1 )
         {
             MessageBox::error("Моля, изберете служител!", "За да се входирате в системата е нужен да посочите първо акаунт на изброените служители.");
             return;
         }
+
+        id_worker = CommonGUI::tableGetItemData( selItems.at(0) ).toInt();
+        workerPIN = CommonGUI::tableGetItemData( selItems.at(1) ).toString();
+        workerName = selItems.at(0)->text();
+
+    }else
+    {
+        if( gpMainWindow->hasTasks() && !checkWaste() )
+            return;
+
+        // LOGOUT
+        id_worker = gpMainWindow->getWorkerId();
+        workerPIN = gpMainWindow->getWorkerPIN();
+        workerName = gpMainWindow->getWorkerName();
     }
 
     QString pin = ui->edit->text();
@@ -96,9 +121,6 @@ void FormLogin::on_btn_clicked()
         return;
     }
 
-    int id_worker = !gpMainWindow->isLogged() ? CommonGUI::tableGetItemData( selItems.at(0) ).toInt() : gpMainWindow->getWorkerId();
-    QString workerPIN = !gpMainWindow->isLogged() ? CommonGUI::tableGetItemData( selItems.at(1) ).toString() : gpMainWindow->getWorkerPIN();
-    QString workerName = !gpMainWindow->isLogged() ? selItems.at(0)->text() : gpMainWindow->getWorkerName();
 
     ui->edit->setText("");
 
@@ -111,13 +133,14 @@ void FormLogin::on_btn_clicked()
     // sucessful login/logout
     if( !gpMainWindow->isLogged() )
     {
-        mWidgetEnd->show();
+        // LOGIN
         ui->table->hide();
         ui->label->show();
         ui->btn->setText("Изход");
-        gpMainWindow->login( id_worker, selItems.at(0)->text(), workerPIN );
+        gpMainWindow->login( id_worker, workerName, workerPIN );
     }else
     {
+        // LOGOUT
         mWidgetEnd->hide();
         ui->table->show();
         ui->label->hide();
@@ -127,3 +150,21 @@ void FormLogin::on_btn_clicked()
 }
 
 
+
+bool FormLogin::checkWaste()
+{
+    if( !mWidgetEnd->checkValues())
+        return false;
+
+    int wasteIn = mWidgetEnd->getWasteIn();
+    int wasteRecycled = mWidgetEnd->getWasteRecycled();
+    int wasteControl = mWidgetEnd->getWasteControl();
+
+    if( !gpSqlTools->production(true, 0, wasteIn, 0, wasteRecycled, wasteControl))
+    {
+        MessageBox::error("Системна грешка!", "Моля, изчакайте и опитайте пак или потърсете Администратор за помощ!");
+        return false;
+    }
+
+    return true;
+}

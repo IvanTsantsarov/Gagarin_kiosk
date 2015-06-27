@@ -81,7 +81,7 @@ public:
     static QTableWidgetItem *tableAddItem(QTableWidget* table, QString text, int row, int col, bool isInsertRow = false, bool isFlags = true);
     static bool setButtonSyle(QPushButton* btn, int fontSize = 16, bool isStyleSheet = true, bool isSize = false, QSize size = QSize(0,0));
     static bool setTransparentSyle(QWidget* w);
-    static bool setFont(QWidget* w, int pointSize = 16, bool isBold = false);
+    static bool setFont(QWidget* w, int pointSize = 22, bool isBold = false);
 
     static QString askForDir(QString dirStr, QString title = "Моля, изберете директория", QStandardPaths::StandardLocation dirType = QStandardPaths::DocumentsLocation);
     static QString askForPath(QString dirStr = "", QString fileNameFilter = "*.*", QString title = "Изберете име на файл", QString fileName = "");

@@ -1,5 +1,5 @@
-#include "widgetprodoffprint.h"
-#include "ui_widgetprodoffprint.h"
+#include "widgetproduction.h"
+#include "ui_widgetproduction.h"
 #include "tools.h"
 #include "mainwindow.h"
 #include "messagebox.h"
@@ -8,9 +8,9 @@
 #include <QPrinterInfo>
 
 
-WidgetProdOffprint::WidgetProdOffprint(QWidget *parent) :
+WidgetProduction::WidgetProduction(QWidget *parent) :
     QWidget(parent),
-    ui(new Ui::WidgetProdOffprint)
+    ui(new Ui::WidgetProduction)
 {
     ui->setupUi(this);
 
@@ -26,12 +26,12 @@ WidgetProdOffprint::WidgetProdOffprint(QWidget *parent) :
     CommonGUI::setFont(ui->editMsg, fontSize);
 
     CommonGUI::setFont(ui->labelStatistics, 18);
-    CommonGUI::setButtonSyle(ui->btnNewPalette, fontSize + 2, true);
+    CommonGUI::setButtonSyle(ui->btnNewPalette, fontSize, true);
 
     CommonGUI::setFont(ui->labelVerticalHeader, 18);
 
     CommonGUI::tableSetStyle(ui->table);
-    CommonGUI::tableCreateColumns(ui->table, "БРОЙ|КОНТРОЛНИ|ОТПЕЧАТАНИ|КОНТРОЛНО|ВРЕМЕ|КАРТА");
+
     ui->table->horizontalHeader()->hide();
 
     ui->webView->setContentsMargins(0, 0, 0, 0);
@@ -39,12 +39,21 @@ WidgetProdOffprint::WidgetProdOffprint(QWidget *parent) :
     ui->webView->hide();
 }
 
-WidgetProdOffprint::~WidgetProdOffprint()
+WidgetProduction::~WidgetProduction()
 {
     delete ui;
 }
 
-void WidgetProdOffprint::resizeColums()
+void WidgetProduction::init()
+{
+    if( !gpMainWindow->hasPrevOperation())
+        CommonGUI::tableCreateColumns(ui->table, "БРОЙ|КОНТРОЛНИ|ОТПЕЧАТАНИ|КОНТРОЛНО|ВРЕМЕ|КАРТА");
+    else
+        CommonGUI::tableCreateColumns(ui->table, "БРОЙ|КОНТРОЛНИ|ОТПЕЧАТАНИ|КОНТРОЛНО|ВРЕМЕ");
+
+}
+
+void WidgetProduction::resizeColums()
 {
     int w = ui->editTestSheets->width();
 
@@ -59,7 +68,7 @@ void WidgetProdOffprint::resizeColums()
 }
 
 
-void WidgetProdOffprint::on_rowPrint()
+void WidgetProduction::on_rowPrint()
 {
     QPushButton* btnPrint = (QPushButton*)sender();
     if( !btnPrint)
@@ -69,13 +78,19 @@ void WidgetProdOffprint::on_rowPrint()
     print(id_production);
 }
 
-void WidgetProdOffprint::addNewPalette()
+void WidgetProduction::addNewPalette()
 {
     mPalettesCount ++;
 
     int countTested = QVariant(ui->editTestSheets->text()).toInt();
+    ui->editTestSheets->setText(QVariant(countTested).toString());
+
     int countPrinted = QVariant(ui->editPrinted->text()).toInt();
+    ui->editPrinted->setText(QVariant(countPrinted).toString());
+
     int controlMsg = QVariant(ui->editMsg->text()).toInt();
+    ui->editMsg->setText(QVariant(controlMsg).toString());
+
     QDateTime dt = QDateTime::currentDateTime();
 
     // insert new record in DB
@@ -98,17 +113,21 @@ void WidgetProdOffprint::addNewPalette()
     QTableWidgetItem* itemBtn = CommonGUI::tableAddItem(ui->table, "", item->row(), 5);
     itemBtn->setTextAlignment(Qt::AlignBottom|Qt::AlignHCenter);
 
-    QPushButton* btn = new QPushButton();
-    CommonGUI::setButtonSyle(btn, 16, true);
-    btn->setMinimumHeight(0);
-    btn->setStyleSheet("background:url(':/etc/images/document_btn.png') no-repeat center center; color:white; ");
-    QObject::connect(btn, SIGNAL(clicked()), this, SLOT(on_rowPrint()) );
-    ui->table->setCellWidget(item->row(), 5, btn);
+    if( !gpMainWindow->hasPrevOperation())
+    {
+        QPushButton* btn = new QPushButton();
+        CommonGUI::setButtonSyle(btn, 16, true);
+        btn->setMinimumHeight(0);
+        btn->setStyleSheet("background:url(':/etc/images/document_btn.png') no-repeat center center; color:white; ");
+        QObject::connect(btn, SIGNAL(clicked()), this, SLOT(on_rowPrint()) );
+        ui->table->setCellWidget(item->row(), 5, btn);
 
-    btn->setProperty("id_production", id_production);
+        btn->setProperty("id_production", id_production);
+    }
 
     // TODO: uncomment this to enable printing on new palette
-    print(id_production);
+    if( !gpMainWindow->hasPrevOperation() )
+        print(id_production);
 
     ui->editPrinted->clear();
     ui->editTestSheets->clear();
@@ -118,7 +137,7 @@ void WidgetProdOffprint::addNewPalette()
     updateStatus();
 }
 
-void WidgetProdOffprint::updateStatus()
+void WidgetProduction::updateStatus()
 {
     if( gpMainWindow->getTaskId() < 0 )
     {
@@ -131,20 +150,20 @@ void WidgetProdOffprint::updateStatus()
     int quantity = r.byName("quantity").toInt();
     int remains = r.byName("remains").toInt();
     int printed = quantity - remains;
-    QString str = QString("Тираж:\n%1\nОтпечатани:\n%2\nОстават:\n%3\n").arg(quantity).arg(printed).arg(remains);
+    QString str = QString("Тираж:\n%1\nИзработени:\n%2\nОстават:\n%3\n").arg(quantity).arg(printed).arg(remains);
 
     ((FormProduction*)parent())->setStatus(str);
 
     if( remains < 1)
     {
-        if( MessageBox::question("Тиража приключен?", "Вие изпечатахте целият тираж. Желаете ли да преминете към приключване и отчет на тиража?") )
+        if( MessageBox::question("Тиража приключен?", "Вие приключихте целият тираж. Желаете ли да преминете към следваща задача?") )
         {
             gpMainWindow->taskFinish();
         }
     }
 }
 
-void WidgetProdOffprint::print(int id_production)
+void WidgetProduction::print(int id_production)
 {
     SqlResult r = gpSql->queryFast(
                 "SELECT "
@@ -209,7 +228,7 @@ void WidgetProdOffprint::print(int id_production)
 
 
 
-void WidgetProdOffprint::onPrintPageLoaded(bool ok)
+void WidgetProduction::onPrintPageLoaded(bool ok)
 {
     QPrinterInfo pi = pi.defaultPrinter();
     QPrinter* printer = new QPrinter(pi);
@@ -219,13 +238,13 @@ void WidgetProdOffprint::onPrintPageLoaded(bool ok)
 
 
 
-void WidgetProdOffprint::activate()
+void WidgetProduction::activate()
 {
     updateStatus();
     ui->editTestSheets->showKeyboard();
 }
 
-void WidgetProdOffprint::clear()
+void WidgetProduction::clear()
 {
     mPalettesCount = 0;
     CommonGUI::tableClear(ui->table);
@@ -237,7 +256,7 @@ void WidgetProdOffprint::clear()
 
 
 
-void WidgetProdOffprint::on_btnNewPalette_clicked()
+void WidgetProduction::on_btnNewPalette_clicked()
 {
     if( ui->editPrinted->text().isEmpty())
     {
@@ -261,7 +280,7 @@ void WidgetProdOffprint::on_btnNewPalette_clicked()
         return;
     }
 
-    if( !MessageBox::question("Палета е приключен?", "Приключване на палета и печатане на Гаранционна гарта?" ))
+    if( !MessageBox::question("Палета е приключен?", gpMainWindow->hasPrevOperation() ? "Приключване на палета и добавяне в базата данни?" : "Приключване на палета и печатане на Гаранционна гарта?" ))
     {
         return;
     }
@@ -271,18 +290,18 @@ void WidgetProdOffprint::on_btnNewPalette_clicked()
     addNewPalette();
 }
 
-void WidgetProdOffprint::on_editTestSheets_returnPressed()
+void WidgetProduction::on_editTestSheets_returnPressed()
 {
     ui->editPrinted->showKeyboard();
 
 }
 
-void WidgetProdOffprint::on_editPrinted_returnPressed()
+void WidgetProduction::on_editPrinted_returnPressed()
 {
     ui->editMsg->showKeyboard();
 }
 
-void WidgetProdOffprint::on_editMsg_returnPressed()
+void WidgetProduction::on_editMsg_returnPressed()
 {
 
 }

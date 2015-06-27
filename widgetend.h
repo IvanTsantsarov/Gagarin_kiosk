@@ -21,12 +21,14 @@ public:
     void clear();
     void activatingFinished();
 
-    int getRecycled();
+    void obtainFocus();
+    bool checkValues();
+    int getWasteRecycled();
     int getWasteIn();
     int getWasteControl();
 
 private slots:
-    void on_btnFinish_clicked();
+
 
 private:
     Ui::WidgetEnd *ui;

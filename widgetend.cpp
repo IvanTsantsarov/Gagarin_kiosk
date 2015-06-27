@@ -1,6 +1,7 @@
 #include "widgetend.h"
 #include "ui_widgetend.h"
 #include "tools.h"
+#include "messagebox.h"
 
 WidgetEnd::WidgetEnd(QWidget *parent) :
     QWidget(parent),
@@ -51,60 +52,57 @@ void WidgetEnd::activatingFinished()
     ui->editWastedIn->showKeyboard();
 }
 
-int WidgetEnd::getRecycled()
+void WidgetEnd::obtainFocus()
 {
-    return QVariant(ui->editWastedRecycled->text()).toInt();
+    ui->editWastedIn->showKeyboard();
 }
 
-int WidgetEnd::getWasteIn()
+bool WidgetEnd::checkValues()
 {
-    return QVariant(ui->editWastedIn->text()).toInt();
-}
-
-int WidgetEnd::getWasteControl()
-{
-    return QVariant(ui->editWastedRecycled->text()).toInt();
-}
-
-void WidgetEnd::on_btnFinish_clicked()
-{
-/*
     if( ui->editWastedIn->text().isEmpty() )
     {
-        MessageBox::error("Липсват данни!", "Моля, въведете броя на наранените бели листове!");
+        MessageBox::error("Липсват данни!", "Моля, въведете броя на наранените!");
         ui->editWastedIn->showKeyboard();
-        return;
+        return false;
+    }
+
+    if( ui->editWastedControl->text().isEmpty() )
+    {
+        MessageBox::error("Липсват данни!", "Моля, въведете броя на контролните!");
+        ui->editWastedControl->showKeyboard();
+        return false;
     }
 
     if( ui->editWastedRecycled->text().isEmpty() )
     {
         MessageBox::error("Липсват данни!", "Моля, въведете броя на макулатурите!");
         ui->editWastedRecycled->showKeyboard();
-        return;
+        return false;
     }
 
-    if( !MessageBox::question("Запазване на данните?", "Натиснете \"Добре\" за да запазите данните и да преминете към избор на нова задача..."))
-        return;
-
-*/
-/*
-    gpSql->transactionStart("End of Offprint");
-    if( !gpSqlTools->production(true, 0, wasteIn, 0, wasteRecycled))
-    {
-        gpSql->transactionRollback("End of Offprint");
-        MessageBox::error("Системна грешка!", "Моля, изчакайте и опитайте пак или потърсете Администратор за помощ!");
-        return;
-    }
-
-    SqlResult r = gpSql->queryFast("UPDATE task SET status = ? WHERE id=?", Sql::ARGS2(tFinished, gpMainWindow->getTaskId()));
-    if( r.isError() )
-    {
-        gpSql->transactionRollback("End of Offprint");
-        MessageBox::error("Системна грешка!", "Моля, изчакайте и опитайте пак или потърсете Администратор за помощ!");
-    }
-
-    gpSql->transactionCommit("End of Offprint");
-
-    gpMainWindow->taskNew();
-*/
+    return true;
 }
+
+int WidgetEnd::getWasteRecycled()
+{
+    int value = QVariant(ui->editWastedRecycled->text()).toInt();
+    ui->editWastedRecycled->setText(QVariant(value).toString());
+    return value;
+
+}
+
+int WidgetEnd::getWasteIn()
+{
+    int value = QVariant(ui->editWastedIn->text()).toInt();
+    ui->editWastedControl->setText(QVariant(value).toString());
+    return value;
+}
+
+int WidgetEnd::getWasteControl()
+{
+    int value = QVariant(ui->editWastedRecycled->text()).toInt();
+    ui->editWastedRecycled->setText(QVariant(value).toString());
+    return value;
+
+}
+

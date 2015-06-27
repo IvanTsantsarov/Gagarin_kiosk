@@ -40,7 +40,7 @@ SOURCES += main.cpp\
     formpreparation.cpp \
     widgetitt.cpp \
     formproduction.cpp \
-    widgetprodoffprint.cpp \
+    widgetproduction.cpp \
     lineedit.cpp \
     forminterrupt.cpp \
     formpopupimages.cpp \
@@ -69,7 +69,7 @@ HEADERS  += mainwindow.h \
     formpreparation.h \
     widgetitt.h \
     formproduction.h \
-    widgetprodoffprint.h \
+    widgetproduction.h \
     lineedit.h \
     forminterrupt.h \
     formpopupimages.h \
@@ -86,7 +86,7 @@ FORMS    += mainwindow.ui \
     formpreparation.ui \
     widgetitt.ui \
     formproduction.ui \
-    widgetprodoffprint.ui \
+    widgetproduction.ui \
     forminterrupt.ui \
     formpopupimages.ui \
     widgetend.ui
