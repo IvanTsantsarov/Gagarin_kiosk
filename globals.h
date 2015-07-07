@@ -9,7 +9,7 @@
 #define TIME_TABLEWIDGET_FORMAT    "HH:mm"
 
 #define VERSION_MAJOR 1
-#define VERSION_MINOR "02"
+#define VERSION_MINOR "04"
 
 class Sql;
 extern Sql* gpSql;

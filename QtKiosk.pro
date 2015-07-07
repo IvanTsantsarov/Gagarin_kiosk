@@ -73,7 +73,8 @@ HEADERS  += mainwindow.h \
     lineedit.h \
     forminterrupt.h \
     formpopupimages.h \
-    widgetend.h
+    widgetend.h \
+    crash_linux.h
 
 FORMS    += mainwindow.ui \
     formlogin.ui \

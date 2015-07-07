@@ -4,12 +4,11 @@
 #include "tools.h"
 #include "sqltools.h"
 #include "globals.h"
+#include "crash_linux.h"
 
-Sql gSql;
-Sql* gpSql = &gSql;
 
-SqlTools gSqlTools(gSql);
-SqlTools* gpSqlTools = &gSqlTools;
+Sql* gpSql = NULL;
+SqlTools* gpSqlTools = NULL;
 
 QApplication* gpApp = NULL;
 
@@ -28,6 +27,14 @@ void Common::processSystemEvents(int itterations)
 
 int main(int argc, char *argv[])
 {
+    Sql gSql;
+    gpSql = &gSql;
+
+    SqlTools gSqlTools(gSql);
+    gpSqlTools = &gSqlTools;
+
+    //crashCatch();
+
     QApplication a(argc, argv);
     gpApp = &a;
     Q_INIT_RESOURCE(resources);

@@ -73,7 +73,7 @@ MainWindow::MainWindow(QWidget *parent) :
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(updateConnection()));
     mTimer.start(1000);
 
-    // MessageBox::info("Здрасти, Дидка!", "Това е обновената версия :)");
+                // MessageBox::info("Здрасти, Коко!", "Стига с тоя чат :)");
 }
 
 MainWindow::~MainWindow()
@@ -294,19 +294,24 @@ void MainWindow::updateConnection()
 
         if( mIsFirstConnection)
         {
+            gpSqlTools->log(eStart);
+
             QString macAddr;
             mIP = Common::getCurrentIP(&macAddr);
             SqlResult r = gpSql->queryFast("SELECT id, name, type FROM machine WHERE ip = ?", Sql::ARGS1(mIP));
-            mMachineId = r.byName("id").toInt();
-            mMachineName = r.byName("name").toString();
-            mMachineType = (MachineType) r.byName("type").toInt();
-            gpSqlTools->log(eStart);
-            if( !mMachineId )
+            if( r.rowsCount() > 0 )
+            {
+                mMachineId = r.byName("id").toInt();
+                mMachineName = r.byName("name").toString();
+                mMachineType = (MachineType) r.byName("type").toInt();
+                r = gpSql->queryFast("UPDATE machine SET \"mac\" = ? WHERE id = ?", Sql::ARGS2(macAddr, mMachineId), false);
+            }else
             {
                 Common::printError(QString("====> CANNOT OBTAIN MACHINE ON IP \"%1\" ===").arg(mIP));
                 MessageBox::error( "Нерегистриран таблет!", QString("Текущият таблет с MAC:\"%1\" и IP:\"%2\" няма асоциация към машина в базата данни!").arg(macAddr).arg(mIP));
                 return;
             }
+
             Common::printInfo(QString("====> CONNECTED AS \"%1\"(%2) on \"%3\" ===").arg(mMachineName).arg(mMachineId).arg(mIP));
 
             mScreenInterrupt->init();
