@@ -44,7 +44,7 @@ int SqlTools::production(bool isSummary, int circulation, float waste_in, float 
 
    if( !isSummary)
    {
-        r = mSql.queryFast("UPDATE task SET remains = remains - ?", Sql::ARGS1(quantity_out), false);
+        r = mSql.queryFast("UPDATE task SET remains = remains - ? WHERE id = ?", Sql::ARGS2(quantity_out, gpMainWindow->getTaskId()), false);
         if( r.isError())
         {
             mSql.transactionRollback("On new production");
