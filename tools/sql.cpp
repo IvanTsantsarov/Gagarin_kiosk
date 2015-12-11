@@ -73,6 +73,8 @@ bool Sql::openFromIniFile(QString iniFilePath)
         return false;
     }
 
+    Common::printInfo( QString("Using settings file from \"%1\"").arg(iniFilePath) );
+
     QSettings settings(iniFilePath, QSettings::IniFormat);
     QString host =
 #ifdef QT_DEBUG

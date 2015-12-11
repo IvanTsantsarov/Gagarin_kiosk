@@ -6,7 +6,6 @@
         <file>etc/images/icon-exit.png</file>
         <file>etc/fonts/fontawesome-webfont.ttf</file>
         <file>etc/images/none.png</file>
-        <file>etc/settings.ini</file>
         <file>etc/images/green.png</file>
         <file>etc/images/error.png</file>
         <file>etc/images/information.png</file>
@@ -24,5 +23,6 @@
         <file>etc/images/background.png</file>
         <file>etc/images/header.png</file>
         <file>etc/print/qrcode.png</file>
+        <file>etc/settings.ini</file>
     </qresource>
 </RCC>

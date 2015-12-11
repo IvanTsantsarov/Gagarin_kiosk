@@ -97,4 +97,6 @@ RESOURCES += \
 
 DISTFILES += \
     etc/settings.ini \
-    etc/style.css
+    etc/style.css \
+    etc/orangepi.readme.txt \
+    etc/orangepi.readme.txt

@@ -2,7 +2,12 @@
 #define GLOBALS
 
 #define CSV_DELIMETERS_COUNT 3
-#define INI_FILE_PATH ":etc/settings.ini"
+
+#ifdef Q_DEBUG
+    #define INI_FILE_PATH ":etc/settings.ini"
+#else
+    #define INI_FILE_PATH "etc/settings.ini"
+#endif
 
 #define DT_TABLEWIDGET_FORMAT "dd.MM.yyyy HH:mm"
 #define DATE_TABLEWIDGET_FORMAT    "dd.MM.yyyy"

@@ -1,0 +1,5 @@
+1. Install sshfs with "sudo apt-get install sshfs"
+2. Mount orangepi with "sshfs user@hostaddress:dir"
+    Examples:
+        "sshfs vankata_orange@192.168.88.241:/home /home/vankata/orangepi/"
+        "sshfs orangepi@192.168.88.241:/ /home/vankata/orangepi/"
