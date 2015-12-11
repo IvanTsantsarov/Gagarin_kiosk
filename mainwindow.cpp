@@ -25,6 +25,10 @@ MainWindow::MainWindow(QWidget *parent) :
     mIcon(":/etc/images/icon.png"),
     ui(new Ui::MainWindow)
 {
+    Common::printInfo("===============================================================");
+    Common::printInfo("====================== MSD Systems QtKiosk ====================");
+    Common::printInfo("===============================================================");
+
     gpMainWindow = this;
     mIsLogged = false;
     mIsDisconectedPrev = true;
