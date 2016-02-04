@@ -1,5 +1,9 @@
 #include <QTimer>
 #include <QShowEvent>
+#include <QGestureEvent>
+#include <QSwipeGesture>
+#include <QScroller>
+
 #include "formlogin.h"
 #include "mainwindow.h"
 #include "ui_formlogin.h"
@@ -33,6 +37,17 @@ FormLogin::FormLogin(QWidget *parent, QString title) :
     mWidgetEnd->hide();
 
     ui->btn->setText("Вход");
+
+
+    QScroller::grabGesture( ui->table, QScroller::LeftMouseButtonGesture );
+
+    // QScroller *scroller = QScroller::scroller(ui->scrollArea);
+    // ui->->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
+
+    grabGesture(Qt::SwipeGesture);
+    grabGesture(Qt::PanGesture);
+    grabGesture(Qt::PinchGesture);
+    setAttribute(Qt::WA_AcceptTouchEvents);
 }
 
 FormLogin::~FormLogin()

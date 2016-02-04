@@ -89,18 +89,19 @@ void Keyboard::buttonClicked(ButtonKBD *btn)
 void Keyboard::initButtons(QLayout* layout)
 {
     QSettings settings(INI_FILE_PATH, QSettings::IniFormat);
-    int cx = settings.value("screen/button_cx").toInt();
-    int cy = settings.value("screen/button_cy").toInt();
-    int buttonMinCY = settings.value("screen/button_min_cy").toInt();
-    int fontSize = settings.value("screen/button_font").toInt();
+
+    int button_cx = settings.value("screen/button_cx").toInt();
+    int button_cy = settings.value("screen/button_cy").toInt();
+    // int button_min_cy = settings.value("screen/button_min_cx").toInt();
+    int button_font = settings.value("screen/button_font").toInt();
 
     for (int i = 0; i < layout->count(); ++i)
     {
         QPushButton* btn =  (QPushButton*) layout->itemAt(i)->widget();
-        CommonGUI::setButtonSyle(btn, fontSize, false, false, QSize(cx, cy));
-        CommonGUI::setFont(btn, fontSize);
-        btn->setMinimumHeight(buttonMinCY);
-
+        CommonGUI::setButtonSyle(btn, button_font, false, false);
+        CommonGUI::setFont(btn, button_font);
+        btn->setMinimumHeight(button_cy);
+        btn->setMinimumWidth(button_cx);
         btn->setStyleSheet("background-image: url(:/etc/images/green.png); color: #FFFFFF");
     }
 
