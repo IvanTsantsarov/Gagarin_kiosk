@@ -1,6 +1,7 @@
 #include <QTimer>
 #include <QShowEvent>
 #include "formlogin.h"
+#include "mainwindow.h"
 #include "ui_formlogin.h"
 #include "widgetend.h"
 

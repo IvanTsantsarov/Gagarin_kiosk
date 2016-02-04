@@ -1,5 +1,6 @@
 #include "formtasks.h"
 #include "ui_formtasks.h"
+#include "mainwindow.h"
 
 
 FormTasks::FormTasks(QWidget *parent, QString title) :

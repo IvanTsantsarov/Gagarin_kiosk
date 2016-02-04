@@ -1,5 +1,6 @@
 #include "formmenu.h"
 #include "ui_formmenu.h"
+#include "mainwindow.h"
 
 FormMenu::FormMenu(QWidget *parent, QString title) :
     FormScreen(parent, title),

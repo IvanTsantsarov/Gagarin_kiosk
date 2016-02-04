@@ -1,4 +1,6 @@
 #include "formscreen.h"
+#include "qtimer.h"
+
 
 FormScreen::FormScreen(QWidget *parent, QString title) :
     QWidget(parent), mTitle(title)

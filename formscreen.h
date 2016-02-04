@@ -6,8 +6,6 @@
 #include "tools.h"
 #include "globals.h"
 #include "messagebox.h"
-#include "sqltools.h"
-#include "mainwindow.h"
 
 
 class FormScreen : public QWidget

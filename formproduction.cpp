@@ -4,6 +4,7 @@
 #include "formscreen.h"
 #include "widgetproduction.h"
 #include "widgetitt.h"
+#include "mainwindow.h"
 
 FormProduction::FormProduction(QWidget *parent, QString title) :
     FormScreen(parent, title),

@@ -1,5 +1,6 @@
 #include "forminterrupt.h"
 #include "ui_forminterrupt.h"
+#include "mainwindow.h"
 
 void FormInterrupt::updateReasons()
 {

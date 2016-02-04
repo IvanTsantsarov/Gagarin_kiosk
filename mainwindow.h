@@ -55,6 +55,8 @@ class MainWindow : public QMainWindow
     void updateStatus();
     void clearTask();
 
+    int mScreenCX, mScreenCY;
+
 public:
     explicit MainWindow(QWidget *parent = 0);
     ~MainWindow();

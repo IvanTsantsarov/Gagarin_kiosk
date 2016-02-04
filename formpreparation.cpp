@@ -2,6 +2,7 @@
 #include "ui_formpreparation.h"
 #include "widgetchecklist.h"
 #include "widgetitt.h"
+#include "mainwindow.h"
 
 FormPreparation::FormPreparation(QWidget *parent, QString title) :
     FormScreen(parent, title),
