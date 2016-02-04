@@ -1,11 +1,14 @@
 #include "formscreen.h"
 #include "qtimer.h"
+#include "mainwindow.h"
 
 
 FormScreen::FormScreen(QWidget *parent, QString title) :
     QWidget(parent), mTitle(title)
 {
     hide();
+
+    setMaximumSize( QSize(gpMainWindow->getScreenCX(), gpMainWindow->getScreenCY()));
 }
 
 FormScreen::~FormScreen()
