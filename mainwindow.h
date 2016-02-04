@@ -98,6 +98,9 @@ public:
     bool hasTasks(){ return mHasTasks; }
 
     bool hasPrevOperation(){ return mHasPrevOperation; }
+
+    int getScreenCX(){ return mScreenCX; }
+    int getScreenCY(){ return mScreenCY; }
 private:
     Ui::MainWindow *ui;
 

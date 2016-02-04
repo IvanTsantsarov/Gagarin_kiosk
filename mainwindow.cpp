@@ -49,6 +49,8 @@ MainWindow::MainWindow(QWidget *parent) :
     mScreenCY = settings.value("screen/cy").toInt();
     Common::printInfo( QString("Srceen size:").arg(mScreenCX).arg(mScreenCY) );
     resize(mScreenCX, mScreenCY); // showFullScreen();
+    setMaximumSize(QSize(mScreenCX, mScreenCY)); // showFullScreen();
+    setMinimumSize(QSize(mScreenCX, mScreenCY)); // showFullScreen();
     move(0, 0);
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
     setWindowIcon(mIcon);

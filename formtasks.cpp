@@ -1,3 +1,8 @@
+#include <QGestureEvent>
+#include <QSwipeGesture>
+#include <QScroller>
+
+
 #include "formtasks.h"
 #include "ui_formtasks.h"
 #include "mainwindow.h"
@@ -26,6 +31,13 @@ FormTasks::FormTasks(QWidget *parent, QString title) :
 
     CommonGUI::tableCreateColumns( ui->table, "Клиент|Продукт|Мат.|Предх.|Следв.|Тираж|Ост.|Експед." );
     registerTable(ui->table);
+
+    QScroller::grabGesture( ui->table, QScroller::LeftMouseButtonGesture );
+    grabGesture(Qt::SwipeGesture);
+    grabGesture(Qt::PanGesture);
+    grabGesture(Qt::PinchGesture);
+    setAttribute(Qt::WA_AcceptTouchEvents);
+
 }
 
 FormTasks::~FormTasks()

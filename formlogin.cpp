@@ -38,12 +38,7 @@ FormLogin::FormLogin(QWidget *parent, QString title) :
 
     ui->btn->setText("Вход");
 
-
     QScroller::grabGesture( ui->table, QScroller::LeftMouseButtonGesture );
-
-    // QScroller *scroller = QScroller::scroller(ui->scrollArea);
-    // ui->->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
-
     grabGesture(Qt::SwipeGesture);
     grabGesture(Qt::PanGesture);
     grabGesture(Qt::PinchGesture);
