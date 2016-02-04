@@ -84,15 +84,22 @@ void Keyboard::buttonClicked(ButtonKBD *btn)
     mLineEdit->setText(editText);
 }
 
+#include <QSettings>
+
 void Keyboard::initButtons(QLayout* layout)
 {
+    QSettings settings(INI_FILE_PATH, QSettings::IniFormat);
+    int cx = settings.value("screen/button_cx").toInt();
+    int cy = settings.value("screen/button_cy").toInt();
+    int buttonMinCY = settings.value("screen/button_min_cy").toInt();
+    int fontSize = settings.value("screen/button_font").toInt();
+
     for (int i = 0; i < layout->count(); ++i)
     {
         QPushButton* btn =  (QPushButton*) layout->itemAt(i)->widget();
-        CommonGUI::setButtonSyle(btn, 22, false, false);
-        CommonGUI::setFont(btn, 24);
-        btn->setMinimumHeight(54);
-
+        CommonGUI::setButtonSyle(btn, fontSize, false, false, QSize(cx, cy));
+        CommonGUI::setFont(btn, fontSize);
+        btn->setMinimumHeight(buttonMinCY);
 
         btn->setStyleSheet("background-image: url(:/etc/images/green.png); color: #FFFFFF");
     }
