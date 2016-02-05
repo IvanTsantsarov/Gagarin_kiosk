@@ -412,3 +412,18 @@ void MainWindow::checkSoftwareUpdate()
         close();
 }
 
+bool MainWindow::event(QEvent *event){
+    if (event->type() == QEvent::Gesture)
+        return gestureEvent(static_cast<QGestureEvent*>(event));
+    return QWidget::event(event);
+}
+
+bool MainWindow::gestureEvent(QGestureEvent *event){
+    if (QGesture *swipe = event->gesture(Qt::SwipeGesture))
+        swipeTriggered(static_cast<QSwipeGesture *>(swipe));
+    return true;
+}
+
+void MainWindow::swipeTriggered(QSwipeGesture *)
+{
+}

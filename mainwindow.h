@@ -3,6 +3,9 @@
 
 #include <QMainWindow>
 #include <QTimer>
+#include <QGestureEvent>
+#include <QSwipeGesture>
+
 #include "formnumpad.h"
 #include "formqwerty.h"
 #include "timer.h"
@@ -56,6 +59,10 @@ class MainWindow : public QMainWindow
     void clearTask();
 
     int mScreenCX, mScreenCY;
+protected:
+    bool event(QEvent *event);
+    bool gestureEvent(QGestureEvent *event);
+    void swipeTriggered(QSwipeGesture *gesture);
 
 public:
     explicit MainWindow(QWidget *parent = 0);
