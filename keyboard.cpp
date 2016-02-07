@@ -9,6 +9,8 @@
 Keyboard::Keyboard()
 {
     mCanShow = true;
+    mCanShow = true; // again ;)
+
     mIsUpdatePosition = true;
     mLineEdit = NULL;
     setStyleSheet("background-color:#FFFFFF");
