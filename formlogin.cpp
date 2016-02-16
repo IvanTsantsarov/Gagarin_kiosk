@@ -170,6 +170,7 @@ bool FormLogin::checkWaste()
     int wasteIn = mWidgetEnd->getWasteIn();
     int wasteRecycled = mWidgetEnd->getWasteRecycled();
     int wasteControl = mWidgetEnd->getWasteControl();
+    float rawMaterial = mWidgetEnd->getRawMaterial();
 
     if( !gpSqlTools->production(true, 0, wasteIn, 0, wasteRecycled, wasteControl))
     {

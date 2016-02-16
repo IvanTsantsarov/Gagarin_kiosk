@@ -26,6 +26,7 @@ public:
     int getWasteRecycled();
     int getWasteIn();
     int getWasteControl();
+    float getRawMaterial();
 
 private slots:
 

@@ -82,6 +82,23 @@
          </property>
         </widget>
        </item>
+       <item row="1" column="4">
+        <widget class="LineEdit" name="editRawMaterial">
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="4">
+        <widget class="QLabel" name="labelRawMaterial">
+         <property name="text">
+          <string>СУРОВИНИ</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
       </layout>
      </item>
      <item>

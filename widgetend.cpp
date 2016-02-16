@@ -14,10 +14,10 @@ WidgetEnd::WidgetEnd(QWidget *parent) :
     CommonGUI::setFont(ui->editWastedRecycled, 22);
     CommonGUI::setFont(ui->labelWastedIn, 22);
     CommonGUI::setFont(ui->labelWastedRecycled, 22);
-
     CommonGUI::setFont(ui->editWastedControl, 22);
     CommonGUI::setFont(ui->labelWastedControl, 22);
-
+    CommonGUI::setFont(ui->editRawMaterial, 22);
+    CommonGUI::setFont(ui->labelRawMaterial, 22);
 }
 
 WidgetEnd::~WidgetEnd()
@@ -45,6 +45,7 @@ void WidgetEnd::clear()
 {
     ui->editWastedIn->clear();
     ui->editWastedRecycled->clear();
+    ui->editRawMaterial->clear();
 }
 
 void WidgetEnd::activatingFinished()
@@ -80,6 +81,13 @@ bool WidgetEnd::checkValues()
         return false;
     }
 
+    if( ui->editRawMaterial->text().isEmpty() )
+    {
+        MessageBox::error("Липсват данни!", "Моля, въведете количеството изразходвана суровина!");
+        ui->editRawMaterial->showKeyboard();
+        return false;
+    }
+
     return true;
 }
 
@@ -104,5 +112,12 @@ int WidgetEnd::getWasteControl()
     ui->editWastedRecycled->setText(QVariant(value).toString());
     return value;
 
+}
+
+float WidgetEnd::getRawMaterial()
+{
+    float value = QVariant(ui->editRawMaterial->text()).toFloat();
+    ui->editWastedRecycled->setText(QVariant(value).toString());
+    return value;
 }
 
