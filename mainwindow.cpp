@@ -141,7 +141,8 @@ void MainWindow::slideToScreenPrev()
 bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
 {
     gpSqlTools->log(eLogin);
-
+    if( gpSql->isError(gpSql->queryFast( "UPDATE machine worker_id=? WHERE id=?", Sql::ARGS2(id_worker, mMachineId)).getQuery()) )
+        return false;
 
     mWorkerId = id_worker;
     mWorkerPIN = workerPIN;
@@ -174,6 +175,9 @@ void MainWindow::initLoginScreen()
 bool MainWindow::logout()
 {
     gpSqlTools->log(eLogout);
+    if( gpSql->isError( gpSql->queryFast( "UPDATE machine worker_id=0 WHERE id=?", Sql::ARGS1(mMachineId)).getQuery()) )
+        return false;
+
     initLoginScreen();
     return true;
 }

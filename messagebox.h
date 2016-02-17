@@ -22,6 +22,8 @@ class MessageBox : public QDialog
     void showError(QString text, QString note);
     void showWarning(QString text, QString note);
     void showWait(QString text, QString note);
+    void showChat(QString text, QString from);
+    QString getChatAnswer();
 
 public:
     explicit MessageBox(QWidget *parent = 0);
@@ -30,7 +32,8 @@ public:
     static void info(QString text, QString note = QString());
     static bool question(QString text, QString note = QString());
     static void error(QString text, QString note = QString());
-    static void warninig(QString text, QString note = QString());
+    static QString chat(QString text, QString from);
+    static void warning(QString text, QString note = QString());
     static void waitShow(QString text, QString note = QString() );
     static void waitHide();
 
@@ -38,6 +41,12 @@ public:
 private slots:
     void on_btnOK_clicked();
     void on_btnCancel_clicked();
+
+    void on_editChat_returnPressed();
+
+    void on_editChat_textChanged(const QString&);
+
+    void on_btnSend_clicked();
 
 private:
     Ui::MessageBox *ui;

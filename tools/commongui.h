@@ -10,6 +10,7 @@
 #include <QPropertyAnimation>
 
 #define GREEN_DARK "#084638"
+#define BLUE_MSG "#406DBF"
 #define GREEN_LIGHT "#00724f"
 #define GREEN_BACKGROUND "#ebf4f0"
 #define GRAY_LIGHT "#e0e0e0"

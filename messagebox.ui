@@ -104,7 +104,13 @@
       </layout>
      </item>
      <item>
+      <widget class="QLineEdit" name="editChat"/>
+     </item>
+     <item>
       <layout class="QHBoxLayout" name="horizontalLayout">
+       <property name="topMargin">
+        <number>6</number>
+       </property>
        <item>
         <spacer name="horizontalSpacer">
          <property name="orientation">
@@ -129,6 +135,13 @@
         <widget class="QPushButton" name="btnCancel">
          <property name="text">
           <string>Отказ</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnSend">
+         <property name="text">
+          <string>Изпрати!</string>
          </property>
         </widget>
        </item>

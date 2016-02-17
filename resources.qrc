@@ -24,5 +24,7 @@
         <file>etc/images/header.png</file>
         <file>etc/print/qrcode.png</file>
         <file>etc/settings.ini</file>
+        <file>etc/images/chat.png</file>
+        <file>etc/images/btnsend.png</file>
     </qresource>
 </RCC>

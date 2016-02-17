@@ -27,10 +27,16 @@ MessageBox::MessageBox(QWidget *parent) :
 
     CommonGUI::setButtonSyle(ui->btnOK, 18, true, true);
     CommonGUI::setButtonSyle(ui->btnCancel, 18, true, true);
+    CommonGUI::setButtonSyle(ui->btnSend, 18, false, true);
+    ui->btnSend->setStyleSheet("background-image: url(:/etc/images/btnsend.png); color: #FFFFFF;");
 
     CommonGUI::setFont(ui->title, 18, false);
     CommonGUI::setFont(ui->status, 18, true);
     CommonGUI::setFont(ui->statusNote, 14, true);
+    CommonGUI::setFont(ui->editChat, 16, true);
+
+    ui->btnSend->hide();
+    ui->editChat->hide();
 }
 
 MessageBox::~MessageBox()
@@ -115,15 +121,29 @@ void MessageBox::showWait(QString text, QString note)
 
     ui->btnCancel->hide();
     ui->btnOK->hide();
-/*
-    if( mIconAnim )
-        delete mIconAnim;
-
-    mIconAnim = new QMovie(":/etc/images/loading.gif");
-    ui->icon->setMovie(mIconAnim);
-*/
 
     show();
+}
+
+void MessageBox::showChat(QString text, QString from)
+{
+    ui->icon->setStyleSheet("background: url(:/etc/images/chat.png) no-repeat center center;");
+    ui->title->setStyleSheet( QString("background: %1; color: %2").arg(BLUE_MSG).arg(WHITE) );
+    ui->status->setText(text);
+    ui->statusNote->hide();
+    ui->title->setText("   " + from + " написа:");
+
+    ui->btnCancel->hide();
+    ui->btnOK->hide();
+    ui->btnSend->show();
+    ui->editChat->show();
+
+    exec();
+}
+
+QString MessageBox::getChatAnswer()
+{
+    return ui->editChat->text();
 }
 
 void MessageBox::info(QString text, QString note)
@@ -146,7 +166,14 @@ void MessageBox::error(QString text, QString note)
     mb.showError(text, note);
 }
 
-void MessageBox::warninig(QString text, QString note)
+QString MessageBox::chat(QString text, QString from)
+{
+    MessageBox mb;
+    mb.showChat(text, from);
+    return mb.getChatAnswer();
+}
+
+void MessageBox::warning(QString text, QString note)
 {
     MessageBox mb;
     mb.showWarning(text, note);
@@ -171,13 +198,11 @@ void MessageBox::waitHide()
     gWaitMB = NULL;
 }
 
-
 void MessageBox::waiting(bool isShow)
 {
     if( !isShow)
         hide();
 }
-
 
 
 void MessageBox::on_btnOK_clicked()
@@ -188,5 +213,23 @@ void MessageBox::on_btnOK_clicked()
 
 void MessageBox::on_btnCancel_clicked()
 {
+    close();
+}
+
+void MessageBox::on_editChat_returnPressed()
+{
+    on_btnSend_clicked();
+}
+
+void MessageBox::on_editChat_textChanged(const QString&)
+{
+    bool isText = !ui->editChat->text().isEmpty();
+    ui->btnSend->setEnabled(isText);
+}
+
+void MessageBox::on_btnSend_clicked()
+{
+    if( ui->editChat->text().isEmpty() )
+        return;
     close();
 }
