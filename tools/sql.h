@@ -32,7 +32,8 @@ public:
 
     int rowsCount()
     {
-        return mQuery.size();
+        int sz = mQuery.size();
+        return sz < 0 ? 0 : sz;
     }
 
     bool isError()

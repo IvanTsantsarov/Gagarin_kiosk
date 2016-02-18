@@ -82,6 +82,9 @@ MainWindow::MainWindow(QWidget *parent) :
     QObject::connect(&mTimer, SIGNAL(timeout()), this, SLOT(updateConnection()));
     mTimer.start(1000);
 
+    QObject::connect(&mTimerChat, SIGNAL(timeout()), this, SLOT(updateChat()));
+    mTimerChat.start(2000);
+
                 // MessageBox::info("Здрасти, Коко!", "Стига с тоя чат :)");
 }
 
@@ -141,7 +144,7 @@ void MainWindow::slideToScreenPrev()
 bool MainWindow::login(int id_worker, QString workerName, QString workerPIN)
 {
     gpSqlTools->log(eLogin);
-    if( gpSql->isError(gpSql->queryFast( "UPDATE machine worker_id=? WHERE id=?", Sql::ARGS2(id_worker, mMachineId)).getQuery()) )
+    if( gpSql->isError(gpSql->queryFast( "UPDATE machine SET worker_id=? WHERE id=?", Sql::ARGS2(id_worker, mMachineId)).getQuery()) )
         return false;
 
     mWorkerId = id_worker;
@@ -175,7 +178,7 @@ void MainWindow::initLoginScreen()
 bool MainWindow::logout()
 {
     gpSqlTools->log(eLogout);
-    if( gpSql->isError( gpSql->queryFast( "UPDATE machine worker_id=0 WHERE id=?", Sql::ARGS1(mMachineId)).getQuery()) )
+    if( gpSql->isError( gpSql->queryFast( "UPDATE machine SET worker_id=0 WHERE id=?", Sql::ARGS1(mMachineId)).getQuery()) )
         return false;
 
     initLoginScreen();
@@ -346,6 +349,19 @@ void MainWindow::updateConnection()
 
     }
 
+}
+
+void MainWindow::updateChat()
+{
+    SqlResult r = gpSql->queryFast("SELECT id, text, sender FROM chat WHERE status=0 AND worker_id=? AND machine_id=? ORDER BY id LIMIT 1", Sql::ARGS2(mWorkerId, mMachineId));
+    if( r.isError())
+        return;
+
+    if( r.rowsCount() )
+    {
+        MessageBox::chat( r.byName("text").toString(), r.byName("sender").toString() );
+        gpSql->queryFast("UPDATE chat SET status=1 WHERE id=?", Sql::ARGS1(r.byName("id").toInt()) );
+    }
 }
 
 void MainWindow::on_btnExit_clicked()

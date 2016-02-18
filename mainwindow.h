@@ -30,7 +30,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
     QIcon mIcon;
-    QTimer mTimer;
+    QTimer mTimer, mTimerChat;
 
     bool mIsLogged, mIsInterrupt, mIsUpdatingSoftware, mHasTasks, mHasPrevOperation;
     bool mIsFirstConnection, mIsDisconectedPrev;
@@ -113,6 +113,7 @@ private:
 
 protected slots:
     void updateConnection();
+    void updateChat();
 private slots:
     void on_btnExit_clicked();
 };
