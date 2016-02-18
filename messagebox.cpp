@@ -37,6 +37,7 @@ MessageBox::MessageBox(QWidget *parent) :
 
     ui->btnSend->hide();
     ui->editChat->hide();
+
 }
 
 MessageBox::~MessageBox()
@@ -125,13 +126,13 @@ void MessageBox::showWait(QString text, QString note)
     show();
 }
 
-void MessageBox::showChat(QString text, QString from)
+void MessageBox::showChat(QString text, QString sender)
 {
     ui->icon->setStyleSheet("background: url(:/etc/images/chat.png) no-repeat center center;");
     ui->title->setStyleSheet( QString("background: %1; color: %2").arg(BLUE_MSG).arg(WHITE) );
     ui->status->setText(text);
     ui->statusNote->hide();
-    ui->title->setText("   " + from + " написа:");
+    ui->title->setText("   " + sender + " написа:");
 
     ui->btnCancel->hide();
     ui->btnOK->hide();
@@ -166,10 +167,10 @@ void MessageBox::error(QString text, QString note)
     mb.showError(text, note);
 }
 
-QString MessageBox::chat(QString text, QString from)
+QString MessageBox::chat(QString text, QString sender)
 {
     MessageBox mb;
-    mb.showChat(text, from);
+    mb.showChat(text, sender);
     return mb.getChatAnswer();
 }
 

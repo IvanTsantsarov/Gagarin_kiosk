@@ -22,7 +22,7 @@ class MessageBox : public QDialog
     void showError(QString text, QString note);
     void showWarning(QString text, QString note);
     void showWait(QString text, QString note);
-    void showChat(QString text, QString from);
+    void showChat(QString text, QString sender);
     QString getChatAnswer();
 
 public:
@@ -32,7 +32,7 @@ public:
     static void info(QString text, QString note = QString());
     static bool question(QString text, QString note = QString());
     static void error(QString text, QString note = QString());
-    static QString chat(QString text, QString from);
+    static QString chat(QString text, QString sender);
     static void warning(QString text, QString note = QString());
     static void waitShow(QString text, QString note = QString() );
     static void waitHide();

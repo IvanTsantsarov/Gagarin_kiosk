@@ -353,14 +353,15 @@ void MainWindow::updateConnection()
 
 void MainWindow::updateChat()
 {
-    SqlResult r = gpSql->queryFast("SELECT id, text, sender FROM chat WHERE status=0 AND worker_id=? AND machine_id=? ORDER BY id LIMIT 1", Sql::ARGS2(mWorkerId, mMachineId));
+    SqlResult r = gpSql->queryFast("SELECT id, text_send, sender FROM chat WHERE status=0 AND worker_id=? AND machine_id=? ORDER BY id LIMIT 1", Sql::ARGS2(mWorkerId, mMachineId));
     if( r.isError())
         return;
 
     if( r.rowsCount() )
     {
-        MessageBox::chat( r.byName("text").toString(), r.byName("sender").toString() );
         gpSql->queryFast("UPDATE chat SET status=1 WHERE id=?", Sql::ARGS1(r.byName("id").toInt()) );
+        QString reply = MessageBox::chat( r.byName("text_send").toString(), r.byName("sender").toString() );
+        gpSql->queryFast("UPDATE chat SET status=2, text_replied=?, time_replied=current_timestamp WHERE id=?", Sql::ARGS2(reply, r.byName("id").toInt()) );
     }
 }
 
