@@ -262,3 +262,8 @@ QString Common::getCurrentIP(QString* mac)
 
     return sIP;
 }
+
+int Common::randInt(int min, int max)
+{
+    return (max-min) * rand() / RAND_MAX + min;
+}

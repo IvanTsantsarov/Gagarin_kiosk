@@ -313,7 +313,25 @@ void MainWindow::updateConnection()
             gpSqlTools->log(eStart);
 
             QString macAddr;
+
+#ifdef QT_DEBUG
+            // IN DEBUG MODE CHOOSE FIRST FREE IP AND RETURN IT
+            // TO ALLOW LOGIN MULTIPLE MACHINES ON THE SAME PC
+            SqlResult rip = gpSql->queryFast("SELECT ip, id FROM machine WHERE worker_id=0 ORDER BY id LIMIT 1");
+            mIP = rip.byIndex(0).toString();
+
+            // generate random mac
+            for( int i = 0; i < 6; i ++)
+            {
+                macAddr.append(Common::randInt(0, 255));
+                if( i != 5)
+                    macAddr.append(":");
+            }
+#else
+
             mIP = Common::getCurrentIP(&macAddr);
+#endif // QT_DEBUG
+
             SqlResult r = gpSql->queryFast("SELECT id, name, type FROM machine WHERE ip = ?", Sql::ARGS1(mIP));
             if( r.rowsCount() > 0 )
             {
@@ -447,4 +465,21 @@ bool MainWindow::gestureEvent(QGestureEvent *event){
 
 void MainWindow::swipeTriggered(QSwipeGesture *)
 {
+}
+
+QString gGetMachineTypeName(MachineType mt)
+{
+    switch(mt)
+    {
+    // case mtUnknown :
+    case mtOffprint : return "Офсетен печат";
+    case mtHotprint : return "Топъл печат";
+    case mtBonding : return "";
+    case mtPunching : return "";
+    case mtPacking : return "";
+    case mtStraight : return "";
+    case mtWindows : return "";
+    }
+
+    return "Неизвестен тип машина";
 }

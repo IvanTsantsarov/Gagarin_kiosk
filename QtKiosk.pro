@@ -44,7 +44,8 @@ SOURCES += main.cpp\
     lineedit.cpp \
     forminterrupt.cpp \
     formpopupimages.cpp \
-    widgetend.cpp
+    widgetend.cpp \
+    globals.cpp
 
 HEADERS  += mainwindow.h \
     tableguisql.h \
