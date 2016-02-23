@@ -28,6 +28,7 @@ MainWindow::MainWindow(QWidget *parent) :
     Common::printInfo("===============================================================");
     Common::printInfo("====================== MSD Systems QtKiosk ====================");
     Common::printInfo("===============================================================");
+    srand(QTime::fromMSecsSinceStartOfDay(0).msec());
 
     gpMainWindow = this;
     mIsLogged = false;
@@ -84,12 +85,13 @@ MainWindow::MainWindow(QWidget *parent) :
 
     QObject::connect(&mTimerChat, SIGNAL(timeout()), this, SLOT(updateChat()));
     mTimerChat.start(2000);
-
-                // MessageBox::info("Здрасти, Коко!", "Стига с тоя чат :)");
 }
 
 MainWindow::~MainWindow()
 {
+#ifdef QT_DEBUG
+    logout();
+#endif
     gpSqlTools->log(eQuit);
     delete ui;
 }
@@ -317,20 +319,34 @@ void MainWindow::updateConnection()
 #ifdef QT_DEBUG
             // IN DEBUG MODE CHOOSE FIRST FREE IP AND RETURN IT
             // TO ALLOW LOGIN MULTIPLE MACHINES ON THE SAME PC
-            SqlResult rip = gpSql->queryFast("SELECT ip, id FROM machine WHERE worker_id=0 ORDER BY id LIMIT 1");
-            mIP = rip.byIndex(0).toString();
+            SqlResult rip = gpSql->queryFast("SELECT * FROM machine WHERE worker_id=0 ORDER BY id LIMIT 1");
+            mIP = rip.byName("ip").toString();
+
+            mMachineId = rip.byName("id").toInt();
+            mMachineName = rip.byName("name").toString();
+            mMachineType = (MachineType) rip.byName("type").toInt();
 
             // generate random mac
             for( int i = 0; i < 6; i ++)
             {
-                macAddr.append(Common::randInt(0, 255));
+                QString sd = QString("%1").arg(Common::randInt(0, 255), 2, 16, QChar('0'));
+                macAddr.append(sd.toUpper());
                 if( i != 5)
                     macAddr.append(":");
+            }
+
+            SqlResult rw = gpSql->queryFast( QString("SELECT id, name, pin FROM worker WHERE %1 = ANY(machines) ORDER BY id LIMIT 1")
+                                             .arg(mMachineId) );
+
+            if( rw.rowsCount() )
+            {
+                login(rw.byIndex(0).toInt(), rw.byIndex(1).toString(), rw.byIndex(2).toString());
+                gpSql->queryFast("UPDATE machine SET \"mac\" = ? WHERE id = ?", Sql::ARGS2(macAddr, mMachineId), false);
+                Common::printInfo(QString("====> CONNECTED AS \"%1\"(%2) on \"%3\" ===").arg(mMachineName).arg(mMachineId).arg(mIP));
             }
 #else
 
             mIP = Common::getCurrentIP(&macAddr);
-#endif // QT_DEBUG
 
             SqlResult r = gpSql->queryFast("SELECT id, name, type FROM machine WHERE ip = ?", Sql::ARGS1(mIP));
             if( r.rowsCount() > 0 )
@@ -351,6 +367,7 @@ void MainWindow::updateConnection()
             mScreenInterrupt->init();
             initLoginScreen();
             slideToScreen(mScreenLogin);
+#endif // QT_DEBUG
         }
         mIsFirstConnection = false;
 

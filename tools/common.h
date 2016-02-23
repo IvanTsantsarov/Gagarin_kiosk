@@ -50,7 +50,7 @@ public:
     static void setTimeFormat(QString format);
 
     static QString getCurrentIP(QString *mac = NULL);
-    static int randInt(int min, int max);
+    static int randInt(int minValue, int maxValue);
 };
 
 #endif

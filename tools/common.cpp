@@ -263,7 +263,8 @@ QString Common::getCurrentIP(QString* mac)
     return sIP;
 }
 
-int Common::randInt(int min, int max)
+int Common::randInt(int minValue, int maxValue)
 {
-    return (max-min) * rand() / RAND_MAX + min;
+    float randVal = rand();
+    return (maxValue - minValue) * randVal / RAND_MAX + minValue;
 }
