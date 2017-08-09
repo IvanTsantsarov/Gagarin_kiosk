@@ -157,15 +157,6 @@ color: rgb(255, 255, 255);</string>
    <item>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <widget class="QWebView" name="webView">
-       <property name="url">
-        <url>
-         <string>about:blank</string>
-        </url>
-       </property>
-      </widget>
-     </item>
-     <item>
       <spacer name="verticalSpacer">
        <property name="orientation">
         <enum>Qt::Vertical</enum>
@@ -191,11 +182,6 @@ color: rgb(255, 255, 255);</string>
  </widget>
  <customwidgets>
   <customwidget>
-   <class>QWebView</class>
-   <extends>QWidget</extends>
-   <header>QtWebKitWidgets/QWebView</header>
-  </customwidget>
-  <customwidget>
    <class>LineEdit</class>
    <extends>QLineEdit</extends>
    <header>lineedit.h</header>
@@ -206,7 +192,6 @@ color: rgb(255, 255, 255);</string>
   <tabstop>editPrinted</tabstop>
   <tabstop>editMsg</tabstop>
   <tabstop>btnNewPalette</tabstop>
-  <tabstop>webView</tabstop>
  </tabstops>
  <resources/>
  <connections/>

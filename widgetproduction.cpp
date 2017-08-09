@@ -34,9 +34,11 @@ WidgetProduction::WidgetProduction(QWidget *parent) :
 
     ui->table->horizontalHeader()->hide();
 
-    ui->webView->setContentsMargins(0, 0, 0, 0);
-    QObject::connect( ui->webView, SIGNAL(loadFinished(bool)), this, SLOT(onPrintPageLoaded(bool)));
-    ui->webView->hide();
+	// TODO: webview replace with
+	// http://doc.qt.io/qt-5/qtwebenginewidgets-qtwebkitportingguide.html
+	// ui->webView->setContentsMargins(0, 0, 0, 0);
+	// QObject::connect( ui->webView, SIGNAL(loadFinished(bool)), this, SLOT(onPrintPageLoaded(bool)));
+	// ui->webView->hide();
 }
 
 WidgetProduction::~WidgetProduction()
@@ -223,7 +225,7 @@ void WidgetProduction::print(int id_production)
 
     QFileInfo fi(path);
     QUrl url = QUrl::fromLocalFile(fi.absoluteFilePath());
-    ui->webView->load(url);
+	// ui->webView->load(url);
 }
 
 
@@ -232,7 +234,7 @@ void WidgetProduction::onPrintPageLoaded(bool ok)
 {
     QPrinterInfo pi = pi.defaultPrinter();
     QPrinter* printer = new QPrinter(pi);
-    ui->webView->print(printer);
+	// ui->webView->print(printer);
     delete printer;
 }
 

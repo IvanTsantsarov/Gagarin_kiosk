@@ -4,7 +4,7 @@
 #define CSV_DELIMETERS_COUNT 3
 
 #ifdef Q_DEBUG
-    #define INI_FILE_PATH ":etc/settings.ini"
+	#define INI_FILE_PATH ":/etc/settings.ini"
 #else
     #define INI_FILE_PATH "etc/settings.ini"
 #endif

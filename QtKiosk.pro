@@ -4,7 +4,7 @@
 #
 #-------------------------------------------------
 
-QT       += core gui sql network printsupport
+QT       += core gui sql network printsupport webview
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -13,8 +13,10 @@ TEMPLATE = app
 
 CONFIG(debug,debug|release) {
         DESTDIR = ../QtKioskBuild/debug
+        DEFINES += Q_DEBUG
 }else{
         DESTDIR = ../QtKioskBuild/release
+        DEFINES += Q_RELEASE
 }
 
 
